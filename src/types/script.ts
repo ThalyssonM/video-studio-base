@@ -32,6 +32,8 @@ type SceneBase = {
   /** Identificador único da cena dentro do roteiro. */
   id: string;
   durationInSeconds: number;
+  /** Narração própria da cena; começa junto com a cena. */
+  narration?: AudioClip;
 };
 
 export type TitleSceneSpec = SceneBase & {

@@ -5,6 +5,7 @@ import { SafeZoneGuides } from "../components/layout/SafeZoneGuides";
 import { SceneFade } from "../components/layout/SceneFade";
 import { THEME } from "../config/theme";
 import { resolveAsset } from "../lib/assets";
+import { SceneDurationProvider } from "../lib/scene";
 import { SceneRenderer } from "../scenes";
 import type { VideoScript } from "../types/script";
 import { buildTimeline } from "./timeline";
@@ -48,13 +49,15 @@ export const VideoAssembler: React.FC<VideoProps> = ({ script }) => {
             from={entry.from}
             durationInFrames={entry.durationInFrames}
           >
-            <SceneFade
-              durationInFrames={entry.durationInFrames}
-              fadeInFrames={fadeIn}
-              fadeOutFrames={fadeOut}
-            >
-              <SceneRenderer scene={entry.scene} startFrame={entry.from} />
-            </SceneFade>
+            <SceneDurationProvider value={entry.durationInFrames}>
+              <SceneFade
+                durationInFrames={entry.durationInFrames}
+                fadeInFrames={fadeIn}
+                fadeOutFrames={fadeOut}
+              >
+                <SceneRenderer scene={entry.scene} startFrame={entry.from} />
+              </SceneFade>
+            </SceneDurationProvider>
             {entry.scene.narration ? (
               <Audio
                 name={`Narração: ${entry.scene.id}`}

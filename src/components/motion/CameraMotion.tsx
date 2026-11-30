@@ -5,6 +5,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { useSceneDuration } from "../../lib/scene";
 import type { CameraMove } from "../../types/script";
 
 type Props = {
@@ -25,7 +26,8 @@ export const CameraMotion: React.FC<Props> = ({
   children,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames, width, height } = useVideoConfig();
+  const { width, height } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
 
   const progress = interpolate(
     frame,

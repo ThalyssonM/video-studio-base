@@ -1,7 +1,7 @@
 {
   "name": "video-studio-base",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "Estúdio automatizado de vídeos curtos verticais (YouTube Shorts / TikTok) com Remotion",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -25,8 +25,11 @@
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
-    "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "compositions": "remotion compositions",
+    "render:demo": "remotion render DemoVertical out/demo.mp4",
+    "still:demo": "remotion still DemoVertical out/demo.png --frame=100",
+    "upgrade": "remotion upgrade"
   },
   "allowScripts": {
     "esbuild": false

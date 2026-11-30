@@ -84,21 +84,40 @@ export const buildScript = (
   const captions: Caption[] = [];
   const soundEffects: SoundEffect[] = [];
   let startSeconds = 0;
+  const segments = orderedSegments(p);
+  const stepTotal = Math.max(
+    0,
+    ...segments.map(({ segment }) =>
+      segment.visual.type === "explainer"
+        ? (segment.visual.step?.number ?? 0)
+        : 0,
+    ),
+  );
 
-  for (const { role, segment } of orderedSegments(p)) {
+  for (const { role, segment } of segments) {
     const speech = speechSeconds(segment, narrationSeconds);
     const duration =
       segment.durationInSeconds ??
       Math.max(MIN_SCENE_SECONDS, speech + PADDING_SECONDS);
 
+    const isExplainer = segment.visual.type === "explainer";
     scenes.push({
       ...segment.visual,
       id: role,
       durationInSeconds: duration,
       narration: segment.narration ? { src: segment.narration } : undefined,
+      // O template explainer exibe a própria fala como frase cinética.
+      ...(isExplainer
+        ? {
+            phrase: segment.text,
+            phraseSeconds: Math.min(speech, duration),
+            stepTotal,
+          }
+        : {}),
     } as SceneSpec);
 
-    if (p.captions !== false) {
+    // Cenas explainer já mostram a fala na frase principal: sem legenda duplicada.
+    if (p.captions !== false && !isExplainer) {
       captions.push(
         ...segmentCaptions(
           segment.text,

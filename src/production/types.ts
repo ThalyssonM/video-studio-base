@@ -1,5 +1,6 @@
 import type {
   BulletsSceneSpec,
+  ExplainerSceneSpec,
   MediaSceneSpec,
   MusicTrack,
   TitleSceneSpec,
@@ -7,11 +8,18 @@ import type {
 
 type VisualOf<T> = Omit<T, "id" | "durationInSeconds" | "narration">;
 
+/** Campos do template explainer preenchidos automaticamente pelo roteiro. */
+type ExplainerVisual = Omit<
+  VisualOf<ExplainerSceneSpec>,
+  "phrase" | "phraseSeconds" | "stepTotal"
+>;
+
 /** Recurso visual de um segmento: um dos tipos de cena existentes. */
 export type SegmentVisual =
   | VisualOf<TitleSceneSpec>
   | VisualOf<MediaSceneSpec>
-  | VisualOf<BulletsSceneSpec>;
+  | VisualOf<BulletsSceneSpec>
+  | ExplainerVisual;
 
 /** Um trecho do roteiro = uma cena do vídeo. */
 export type Segment = {

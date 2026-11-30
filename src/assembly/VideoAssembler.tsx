@@ -27,11 +27,20 @@ export const VideoAssembler: React.FC<VideoProps> = ({ script }) => {
     <AbsoluteFill style={{ backgroundColor: THEME.colors.background }}>
       {timeline.entries.map((entry, i) => {
         // Sem fade de entrada na primeira cena nem de saída na última,
-        // para que o vídeo não comece/termine em tela vazia.
+        // para que o vídeo não comece/termine em tela vazia. Entre duas cenas
+        // "explainer" também não há fade: a composição é fixa e só o conteúdo
+        // das faixas muda (docs/DIRECAO_VISUAL.md).
         const fade = Math.min(
           timeline.transitionFrames,
           Math.floor(entry.durationInFrames / 2),
         );
+        const prev = timeline.entries[i - 1]?.scene.type;
+        const next = timeline.entries[i + 1]?.scene.type;
+        const isExplainer = entry.scene.type === "explainer";
+        const fadeIn =
+          i === 0 || (isExplainer && prev === "explainer") ? 0 : fade;
+        const fadeOut =
+          i === lastIndex || (isExplainer && next === "explainer") ? 0 : fade;
         return (
           <Sequence
             key={entry.scene.id}
@@ -41,10 +50,10 @@ export const VideoAssembler: React.FC<VideoProps> = ({ script }) => {
           >
             <SceneFade
               durationInFrames={entry.durationInFrames}
-              fadeInFrames={i === 0 ? 0 : fade}
-              fadeOutFrames={i === lastIndex ? 0 : fade}
+              fadeInFrames={fadeIn}
+              fadeOutFrames={fadeOut}
             >
-              <SceneRenderer scene={entry.scene} />
+              <SceneRenderer scene={entry.scene} startFrame={entry.from} />
             </SceneFade>
             {entry.scene.narration ? (
               <Audio

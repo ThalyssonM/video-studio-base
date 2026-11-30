@@ -1,0 +1,113 @@
+{
+  "title": "Whisper na prática: do áudio à legenda",
+  "topic": "Como instalar e usar o Whisper para transcrever áudio e gerar legendas",
+  "sources": ["https://github.com/openai/whisper"],
+  "hook": {
+    "text": "Quer transformar áudio em texto com IA, sem pagar nada?",
+    "sfx": "sfx/pop.wav",
+    "visual": {
+      "type": "explainer",
+      "windowTitle": "Whisper · código aberto",
+      "keywords": ["texto"],
+      "expression": "happy",
+      "gesture": "point",
+      "demo": {
+        "kind": "checklist",
+        "items": ["Fala vira texto", "Vários idiomas", "Roda no seu computador"]
+      }
+    }
+  },
+  "body": [
+    {
+      "text": "Primeiro, instale o Whisper com um comando. Ele também precisa do ffmpeg.",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Terminal",
+        "step": { "number": 1, "label": "instala" },
+        "keywords": ["instale"],
+        "gesture": "point",
+        "demo": {
+          "kind": "terminal",
+          "lines": [
+            { "text": "pip install -U openai-whisper", "ok": true },
+            { "text": "requer o ffmpeg instalado", "comment": true }
+          ]
+        }
+      }
+    },
+    {
+      "text": "Escolha o modelo: os menores são mais rápidos, os maiores mais precisos.",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Modelos do Whisper",
+        "step": { "number": 2, "label": "escolhe o modelo" },
+        "keywords": ["modelo"],
+        "expression": "thinking",
+        "demo": {
+          "kind": "bars",
+          "unit": "milhões de parâmetros",
+          "bars": [
+            { "label": "tiny", "value": 39 },
+            { "label": "base", "value": 74 },
+            { "label": "small", "value": 244 },
+            { "label": "medium", "value": 769 },
+            { "label": "turbo", "value": 809 },
+            { "label": "large", "value": 1550 }
+          ]
+        }
+      }
+    },
+    {
+      "text": "Depois, rode o Whisper no seu áudio e informe o idioma.",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Terminal",
+        "step": { "number": 3, "label": "transcreve" },
+        "keywords": ["áudio"],
+        "gesture": "point",
+        "demo": {
+          "kind": "terminal",
+          "lines": [
+            {
+              "text": "whisper reuniao.mp3 --model turbo --language Portuguese",
+              "ok": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "text": "Ele salva o texto e também legendas prontas, como SRT e VTT.",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Arquivos gerados",
+        "step": { "number": 4, "label": "gera legendas" },
+        "keywords": ["legendas"],
+        "expression": "happy",
+        "gesture": "celebrate",
+        "demo": {
+          "kind": "checklist",
+          "items": ["reuniao.txt", "reuniao.srt", "reuniao.vtt"]
+        }
+      }
+    }
+  ],
+  "outro": {
+    "text": "Comenta qual ferramenta de IA você quer ver no próximo vídeo.",
+    "visual": {
+      "type": "explainer",
+      "windowTitle": "Próximo vídeo",
+      "keywords": ["ferramenta"],
+      "expression": "happy",
+      "gesture": "celebrate",
+      "demo": {
+        "kind": "prompt",
+        "text": "Qual ferramenta de IA você quer ver aqui?"
+      }
+    }
+  }
+}

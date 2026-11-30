@@ -1,0 +1,124 @@
+{
+  "title": "Claude: instale artefatos como aplicativos no Windows e Mac",
+  "topic": "Novidade do Claude (beta, 24/11/2026): instalar um artefato como aplicativo no computador, com janela e ícone próprios",
+  "sources": [
+    "https://support.claude.com/pt/articles/12138966-notas-de-versao",
+    "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app"
+  ],
+  "hook": {
+    "text": "Você sabia que agora o Claude pode transformar o que ele cria em um aplicativo de verdade?",
+    "sfx": "sfx/pop.wav",
+    "visual": {
+      "type": "explainer",
+      "windowTitle": "Novidade no Claude · beta",
+      "keywords": ["aplicativo"],
+      "expression": "surprised",
+      "gesture": "point",
+      "demo": {
+        "kind": "checklist",
+        "items": [
+          "Claude cria um artefato",
+          "Você instala como aplicativo",
+          "Mac e Windows"
+        ]
+      }
+    }
+  },
+  "body": [
+    {
+      "text": "Você pede um artefato,",
+      "durationInSeconds": 4,
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Claude",
+        "step": { "number": 1, "label": "pede o artefato" },
+        "keywords": ["artefato"],
+        "gesture": "point",
+        "demo": {
+          "kind": "prompt",
+          "text": "Crie um painel interativo para acompanhar minhas tarefas da semana."
+        }
+      }
+    },
+    {
+      "text": "como uma ferramenta ou painel interativo,",
+      "durationInSeconds": 4,
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Artefato · Painel de tarefas",
+        "step": { "number": 2, "label": "cria o painel" },
+        "keywords": ["painel"],
+        "expression": "happy",
+        "demo": {
+          "kind": "bars",
+          "unit": "tarefas concluídas (dados de exemplo)",
+          "bars": [
+            { "label": "SEG", "value": 3 },
+            { "label": "TER", "value": 5 },
+            { "label": "QUA", "value": 2 },
+            { "label": "QUI", "value": 6 },
+            { "label": "SEX", "value": 4 }
+          ]
+        }
+      }
+    },
+    {
+      "text": "e pode instalá-lo como aplicativo",
+      "durationInSeconds": 4.5,
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Claude Desktop",
+        "step": { "number": 3, "label": "instala" },
+        "keywords": ["aplicativo"],
+        "expression": "thinking",
+        "gesture": "point",
+        "demo": {
+          "kind": "checklist",
+          "items": [
+            "Abrir o artefato no Claude Desktop",
+            "Escolher instalar como aplicativo",
+            "Confirmar a instalação"
+          ]
+        }
+      }
+    },
+    {
+      "text": "no Windows ou Mac.",
+      "durationInSeconds": 4,
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Painel de tarefas",
+        "step": { "number": 4, "label": "abre como app" },
+        "keywords": ["Windows", "Mac"],
+        "expression": "happy",
+        "gesture": "celebrate",
+        "demo": {
+          "kind": "checklist",
+          "items": [
+            "Ícone próprio",
+            "Janela própria",
+            "Abre como qualquer aplicativo"
+          ]
+        }
+      }
+    }
+  ],
+  "outro": {
+    "text": "E isso é só mais uma das novidades que estão chegando ao Claude!",
+    "visual": {
+      "type": "explainer",
+      "windowTitle": "Notas de versão · 24/11/2026",
+      "keywords": ["novidades"],
+      "expression": "happy",
+      "gesture": "celebrate",
+      "demo": {
+        "kind": "checklist",
+        "items": ["Artefatos como apps (beta)"]
+      }
+    }
+  }
+}

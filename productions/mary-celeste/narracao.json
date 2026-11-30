@@ -1,0 +1,68 @@
+{
+  "voice": "pm_alex",
+  "speed": 1.13,
+  "lang": "pt-br",
+  "gapBetweenPhrases": 0.22,
+  "segments": [
+    {
+      "id": "s1-gancho",
+      "leadIn": 0.5,
+      "tail": 0.4,
+      "phrases": [
+        "Dezembro de 1872.",
+        "Um navio é encontrado à deriva no meio do Atlântico.",
+        "Carga intacta...",
+        "e ninguém a bordo."
+      ]
+    },
+    {
+      "id": "s2-partida",
+      "tail": 0.4,
+      "phrases": [
+        "Semanas antes, o Mary Celeste tinha partido de Nova York com mil e setecentos barris de álcool.",
+        "A bordo, o capitão Benjamin Briggs, a esposa, a filha de dois anos e sete tripulantes."
+      ]
+    },
+    {
+      "id": "s3-encontro",
+      "tail": 0.4,
+      "phrases": [
+        "Perto dos Açores, a tripulação do Dei Gratia avistou o navio vagando sem rumo.",
+        "Dois homens remaram até ele e subiram a bordo."
+      ]
+    },
+    {
+      "id": "s4-cabine",
+      "tail": 0.4,
+      "phrases": [
+        "Nenhum sinal de luta.",
+        "Havia comida e água para seis meses, e os pertences de todos continuavam lá."
+      ]
+    },
+    {
+      "id": "s5-pistas",
+      "tail": 0.4,
+      "phrases": [
+        "Mas o único bote tinha desaparecido, junto com o sextante e o cronômetro.",
+        "No porão, cerca de um metro de água, e uma bomba desmontada."
+      ]
+    },
+    {
+      "id": "s6-hipotese",
+      "tail": 0.4,
+      "phrases": [
+        "Uma hipótese: o capitão achou que o navio ia afundar e mandou todos para o bote.",
+        "Mas o navio continuou flutuando.",
+        "E as dez pessoas nunca mais foram vistas."
+      ]
+    },
+    {
+      "id": "s7-final",
+      "tail": 1.3,
+      "phrases": [
+        "Em 1885, o navio foi lançado contra um recife no Haiti, numa fraude de seguro.",
+        "O que aconteceu naquele dia no mar, ninguém sabe até hoje."
+      ]
+    }
+  ]
+}

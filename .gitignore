@@ -8,3 +8,5 @@ build
 out
 
 build
+# Modelos de IA locais (grandes demais para o Git; baixar conforme COMO_FOI_FEITO.md)
+modelos/

@@ -1,0 +1,140 @@
+{
+  "sampleRate": 24000,
+  "segments": [
+    {
+      "id": "s1-gancho",
+      "start": 0.0,
+      "end": 10.019,
+      "phrases": [
+        {
+          "text": "Dezembro de 1872.",
+          "start": 0.5,
+          "end": 3.163
+        },
+        {
+          "text": "Um navio é encontrado à deriva no meio do Atlântico.",
+          "start": 3.533,
+          "end": 6.475
+        },
+        {
+          "text": "Carga intacta...",
+          "start": 6.845,
+          "end": 8.004
+        },
+        {
+          "text": "e ninguém a bordo.",
+          "start": 8.374,
+          "end": 9.619
+        }
+      ]
+    },
+    {
+      "id": "s2-partida",
+      "start": 10.019,
+      "end": 20.974,
+      "phrases": [
+        {
+          "text": "Semanas antes, o Mary Celeste tinha partido de Nova York com mil e setecentos barris de álcool.",
+          "start": 10.019,
+          "end": 15.251
+        },
+        {
+          "text": "A bordo, o capitão Benjamin Briggs, a esposa, a filha de dois anos e sete tripulantes.",
+          "start": 15.621,
+          "end": 20.574
+        }
+      ]
+    },
+    {
+      "id": "s3-encontro",
+      "start": 20.974,
+      "end": 28.55,
+      "phrases": [
+        {
+          "text": "Perto dos Açores, a tripulação do Dei Gratia avistou o navio vagando sem rumo.",
+          "start": 20.974,
+          "end": 25.259
+        },
+        {
+          "text": "Dois homens remaram até ele e subiram a bordo.",
+          "start": 25.629,
+          "end": 28.15
+        }
+      ]
+    },
+    {
+      "id": "s4-cabine",
+      "start": 28.55,
+      "end": 35.309,
+      "phrases": [
+        {
+          "text": "Nenhum sinal de luta.",
+          "start": 28.55,
+          "end": 29.986
+        },
+        {
+          "text": "Havia comida e água para seis meses, e os pertences de todos continuavam lá.",
+          "start": 30.356,
+          "end": 34.909
+        }
+      ]
+    },
+    {
+      "id": "s5-pistas",
+      "start": 35.309,
+      "end": 43.648,
+      "phrases": [
+        {
+          "text": "Mas o único bote tinha desaparecido, junto com o sextante e o cronômetro.",
+          "start": 35.309,
+          "end": 39.547
+        },
+        {
+          "text": "No porão, cerca de um metro de água, e uma bomba desmontada.",
+          "start": 39.917,
+          "end": 43.248
+        }
+      ]
+    },
+    {
+      "id": "s6-hipotese",
+      "start": 43.648,
+      "end": 53.272,
+      "phrases": [
+        {
+          "text": "Uma hipótese: o capitão achou que o navio ia afundar e mandou todos para o bote.",
+          "start": 43.648,
+          "end": 47.907
+        },
+        {
+          "text": "Mas o navio continuou flutuando.",
+          "start": 48.277,
+          "end": 50.191
+        },
+        {
+          "text": "E as dez pessoas nunca mais foram vistas.",
+          "start": 50.561,
+          "end": 52.872
+        }
+      ]
+    },
+    {
+      "id": "s7-final",
+      "start": 53.272,
+      "end": 63.901,
+      "phrases": [
+        {
+          "text": "Em 1885, o navio foi lançado contra um recife no Haiti, numa fraude de seguro.",
+          "start": 53.272,
+          "end": 59.048
+        },
+        {
+          "text": "O que aconteceu naquele dia no mar, ninguém sabe até hoje.",
+          "start": 59.418,
+          "end": 62.601
+        }
+      ]
+    }
+  ],
+  "duration": 63.901
+}

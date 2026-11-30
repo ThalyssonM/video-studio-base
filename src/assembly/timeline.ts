@@ -32,6 +32,25 @@ export const validateScript = (script: VideoScript): void => {
         `A cena "${scene.id}" precisa de durationInSeconds maior que zero.`,
       );
     }
+    if (scene.type === "explainer") {
+      if (!scene.windowTitle || !scene.demo?.kind) {
+        throw new Error(
+          `A cena "${scene.id}" (explainer) precisa de "windowTitle" e "demo.kind".`,
+        );
+      }
+      const d = scene.demo;
+      const empty =
+        (d.kind === "terminal" && !d.lines?.length) ||
+        (d.kind === "checklist" && !d.items?.length) ||
+        (d.kind === "bars" && !d.bars?.length) ||
+        (d.kind === "line" && (d.points?.length ?? 0) < 2) ||
+        (d.kind === "prompt" && !d.text);
+      if (empty) {
+        throw new Error(
+          `A cena "${scene.id}" tem a demonstração "${d.kind}" vazia.`,
+        );
+      }
+    }
     if (scene.type === "bullets" && scene.items.length === 0) {
       throw new Error(`A cena "${scene.id}" (bullets) não possui itens.`);
     }

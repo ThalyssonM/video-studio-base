@@ -44,6 +44,29 @@ Não é preciso editar a timeline nem registrar a composição: toda pasta com
 }
 ```
 
+### Template principal: `explainer`
+
+Segue `docs/DIRECAO_VISUAL.md`: frase falada (karaokê, gerada do `text`), selo de etapa,
+janela de demonstração e robô apresentador. Use em todas as novas produções.
+
+```jsonc
+"visual": {
+  "type": "explainer",
+  "windowTitle": "Terminal",
+  "step": { "number": 1, "label": "instala" },   // opcional (gancho/encerramento sem selo)
+  "keywords": ["instale"],                        // palavras com sublinhado laranja
+  "expression": "neutral",  // neutral | happy | surprised | thinking
+  "gesture": "point",       // idle | point | celebrate
+  "demo": { "kind": "terminal", "lines": [{ "text": "pip install ...", "ok": true }] }
+}
+```
+
+Demonstrações (`demo.kind`): `terminal` (`lines[]` com `ok`/`comment`), `prompt` (`text`),
+`checklist` (`items[]`), `bars` (`bars[]` de `{label, value}`, `unit`), `line` (`points[]`,
+`highlight`, `unit`). O total de etapas da barra de progresso é calculado automaticamente.
+Cenas `explainer` não geram legenda separada: a frase principal já mostra a fala.
+Exemplo: `productions/whisper-na-pratica/production.json`.
+
 Cada **segmento** vira uma cena:
 
 ```jsonc
@@ -67,6 +90,10 @@ distribuídos ao longo da fala. Sem transcrição, o sincronismo com a narraçã
 
 Exemplo completo: `productions/whisper-transcricao-local/production.json`, um vídeo educativo
 sobre o Whisper que usa apenas assets já presentes em `public/`.
+
+## Direção visual
+
+Todos os templates e produções seguem [`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md).
 
 ## Requisitos
 
@@ -133,12 +160,14 @@ src/
   Root.tsx                   Registro de composições (pasta "Shorts" no Studio)
   config/
     video.ts                 Formato (1080x1920, 30fps) e zonas seguras dos apps
-    theme.ts                 Cores, fontes e tamanhos do canal
+    theme.ts                 Identidade visual: cores, fontes, tamanhos, espaçamentos, movimento
+    layout.ts                Composição em faixas (frase, selo, janela, apresentador)
   types/
     script.ts                Modelo de dados do roteiro (cenas, mídia, áudio, legendas)
   lib/
     time.ts                  Conversões segundos/ms ⇄ frames
     assets.ts                resolveAsset(): caminho de public/ ou URL absoluta
+    motion.ts                useSpringIn, oscillate, spreadFrames (movimento compartilhado)
   components/                COMPONENTES VISUAIS (sem lógica de montagem)
     layout/                  Background, SafeArea, SceneFade, SafeZoneGuides
     media/MediaLayer.tsx     Imagem (<Img>) ou vídeo (<OffthreadVideo>)
@@ -146,7 +175,11 @@ src/
     text/                    Title, Headline, BulletList (com animações de entrada)
     captions/CaptionTrack    Legendas sincronizadas pelo tempo global
     audio/AudioLayer.tsx     Narração, trilha (fade + ducking) e efeitos sonoros
+    presenter/Robot.tsx      Robô apresentador (SVG 3D simplificado, expressões, gestos)
+    explainer/               KineticHeadline, StepBadge, AppWindow, FloatingParticles
+    demo/                    Terminal, PromptBubble, Checklist, BarChart, LineChart
   scenes/                    CENAS: combinam componentes para cada tipo de cena
+    PresenterExplainer       Template principal (frase, selo, janela, robô)
     TitleScene, MediaScene, BulletsScene
     index.tsx                SceneRenderer: tipo da cena → componente
   assembly/                  LÓGICA DE MONTAGEM

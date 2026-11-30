@@ -58,7 +58,67 @@ export type BulletsSceneSpec = SceneBase & {
   items: string[];
 };
 
-export type SceneSpec = TitleSceneSpec | MediaSceneSpec | BulletsSceneSpec;
+/** Expressões do robô apresentador. */
+export type RobotExpression = "neutral" | "happy" | "surprised" | "thinking";
+
+/** Gestos do robô apresentador. */
+export type RobotGesture = "idle" | "point" | "celebrate";
+
+/** Conteúdos da janela de demonstração. */
+export type DemoContent =
+  | {
+      kind: "terminal";
+      /** Linhas digitadas em sequência; `ok` mostra um check ao final. */
+      lines: { text: string; ok?: boolean; comment?: boolean }[];
+    }
+  | { kind: "prompt"; text: string }
+  | {
+      kind: "checklist";
+      /** Itens passam de "carregando" para "concluído" em sequência. */
+      items: string[];
+    }
+  | {
+      kind: "bars";
+      bars: { label: string; value: number }[];
+      /** Legenda dos valores (ex.: "milhões de parâmetros"). */
+      unit?: string;
+    }
+  | {
+      kind: "line";
+      points: number[];
+      /** Destaque exibido no canto (ex.: "+40%"). */
+      highlight?: string;
+      unit?: string;
+    };
+
+/**
+ * Template principal do estúdio (docs/DIRECAO_VISUAL.md):
+ * frase falada, selo de etapa, janela de demonstração e robô apresentador.
+ */
+export type ExplainerSceneSpec = SceneBase & {
+  type: "explainer";
+  /** Título da barra da janela. */
+  windowTitle: string;
+  demo: DemoContent;
+  /** Etapa exibida no selo. Omitir em gancho/encerramento. */
+  step?: { number: number; label: string };
+  /** Palavras da frase destacadas com sublinhado laranja. */
+  keywords?: string[];
+  expression?: RobotExpression;
+  gesture?: RobotGesture;
+  /** Frase falada (preenchida a partir do texto do segmento). */
+  phrase?: string;
+  /** Duração da fala, em segundos (preenchida automaticamente). */
+  phraseSeconds?: number;
+  /** Total de etapas do vídeo (preenchido automaticamente). */
+  stepTotal?: number;
+};
+
+export type SceneSpec =
+  | TitleSceneSpec
+  | MediaSceneSpec
+  | BulletsSceneSpec
+  | ExplainerSceneSpec;
 export type SceneType = SceneSpec["type"];
 
 /**

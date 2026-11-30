@@ -68,6 +68,10 @@ distribuídos ao longo da fala. Sem transcrição, o sincronismo com a narraçã
 Exemplo completo: `productions/whisper-transcricao-local/production.json`, um vídeo educativo
 sobre o Whisper que usa apenas assets já presentes em `public/`.
 
+## Direção visual
+
+Todos os templates e produções seguem [`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md).
+
 ## Requisitos
 
 - Node.js `^20.19.0 || ^22.13.0 || >=24`

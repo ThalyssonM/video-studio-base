@@ -137,7 +137,8 @@ src/
   Root.tsx                   Registro de composições (pasta "Shorts" no Studio)
   config/
     video.ts                 Formato (1080x1920, 30fps) e zonas seguras dos apps
-    theme.ts                 Cores, fontes e tamanhos do canal
+    theme.ts                 Identidade visual: cores, fontes, tamanhos, espaçamentos, movimento
+    layout.ts                Composição em faixas (frase, selo, janela, apresentador)
   types/
     script.ts                Modelo de dados do roteiro (cenas, mídia, áudio, legendas)
   lib/

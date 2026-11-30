@@ -1,14 +1,19 @@
 import { Folder } from "remotion";
 import { DemoVertical } from "./compositions/DemoVertical";
+import { Productions } from "./compositions/Productions";
 
 /**
- * Registro de composições. Cada vídeo novo ganha uma pasta em
- * src/compositions/<NomeDoVideo>/ com seu roteiro e é listado aqui.
+ * Registro de composições.
+ * - "Shorts": composições escritas em TypeScript (ex.: DemoVertical).
+ * - "Producoes": geradas automaticamente a partir de productions/<slug>/production.json.
  */
 export const RemotionRoot: React.FC = () => {
   return (
-    <Folder name="Shorts">
-      <DemoVertical />
-    </Folder>
+    <>
+      <Folder name="Shorts">
+        <DemoVertical />
+      </Folder>
+      <Productions />
+    </>
   );
 };

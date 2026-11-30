@@ -8,6 +8,66 @@ inteligência artificial: ferramentas, novidades, tutoriais e automações.
   roteiro em cenas, legendas e áudio.
 - Sem serviços pagos e sem chamadas a APIs externas: apenas Remotion e React.
 
+## Produzir um vídeo (linha de produção)
+
+1. Crie a pasta `productions/<slug>/` (slug: letras minúsculas, números e hífen).
+2. Escreva `productions/<slug>/production.json` com o assunto e o roteiro (formato abaixo).
+3. Coloque imagens, vídeos, narrações e efeitos em `public/` (sugestão:
+   `public/productions/<slug>/`).
+4. Revise no Studio (`npm run dev`, pasta **Producoes**, composição `prod-<slug>`).
+5. Renderize:
+
+```bash
+npm run produce -- <slug>
+```
+
+O vídeo é salvo em `out/<slug>/<slug>_<AAAAMMDD-HHMMSS>.mp4`. Renders anteriores nunca são
+sobrescritos. Opções extras são repassadas ao `remotion render`, por exemplo
+`npm run produce -- <slug> --browser-executable=/caminho/chrome`.
+
+Não é preciso editar a timeline nem registrar a composição: toda pasta com
+`production.json` aparece automaticamente no Studio.
+
+### Formato de `production.json`
+
+```jsonc
+{
+  "title": "Título do vídeo",
+  "topic": "Assunto (documentação)",
+  "sources": ["https://fonte-consultada"],      // opcional, documentação
+  "hook":  { /* segmento: gancho inicial */ },
+  "body":  [ /* segmentos: desenvolvimento */ ],
+  "outro": { /* segmento: encerramento */ },
+  "music": { "src": "audio/trilha.mp3", "volume": 0.4 }, // opcional
+  "captions": true,                              // legendas a partir do texto (padrão)
+  "showSafeZones": false                         // guias de revisão (padrão false)
+}
+```
+
+Cada **segmento** vira uma cena:
+
+```jsonc
+{
+  "text": "Texto falado. Também gera as legendas.",
+  "visual": { "type": "title" | "media" | "bullets", ... }, // mesmos campos das cenas
+  "narration": "productions/<slug>/01.mp3",  // opcional
+  "sfx": "sfx/pop.wav",                      // opcional, toca no início da cena
+  "durationInSeconds": 5                     // opcional
+}
+```
+
+Duração de cada cena, em ordem de prioridade:
+
+1. `durationInSeconds`, se informado;
+2. duração real do arquivo de `narration` + 0,6s;
+3. estimativa pelo texto (2,6 palavras/s) + 0,6s.
+
+Mínimo de 2s por cena. As legendas dividem o `text` em blocos de até 4 palavras,
+distribuídos ao longo da fala. Sem transcrição, o sincronismo com a narração é aproximado.
+
+Exemplo completo: `productions/whisper-transcricao-local/production.json`, um vídeo educativo
+sobre o Whisper que usa apenas assets já presentes em `public/`.
+
 ## Requisitos
 
 - Node.js `^20.19.0 || ^22.13.0 || >=24`
@@ -57,6 +117,7 @@ npm run still:demo
 npm run render:demo
 ```
 
+Renderizar uma produção: `npm run produce -- <slug>` (ver seção acima).
 Renderizar qualquer composição: `npx remotion render <ID> out/<arquivo>.mp4`.
 
 ## Estrutura
@@ -65,6 +126,8 @@ Renderizar qualquer composição: `npx remotion render <ID> out/<arquivo>.mp4`.
 public/                      Assets estáticos (referenciados por caminho relativo)
   demo/neural-network.svg    Imagem usada pela demo
   sfx/pop.wav                Efeito sonoro curto usado pela demo
+productions/<slug>/production.json   Entrada de cada vídeo (assunto + roteiro)
+scripts/produce.mjs          Comando de render com saída versionada em out/<slug>/
 src/
   index.ts                   Ponto de entrada (registerRoot)
   Root.tsx                   Registro de composições (pasta "Shorts" no Studio)
@@ -90,7 +153,14 @@ src/
     timeline.ts              validateScript() e buildTimeline() (segundos → frames)
     calculateMetadata.ts     Duração da composição calculada a partir do roteiro
     VideoAssembler.tsx       Monta cenas + legendas + áudio + guias
+  production/                LINHA DE PRODUÇÃO (production.json → VideoScript)
+    types.ts                 Formato da produção (hook / body / outro)
+    buildScript.ts           Validação, durações automáticas, legendas e SFX
+    calculateMetadata.ts     Mede narrações (via navegador) e gera o roteiro
+    registry.ts              Descobre productions/*/production.json
+    ProductionVideo.tsx      Componente da composição prod-<slug>
   compositions/
+    Productions.tsx          Registra uma composição por produção
     VerticalVideo.tsx        Registra uma composição vertical para um roteiro
     DemoVertical/            Composição de demonstração (roteiro + registro)
 ```
@@ -160,8 +230,8 @@ aponta casos faltantes).
 
 ## Limitações atuais
 
-- A duração das cenas é definida manualmente; ela não é ajustada à duração da narração.
-- As legendas são fornecidas no roteiro; não há transcrição automática.
+- Narração e imagens não são geradas: os arquivos precisam ser fornecidos em `public/`.
+- As legendas geradas a partir do texto têm tempo aproximado; não há transcrição automática.
 - As transições são fades simples para o fundo, sem sobreposição entre cenas.
 
 ## Licença do Remotion

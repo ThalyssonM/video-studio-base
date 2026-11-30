@@ -1,9 +1,10 @@
-import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Sequence, useVideoConfig } from "remotion";
 import { AudioLayer } from "../components/audio/AudioLayer";
 import { CaptionTrack } from "../components/captions/CaptionTrack";
 import { SafeZoneGuides } from "../components/layout/SafeZoneGuides";
 import { SceneFade } from "../components/layout/SceneFade";
 import { THEME } from "../config/theme";
+import { resolveAsset } from "../lib/assets";
 import { SceneRenderer } from "../scenes";
 import type { VideoScript } from "../types/script";
 import { buildTimeline } from "./timeline";
@@ -45,6 +46,13 @@ export const VideoAssembler: React.FC<VideoProps> = ({ script }) => {
             >
               <SceneRenderer scene={entry.scene} />
             </SceneFade>
+            {entry.scene.narration ? (
+              <Audio
+                name={`Narração: ${entry.scene.id}`}
+                src={resolveAsset(entry.scene.narration.src)}
+                volume={entry.scene.narration.volume ?? 1}
+              />
+            ) : null}
           </Sequence>
         );
       })}
@@ -57,6 +65,7 @@ export const VideoAssembler: React.FC<VideoProps> = ({ script }) => {
         narration={script.narration}
         music={script.music}
         soundEffects={script.soundEffects}
+        duckMusic={script.scenes.some((s) => s.narration)}
       />
 
       {script.showSafeZones ? <SafeZoneGuides /> : null}

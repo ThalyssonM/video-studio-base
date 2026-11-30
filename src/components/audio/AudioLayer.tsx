@@ -7,6 +7,8 @@ type Props = {
   narration?: AudioClip;
   music?: MusicTrack;
   soundEffects?: SoundEffect[];
+  /** Força o ducking da trilha (ex.: quando as cenas têm narração própria). */
+  duckMusic?: boolean;
 };
 
 /**
@@ -18,6 +20,7 @@ export const AudioLayer: React.FC<Props> = ({
   narration,
   music,
   soundEffects,
+  duckMusic,
 }) => {
   const { fps, durationInFrames } = useVideoConfig();
 
@@ -26,7 +29,8 @@ export const AudioLayer: React.FC<Props> = ({
       return 0;
     }
     const base = music.volume ?? 0.5;
-    const level = narration ? (music.duckedVolume ?? base * 0.4) : base;
+    const level =
+      narration || duckMusic ? (music.duckedVolume ?? base * 0.4) : base;
     const fade = Math.max(1, secondsToFrames(music.fadeSeconds ?? 1, fps));
     const safeFade = Math.min(fade, Math.floor(durationInFrames / 2));
     if (safeFade < 1) {

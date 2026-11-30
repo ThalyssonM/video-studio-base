@@ -1,0 +1,68 @@
+{
+  "title": "Whisper: transcrição de áudio com IA de código aberto",
+  "topic": "O que é o Whisper e para que serve",
+  "sources": ["https://github.com/openai/whisper"],
+  "showSafeZones": false,
+  "hook": {
+    "text": "Dá para transformar áudio em texto com IA, de graça, no seu computador.",
+    "sfx": "sfx/pop.wav",
+    "visual": {
+      "type": "title",
+      "kicker": "FERRAMENTA DE IA",
+      "title": "Whisper",
+      "subtitle": "Transcrição de áudio com código aberto"
+    }
+  },
+  "body": [
+    {
+      "text": "O Whisper é um modelo de reconhecimento de fala criado pela OpenAI e publicado com código aberto.",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "media",
+        "media": { "kind": "image", "src": "demo/neural-network.svg" },
+        "camera": "zoom-in",
+        "headline": "Modelo de reconhecimento de fala"
+      }
+    },
+    {
+      "text": "Ele transcreve fala em texto e reconhece vários idiomas, incluindo o português.",
+      "visual": {
+        "type": "media",
+        "media": { "kind": "image", "src": "demo/neural-network.svg" },
+        "camera": "pan-up",
+        "headline": "Fala → texto, em vários idiomas"
+      }
+    },
+    {
+      "text": "Alguns usos práticos: legendar vídeos, transcrever reuniões e registrar ideias gravadas em áudio.",
+      "sfx": "sfx/pop.wav",
+      "visual": {
+        "type": "bullets",
+        "title": "Usos práticos",
+        "items": [
+          "Legendar vídeos",
+          "Transcrever reuniões",
+          "Registrar ideias em áudio"
+        ]
+      }
+    },
+    {
+      "text": "Como o código é aberto, ele pode rodar localmente. A velocidade depende do seu hardware.",
+      "visual": {
+        "type": "media",
+        "media": { "kind": "image", "src": "demo/neural-network.svg" },
+        "camera": "zoom-out",
+        "headline": "Roda no seu computador"
+      }
+    }
+  ],
+  "outro": {
+    "text": "Siga para mais ferramentas de IA explicadas em menos de um minuto.",
+    "sfx": "sfx/pop.wav",
+    "visual": {
+      "type": "title",
+      "kicker": "SIGA PARA MAIS",
+      "title": "Ferramentas de IA em menos de 1 minuto"
+    }
+  }
+}

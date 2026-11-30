@@ -7,6 +7,7 @@ import { StepBadge } from "../components/explainer/StepBadge";
 import { Robot } from "../components/presenter/Robot";
 import { LAYOUT } from "../config/layout";
 import { THEME } from "../config/theme";
+import { useSceneDuration } from "../lib/scene";
 import { secondsToFrames } from "../lib/time";
 import type { ExplainerSceneSpec } from "../types/script";
 
@@ -25,7 +26,8 @@ export const PresenterExplainer: React.FC<Props> = ({
   scene,
   startFrame = 0,
 }) => {
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
   const speechFrames = scene.phraseSeconds
     ? secondsToFrames(scene.phraseSeconds, fps)
     : Math.round(durationInFrames * 0.85);

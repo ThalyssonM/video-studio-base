@@ -1,6 +1,7 @@
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { useCurrentFrame } from "remotion";
 import { THEME } from "../../config/theme";
 import { useSpringIn } from "../../lib/motion";
+import { useSceneDuration } from "../../lib/scene";
 
 /** Ícone próprio: brilho de 4 pontas. */
 const Spark: React.FC = () => (
@@ -15,7 +16,7 @@ const Spark: React.FC = () => (
 /** Balão de prompt com o texto sendo digitado. */
 export const PromptBubble: React.FC<{ text: string }> = ({ text }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
   const enter = useSpringIn(4, THEME.motion.springPop);
   const typingFrames = Math.max(1, durationInFrames * 0.6);
   const typed = Math.min(

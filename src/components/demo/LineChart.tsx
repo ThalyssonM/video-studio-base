@@ -1,6 +1,7 @@
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, useCurrentFrame } from "remotion";
 import { THEME } from "../../config/theme";
 import { useSpringIn } from "../../lib/motion";
+import { useSceneDuration } from "../../lib/scene";
 
 const VW = 760;
 const VH = 380;
@@ -13,7 +14,7 @@ export const LineChart: React.FC<{
   unit?: string;
 }> = ({ points, highlight, unit }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
   const drawEnd = Math.round(durationInFrames * 0.65);
   const progress = interpolate(frame, [6, drawEnd], [0, 1], {
     extrapolateLeft: "clamp",

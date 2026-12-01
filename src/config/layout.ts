@@ -42,3 +42,21 @@ export const LAYOUT = {
   floating: { top: 1150, bottom: 1360 },
   presenter: { top: 1360, bottom: VIDEO.height, width: 620 },
 } as const;
+
+/**
+ * Composição do template "documentário histórico": imagem em tela cheia,
+ * rótulo de capítulo no topo seguro e legendas na faixa inferior segura.
+ */
+export const DOC_LAYOUT = {
+  label: { top: 270, left: SAFE_ZONE.left + 10 },
+  title: { centerY: 760, maxWidth: contentWidth },
+  caption: {
+    /** Centro vertical do bloco de legenda. */
+    centerY: 1330,
+    maxWidth: contentWidth - 40,
+    centerX: contentCenterX,
+  },
+  hypothesis: { top: 330, left: SAFE_ZONE.left + 10, maxWidth: contentWidth },
+  /** Câmera virtual: horizonte padrão e distância focal (px). */
+  camera: { horizonY: 980, focal: 1150 },
+} as const;

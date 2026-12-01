@@ -101,3 +101,12 @@ referências (sem rosto humano, barba, cabelo ou moletom).
 linguagem geral (composição em faixas, fundo escuro, janelas claras, apresentador
 na base) e **não devem ser reproduzidas**: personagem, textos, ícones e layout
 exato são diferentes nos nossos vídeos.
+
+## Variante: documentário histórico
+
+Para histórias reais e mistérios de época, quando a produção pede reconstrução histórica
+(sem elementos modernos), usa-se a variante documentário: `DOC_THEME` / `DOC_LAYOUT` e os
+componentes de `src/components/documentary/`. Mantém o fundo escuro, o laranja como
+destaque principal e a regra "nada estático"; troca o robô e as janelas por cenários
+procedurais com câmera virtual, silhuetas de época, névoa e luz volumétrica.
+Exemplo: `docs/producoes/epidemia-danca-1518.md`.

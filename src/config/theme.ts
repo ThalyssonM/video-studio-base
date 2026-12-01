@@ -135,4 +135,79 @@ export const THEME = {
   },
 } as const;
 
+/**
+ * Variante "documentário histórico" (produções de mistérios reais / história).
+ * Mantém o fundo escuro e o laranja da marca como destaque, mas troca a
+ * linguagem de interface por reconstruções cinematográficas: paleta fria,
+ * cinza, marrom e amarelo envelhecido, com névoa, poeira e luz volumétrica.
+ */
+export const DOC_THEME = {
+  colors: {
+    // Céu: noite fria → dia nublado (interpolados pelas cenas)
+    skyNightTop: "#07090C",
+    skyNightBottom: "#1C2127",
+    skyDayTop: "#3A3D3E",
+    skyDayBottom: "#8C8573",
+    skyDuskBottom: "#6B4A2E",
+    // Construções
+    plasterNight: "#4A4137",
+    plasterDay: "#8A7E69",
+    timber: "#0F0A07",
+    roof: "#0E0B09",
+    stone: "#1B1916",
+    stoneDay: "#4A453C",
+    cobbleLine: "rgba(0, 0, 0, 0.45)",
+    // Luz
+    lantern: "#FFB45C",
+    lanternCore: "#FFE3A8",
+    window: "#E89B45",
+    rim: "#F2B36B",
+    rimCold: "#9FB4C4",
+    fog: "#9A9C98",
+    fogWarm: "#B49A74",
+    dust: "#E8D3A6",
+    // Silhuetas e objetos
+    silhouette: "#0B0907",
+    silhouetteSoft: "#1A1512",
+    cloth: "#2B2219",
+    wood: "#3A2A1C",
+    woodDark: "#1E150E",
+    parchment: "#C9B48A",
+    parchmentDark: "#8E7752",
+    ink: "#2A1C10",
+    wax: "#7A1E14",
+    rye: "#B89B5E",
+    ryeDark: "#5E4A2A",
+    ergot: "#120A10",
+    // Tipografia sobre a imagem
+    text: "#F5F1E8",
+    textMuted: "#C9C1B0",
+    highlight: "#F26A2E", // laranja da marca: palavras principais
+    highlightSecondary: "#F2B544", // amarelo envelhecido: palavras de apoio
+    // Acabamento
+    vignette: "rgba(0, 0, 0, 0.85)",
+    grade: "rgba(120, 92, 52, 0.22)",
+    shadowText: "rgba(0, 0, 0, 0.9)",
+  },
+  fonts: {
+    caption: THEME.fonts.heading,
+    title: THEME.fonts.heading,
+    label: THEME.fonts.heading,
+  },
+  fontSizes: {
+    caption: 84,
+    title: 150,
+    titleKicker: 54,
+    label: 34,
+    hypothesis: 46,
+  },
+  /** Parâmetros de movimento e acabamento das reconstruções. */
+  motion: {
+    crossfadeSeconds: 0.45,
+    captionPop: { damping: 18, mass: 0.5 },
+    grainOpacity: 0.09,
+    flickerAmount: 0.06,
+  },
+} as const;
+
 export type Theme = typeof THEME;

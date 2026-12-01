@@ -1,6 +1,7 @@
 import { Folder } from "remotion";
 import { DemoVertical } from "./compositions/DemoVertical";
 import { Productions } from "./compositions/Productions";
+import { Dance1518 } from "./compositions/Dance1518";
 
 /**
  * Registro de composições.
@@ -12,6 +13,7 @@ export const RemotionRoot: React.FC = () => {
     <>
       <Folder name="Shorts">
         <DemoVertical />
+        <Dance1518 />
       </Folder>
       <Productions />
     </>

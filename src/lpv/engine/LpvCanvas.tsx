@@ -14,7 +14,12 @@ export const LpvCanvas: React.FC<{
       width={width}
       height={height}
       shadows={{ type: PCFShadowMap }}
-      gl={{ antialias: false, powerPreference: "high-performance" }}
+      gl={{
+        antialias: false,
+        powerPreference: "high-performance",
+        // mantém o quadro no buffer até a captura (evita quadros corrompidos no render paralelo)
+        preserveDrawingBuffer: true,
+      }}
       onCreated={({ gl }) => {
         gl.toneMapping = NoToneMapping;
       }}

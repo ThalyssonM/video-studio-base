@@ -844,9 +844,9 @@ export const act2: Array<Omit<Shot, "start" | "end">> = [
         />
         <Cam
           T={T}
-          position={[3.62, 1.9, -4.5 + t * 0.03]}
-          target={[3.3, 1.2, 4.3]}
-          fov={44}
+          position={[3.0, 1.8, -4.85 + t * 0.03]}
+          target={[4.5, 1.25, 3.0]}
+          fov={50}
           shake={0.6}
           seed={15}
         />

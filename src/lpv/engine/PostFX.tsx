@@ -228,6 +228,8 @@ export const PostFX: React.FC<{ params: PostParams }> = ({ params }) => {
     u.uDouble.value = p.double;
     u.uDistort.value = p.distort;
     gl.render(pass.quadScene, pass.quadCamera);
+    // garante que a GPU terminou antes de o Remotion capturar o quadro
+    gl.getContext().finish();
   }, 1);
 
   return null;

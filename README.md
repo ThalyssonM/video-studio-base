@@ -109,11 +109,12 @@ trilha. Primeira produção: **SCP-173 — relato de um sobrevivente**
 npm run render:scp173
 ```
 
-Em máquinas sem GPU (servidores, contêineres), use o Chromium local e WebGL por software:
+Em máquinas sem GPU (servidores, contêineres), use o Chromium local e WebGL por software (com
+**uma aba só**: em WebGL por software as abas compartilham a GPU e corrompem quadros):
 
 ```bash
 npx remotion render lpv-scp-173-sobrevivente out/scp-173.mp4 \
-  --browser-executable=/caminho/chromium --gl=swangle --concurrency=4 --jpeg-quality=92
+  --browser-executable=/caminho/chromium --gl=swangle --concurrency=1 --jpeg-quality=92
 ```
 
 Estrutura (em `src/`):

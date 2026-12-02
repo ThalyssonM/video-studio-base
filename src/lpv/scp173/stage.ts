@@ -18,7 +18,7 @@ export const POS = {
   /** 173 ao lado de Miller (após o primeiro estalo). */
   statueMiller: [0.72, 0, 1.38] as Vec3,
   /** Canto oposto da sala. */
-  statueFar: [3.5, 0, -3.6] as Vec3,
+  statueFar: [3.5, 0, -3.3] as Vec3,
   /** Harris no painel da porta. */
   harrisPanel: [3.75, 0, 4.35] as Vec3,
   statueBehindHarris: [3.35, 0, 3.75] as Vec3,

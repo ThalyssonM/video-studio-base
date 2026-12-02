@@ -781,6 +781,27 @@ export const ContainmentCell: React.FC<CellProps> = ({
         size={0.07}
         opacity={speakerLed * 0.5}
       />
+      {/* luminária gradeada sobre o painel da porta (luz prática fraca) */}
+      <mesh position={[d.x + d.width / 2 + 0.45, 2.35, d.z - 0.08]}>
+        <boxGeometry args={[0.2, 0.1, 0.1]} />
+        <meshBasicMaterial
+          color={new Color(PAL.fluorescentTube).multiplyScalar(1.6)}
+          toneMapped={false}
+        />
+      </mesh>
+      <Halo
+        position={[d.x + d.width / 2 + 0.45, 2.33, d.z - 0.15]}
+        color={PAL.fluorescent}
+        size={0.5}
+        opacity={0.35}
+      />
+      <pointLight
+        position={[d.x + d.width / 2 + 0.45, 2.25, d.z - 0.35]}
+        color={PAL.fluorescent}
+        intensity={3.2}
+        distance={5}
+        decay={2}
+      />
       {/* LED da câmera de segurança */}
       <Halo
         position={[-4.02, 3.55, 4.5]}

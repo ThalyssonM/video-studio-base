@@ -93,7 +93,46 @@ sobre o Whisper que usa apenas assets já presentes em `public/`.
 
 ## Direção visual
 
-Todos os templates e produções seguem [`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md).
+Todos os templates e produções seguem [`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md),
+exceto a linha LPV · Terror (abaixo), que segue
+[`docs/DIRECAO_VISUAL_LPV_TERROR.md`](docs/DIRECAO_VISUAL_LPV_TERROR.md).
+
+## Linha LPV · Terror (animação 3D lowpoly)
+
+Animações de terror em lowpoly cinematográfico feitas com `@remotion/three`
+(three.js + React Three Fiber), sem textos na tela e com a narração original como única
+trilha. Primeira produção: **SCP-173 — relato de um sobrevivente**
+(composição `lpv-scp-173-sobrevivente`, pasta **LPV** no Studio, 1080×1920, 30 fps,
+2:35 = duração exata do áudio).
+
+```bash
+npm run render:scp173
+```
+
+Em máquinas sem GPU (servidores, contêineres), use o Chromium local e WebGL por software:
+
+```bash
+npx remotion render lpv-scp-173-sobrevivente out/scp-173.mp4 \
+  --browser-executable=/caminho/chromium --gl=swangle --concurrency=4 --jpeg-quality=92
+```
+
+Estrutura (em `src/`):
+
+```
+config/lpvTheme.ts   Paleta fria, gradações, ritmo de câmera e piscadas
+lpv/engine/   LpvCanvas (ThreeCanvas + sombras), PostFX (gradação, grão, vinheta,
+              pálpebras, desfoque), CameraRig (câmera na mão), shot.ts (tipos de plano)
+lpv/lib/      random (ruído determinístico), geometry (modelagem lowpoly por face), anim
+lpv/models/   Scp173, Human (articulado, rosto com pálpebras), EyeCloseup, Props
+lpv/sets/     ContainmentCell (+ sala de observação), Corridor, Bedroom, surfaces
+lpv/fx/       Luminária fluorescente, luz de emergência, feixe volumétrico, poeira
+lpv/scp173/   narration.ts (transcrição com tempos), stage.ts (marcação de cena),
+              act1–3.tsx (52 planos), shots.ts (cortes), Scp173Video.tsx, index.tsx
+```
+
+Para mudar um plano, edite o `actN.tsx` correspondente; os tempos de corte ficam em
+`shots.ts` e seguem a transcrição em `narration.ts`. A narração fica em
+`public/productions/scp-173-sobrevivente/narracao.mp3`.
 
 ## Requisitos
 

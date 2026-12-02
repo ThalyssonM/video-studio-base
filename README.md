@@ -93,7 +93,47 @@ sobre o Whisper que usa apenas assets já presentes em `public/`.
 
 ## Direção visual
 
-Todos os templates e produções seguem [`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md).
+Todos os templates e produções da linha educativa seguem
+[`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md). A linha **LPV** (terror lowpoly
+cinematográfico) tem direção própria: [`docs/DIRECAO_LPV_TERROR.md`](docs/DIRECAO_LPV_TERROR.md).
+
+## Linha LPV — animação 3D lowpoly de terror
+
+Vídeos 3D (Three.js via `@remotion/three`) sincronizados com uma narração pronta.
+Primeira produção: **LPV — SCP-096** (composição `LPV-SCP096`, pasta **LPV** no Studio).
+
+```bash
+npm run render:scp096
+```
+
+Renderiza o vídeo sem áudio e depois anexa `public/productions/scp-096/narracao.mp3`
+**sem recodificar** (áudio idêntico ao original). Saída versionada em
+`out/scp-096/lpv-scp096_<AAAAMMDD-HHMMSS>.mp4`. Opções extras vão para o `remotion render`
+(ex.: `-- --browser-executable=/caminho/chrome --gl=angle --concurrency=4`). Sem GPU, o
+WebGL roda por software (~0,8 s/quadro em 4 núcleos: ~1 h para 2min46s).
+
+Organização:
+
+```
+src/config/horrorTheme.ts       Paleta fria, neblina, luzes, pós-processamento, ritmo
+src/horror/
+  rig/skeleton.ts               Rig humanoide com IK de dois ossos (poses por intenção)
+  characters/                   Scp096, Human (sobrevivente/guardas), poses e ciclos
+  stage/                        Stage (canvas + câmera), sets (corredor, cela, salas),
+                                atmosphere (fluorescentes, giroflex, poeira, feixes),
+                                FeedScreen (CCTV/fotografia renderizadas em textura)
+  fx/PostFx.tsx                 Lente (gradação, motion blur), grão, vinheta, flashes
+  shot.tsx, ShotFrame.tsx       Tomadas ancoradas no tempo da narração, câmera na mão,
+                                tremor de impacto, rastro de movimento
+  test/Lab.tsx                  Composição LPV-Lab: confere modelos e poses
+src/compositions/Scp096/
+  beats.ts                      Batidas da narração (tempos por palavra da transcrição)
+  timeline.ts                   Decupagem: 58 tomadas, início/fim nas batidas
+  shots/act1..act5.tsx          As tomadas, por ato
+```
+
+Para outro relato: grave a narração, meça as batidas (transcrição com tempo por
+palavra), crie `beats.ts` + `timeline.ts` + tomadas reaproveitando personagens e cenários.
 
 ## Requisitos
 

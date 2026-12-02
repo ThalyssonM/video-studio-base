@@ -135,6 +135,32 @@ src/compositions/Scp096/
 Para outro relato: grave a narração, meça as batidas (transcrição com tempo por
 palavra), crie `beats.ts` + `timeline.ts` + tomadas reaproveitando personagens e cenários.
 
+### Sound design (pós-produção de áudio, sem novo render)
+
+```bash
+pip install -r scripts/sound/requirements.txt
+```
+
+```bash
+npm run sound:scp096 -- --video out/scp-096/<video-final>.mp4
+```
+
+`scripts/sound/scp096_sound_design.py` sintetiza (de forma determinística) ambiente da
+instalação, sons da cela, choro e grito do SCP-096, alarme, perseguição, guardas, sala de
+segurança e final, ancorados nas mesmas batidas de `beats.ts`. Mixagem:
+
+- a narração entra em **ganho unitário, sem processamento nem cortes** (a mix final menos a
+  camada de efeitos é igual à narração original);
+- ducking em duas bandas guiado pela própria voz (agudos dos efeitos abaixam mais sob a fala),
+  silêncios intencionais antes dos sustos e proteção de pico (os efeitos nunca levam a soma
+  acima de -1 dBFS; a voz nunca é limitada);
+- o vídeo é copiado sem recodificar; só a faixa de áudio é trocada (AAC 320 kbps).
+
+Saída em `out/scp-096/sound/<data>/`: vídeo `_sfx.mp4`, `mix_final.wav`, `sfx_mix.wav`,
+`stems/` (ambiente, criatura_voz, criatura, foley, alarme, textura — somam `sfx_mix`),
+`narracao_original.mp3` (cópia idêntica) e `cues.csv` (eventos e tempos). Para ajustar, edite
+níveis/tempos no script ou remixe os stems num editor por cima da narração original.
+
 ## Requisitos
 
 - Node.js `^20.19.0 || ^22.13.0 || >=24`

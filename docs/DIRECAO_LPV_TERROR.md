@@ -62,6 +62,15 @@ Granulação de filme, vinheta, gradação (contraste ↑, saturação ↓) e te
 (`FeedScreen`: monocromia esverdeada, linhas, ruído, interferência, carregamento
 progressivo). Tudo leve: a prioridade é a imersão.
 
+## Som
+
+- Narração intocada; efeitos e ambiente por baixo, com ducking guiado pela voz.
+- Ambiente constante e discreto (ventilação, zumbido elétrico, fluorescentes, ecos metálicos),
+  percebido sobretudo nas pausas; cai drasticamente nos momentos de esconderijo.
+- A criatura soa viva antes da revelação (respiração, soluços contidos), mas sem exagero.
+- Silêncio intencional antes dos sustos; cortes para preto = corte seco para o silêncio.
+- Impactos fortes, sem distorção; nada de música melódica — só texturas graves sem melodia.
+
 ## Formato
 
 Vertical 1080×1920, 30 fps; duração = duração exata da narração.

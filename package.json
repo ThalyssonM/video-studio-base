@@ -35,7 +35,8 @@
     "still:demo": "remotion still DemoVertical out/demo.png --frame=100",
     "upgrade": "remotion upgrade",
     "produce": "node scripts/produce.mjs",
-    "render:scp096": "node scripts/render-scp096.mjs"
+    "render:scp096": "node scripts/render-scp096.mjs",
+    "sound:scp096": "python3 scripts/sound/scp096_sound_design.py"
   },
   "allowScripts": {
     "esbuild": false

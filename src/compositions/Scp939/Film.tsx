@@ -26,7 +26,10 @@ export const Scp939Film: React.FC<{ withAudio?: boolean }> = ({ withAudio = true
       {withAudio ? (
         <>
           <Audio src={staticFile(SCP939_AUDIO.narration)} volume={1} />
-          <Audio src={staticFile(SCP939_AUDIO.soundscape)} volume={1} />
+          {/* O Remotion distribui a narração mono nos dois canais a -3 dB (lei de potência
+              constante); a paisagem estéreo recebe o mesmo ganho para manter as margens
+              projetadas em sound_design.py (efeitos sempre abaixo da voz). */}
+          <Audio src={staticFile(SCP939_AUDIO.soundscape)} volume={Math.SQRT1_2} />
         </>
       ) : null}
     </AbsoluteFill>

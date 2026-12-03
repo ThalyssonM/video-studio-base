@@ -8,5 +8,3 @@ build
 out
 
 build
-# Intermediário local do SCP-939 (a versão versionada é soundscape.flac)
-public/productions/scp-939/soundscape.wav

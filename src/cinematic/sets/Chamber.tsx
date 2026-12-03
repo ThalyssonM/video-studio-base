@@ -300,6 +300,74 @@ const knockedPose = (
   };
 };
 
+type Debris = {
+  position: [number, number, number];
+  rotation: [number, number, number];
+  size: [number, number, number];
+};
+
+/**
+ * Entulho determinístico: sorteia peças na área, descarta as que caem nas
+ * áreas livres ou encostam em outra peça e apoia cada uma no piso pela
+ * quina mais baixa (nada flutua nem atravessa o chão).
+ */
+const layoutDebris = (): Debris[] => {
+  const D = STAGE.chamber.debris;
+  const out: (Debris & { r: number })[] = [];
+  const hitsRect = (x: number, z: number, r: number) =>
+    D.clearRects.some(
+      (c) =>
+        x + r > c.x[0] && x - r < c.x[1] && z + r > c.z[0] && z - r < c.z[1],
+    );
+  const hitsCircle = (x: number, z: number, r: number) =>
+    D.clearCircles.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < r + cr);
+  const corner = new THREE.Vector3();
+  const euler = new THREE.Euler();
+  for (let i = 0; i < D.count; i++) {
+    for (let k = 0; k < 60; k++) {
+      const key = `db-${i}-${k}`;
+      const size: [number, number, number] = [
+        0.3 + random(`${key}-a`) * 0.9,
+        0.2 + random(`${key}-b`) * 0.5,
+        0.3 + random(`${key}-c`) * 0.8,
+      ];
+      const x = D.area.x[0] + random(`${key}-x`) * (D.area.x[1] - D.area.x[0]);
+      const z = D.area.z[0] + random(`${key}-z`) * (D.area.z[1] - D.area.z[0]);
+      const r = Math.hypot(size[0], size[2]) / 2;
+      if (hitsRect(x, z, r) || hitsCircle(x, z, r)) continue;
+      if (
+        out.some(
+          (o) => Math.hypot(o.position[0] - x, o.position[2] - z) < o.r + r,
+        )
+      )
+        continue;
+      const rotation: [number, number, number] = [
+        (random(`${key}-tx`) - 0.5) * 2 * D.tilt,
+        random(`${key}-yaw`) * Math.PI,
+        (random(`${key}-tz`) - 0.5) * 2 * D.tilt,
+      ];
+      euler.set(...rotation);
+      let low = Infinity;
+      for (const sx of [-0.5, 0.5])
+        for (const sy of [-0.5, 0.5])
+          for (const sz of [-0.5, 0.5]) {
+            corner
+              .set(sx * size[0], sy * size[1], sz * size[2])
+              .applyEuler(euler);
+            low = Math.min(low, corner.y);
+          }
+      out.push({ position: [x, -low - D.sink, z], rotation, size, r });
+      break;
+    }
+  }
+  return out.map(({ position, rotation, size }) => ({
+    position,
+    rotation,
+    size,
+  }));
+};
+export const CHAMBER_DEBRIS = layoutDebris();
+
 export const Chamber: React.FC<ChamberProps> = ({
   time,
   acid = CH.acidFull,
@@ -864,29 +932,15 @@ export const Chamber: React.FC<ChamberProps> = ({
       {/* destruição */}
       {destroyed > 0 ? (
         <group>
-          {Array.from({ length: 22 }, (_, i) => (
+          {CHAMBER_DEBRIS.map((d, i) => (
             <mesh
               key={`deb-${i}`}
-              position={[
-                (random(`db-x-${i}`) - 0.5) * 16,
-                0.2 + random(`db-y-${i}`) * 0.3,
-                TD / 2 + 0.5 + random(`db-z-${i}`) * 6,
-              ]}
-              rotation={[
-                random(`db-r1-${i}`) * 3,
-                random(`db-r2-${i}`) * 3,
-                random(`db-r3-${i}`) * 3,
-              ]}
+              position={d.position}
+              rotation={d.rotation}
               material={i % 3 ? M.concrete : M.metalDark}
               castShadow
             >
-              <boxGeometry
-                args={[
-                  0.3 + random(`db-a-${i}`) * 0.9,
-                  0.2 + random(`db-b-${i}`) * 0.5,
-                  0.3 + random(`db-c-${i}`) * 0.8,
-                ]}
-              />
+              <boxGeometry args={d.size} />
             </mesh>
           ))}
           <Smoke

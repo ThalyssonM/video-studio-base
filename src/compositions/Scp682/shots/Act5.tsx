@@ -90,10 +90,11 @@ const ContainedCreature: React.FC<{
   />
 );
 
+// colunas da equipe com ≥ 0,5 m de folga dos consoles arremessados
 const TEAM: Vec3[] = [
-  [-1.7, 0, 11.3],
+  [-1.0, 0, 11.3],
   [0.5, 0, 11.9],
-  [2.5, 0, 11.1],
+  [1.9, 0, 11.1],
 ];
 
 /** 100,3–104,2 s — "Quando a equipe de resposta chegou, a contenção estava destruída." */
@@ -476,7 +477,8 @@ export const ReviewShot: React.FC<ShotProps> = ({ start }) => {
 // ------------------------------------------------------------ gravação da câmera de segurança
 
 const CCTV_CAM: Vec3 = [-6.5, 7.6, 11.5];
-const CCTV_POS: Vec3 = [0.6, 0, 2.2];
+// cauda longe da parede do fundo (z −4) e cabeça virada sem tocar o vidro (z 4)
+const CCTV_POS: Vec3 = [0.6, 0, 2.5];
 
 /** Estado do SCP-682 na gravação: encara a câmera em E.headTurn e sorri em E.grin. */
 const recorded = (T: number) => {

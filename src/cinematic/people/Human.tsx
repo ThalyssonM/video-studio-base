@@ -163,6 +163,13 @@ const node = (
 const at = (o: THREE.Object3D, p: readonly [number, number, number]) =>
   o.localToWorld(new THREE.Vector3(p[0], p[1], p[2]));
 
+/** Fuzil preso ao tronco; pontos onde as mãos o seguram (no espaço do fuzil). */
+// coronha encostada no ombro direito, cano na altura do queixo
+const RIFLE_MOUNT: [number, number, number] = [-0.07, 0.42, 0.3];
+const RIFLE_GRIP: [number, number, number] = [0, -0.1, 0.05];
+const RIFLE_FORE: [number, number, number] = [0, -0.05, 0.13];
+const RIFLE_MUZZLE: [number, number, number] = [0, 0.015, 0.6];
+
 /**
  * Juntas do corpo em coordenadas do mundo, com a mesma hierarquia do modelo
  * (pelve → coxa → canela → pé; tronco → braço → antebraço → mão). Usado para
@@ -207,6 +214,7 @@ export const humanLandmarks = (
     return { sh, el };
   });
   const neck = node(torso, [0, 0.46, 0], [P.neckX, 0, 0]);
+  const rifle = node(torso, RIFLE_MOUNT, [P.rifleX, P.rifleY, 0]);
   root.updateMatrixWorld(true);
   return {
     pelvis: at(pelvis, [0, -0.1, 0]),
@@ -215,7 +223,13 @@ export const humanLandmarks = (
     toes: legs.map((l) => at(l.ankle, [0, -0.07, 0.175])),
     elbows: arms.map((a) => at(a.el, [0, 0, 0])),
     hands: arms.map((a) => at(a.el, [0, -0.35, 0.005])),
+    /** Centro da palma (onde a mão segura algo). */
+    palms: arms.map((a) => at(a.el, [0, -0.3, 0.005])),
     head: at(neck, [0, 0.2, 0.02]),
+    /** Empunhadura (mão direita) e guarda-mão (mão esquerda) do fuzil. */
+    rifleGrip: at(rifle, RIFLE_GRIP),
+    rifleFore: at(rifle, RIFLE_FORE),
+    rifleMuzzle: at(rifle, RIFLE_MUZZLE),
   };
 };
 
@@ -636,21 +650,18 @@ export const Human: React.FC<Props> = ({
             </group>
           </group>
           {L.rifle ? (
-            <group
-              position={[-0.02, 0.32, 0.18]}
-              rotation={[P.rifleX, P.rifleY, 0]}
-            >
+            <group position={RIFLE_MOUNT} rotation={[P.rifleX, P.rifleY, 0]}>
               <B m={m.metal} p={[0, 0, 0.12]} s={[0.05, 0.08, 0.42]} />
               <B m={m.metal} p={[0, 0.015, 0.42]} s={[0.022, 0.022, 0.28]} />
               <B
                 m={m.metal}
-                p={[0, -0.08, 0.15]}
+                p={[0, -0.08, RIFLE_GRIP[2]]}
                 s={[0.035, 0.12, 0.05]}
                 r={[0.25, 0, 0]}
               />
               <B m={m.metal} p={[0, -0.02, -0.16]} s={[0.045, 0.09, 0.16]} />
               {muzzle > 0.02 ? (
-                <group position={[0, 0.015, 0.6]}>
+                <group position={RIFLE_MUZZLE}>
                   <mesh
                     geometry={geo.cone}
                     material={m.flash}

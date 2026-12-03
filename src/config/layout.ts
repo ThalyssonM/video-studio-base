@@ -82,6 +82,33 @@ export const STAGE = {
       /** Duração do arremesso (s), a partir do vidro estourado. */
       knockSeconds: 0.45,
     },
+    /**
+     * Entulho da câmara destruída: peças apoiadas no chão, sem invadir o
+     * caminho aberto pela criatura/equipe, os consoles nem umas às outras.
+     */
+    debris: {
+      count: 22,
+      area: { x: [-8, 8] as const, z: [4.6, 10.8] as const },
+      /** Retângulos livres (x, z) no mundo. */
+      clearRects: [
+        // rombo no vidro + corredor da equipe de resposta
+        { x: [-3.0, 3.3] as const, z: [3.9, 12.6] as const },
+        // consoles que ficaram no lugar (com monitores) e cadeira
+        { x: [-5.6, -2.8] as const, z: [6.5, 7.9] as const },
+        { x: [2.8, 5.6] as const, z: [6.5, 7.9] as const },
+        { x: [-4.75, -3.65] as const, z: [7.65, 8.75] as const },
+        // montante caído
+        { x: [-3.3, -2.1] as const, z: [4.6, 7.2] as const },
+      ],
+      /** Círculos livres (x, z, raio) em volta dos objetos arremessados. */
+      clearCircles: [
+        [3.5, 9.2, 1.45],
+        [2.85, 6.25, 0.5],
+      ] as const,
+      /** Inclinação máxima das peças (rad) e quanto afundam no piso (m). */
+      tilt: 0.3,
+      sink: 0.015,
+    },
   },
   securityOffice: {
     width: 6,

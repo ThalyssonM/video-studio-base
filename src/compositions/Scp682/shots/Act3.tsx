@@ -9,7 +9,11 @@ import {
 } from "../../../cinematic/core/anim";
 import { CameraRig, Stage, useShotTime } from "../../../cinematic/core/stage";
 import { Scp682, type CreatureHit } from "../../../cinematic/creature/Scp682";
-import { Human } from "../../../cinematic/people/Human";
+import {
+  Human,
+  groundPose,
+  humanLandmarks,
+} from "../../../cinematic/people/Human";
 import {
   aiming,
   idle,
@@ -125,8 +129,13 @@ const guardYaw = (g: Vec3, T: number) => {
   const c = chestWorld(T);
   return Math.atan2(c[0] - g[0], c[2] - g[2]);
 };
+/** Boca do cano no espaço do guarda (mesma pose de mira usada na cena). */
+const MUZZLE_LOCAL: Vec3 = (() => {
+  const m = humanLandmarks(groundPose(aiming(0, 0)), [0, 0, 0], 0).rifleMuzzle;
+  return [m.x, m.y, m.z];
+})();
 const muzzleWorld = (gi: number, T: number): Vec3 =>
-  toWorld([-0.02, 1.34, 0.78], GUARDS[gi], guardYaw(GUARDS[gi], T));
+  toWorld(MUZZLE_LOCAL, GUARDS[gi], guardYaw(GUARDS[gi], T));
 
 const muzzleOf = (gi: number, T: number) =>
   Math.min(

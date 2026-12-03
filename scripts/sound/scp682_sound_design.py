@@ -8,11 +8,17 @@ public/productions/scp-682/efeitos.mp3, que o Remotion soma à narração.
 
 Regras de mixagem (prioridade: narração > efeitos > ambiente/trilha):
   * A narração NÃO é processada aqui: só é lida para medir onde há voz.
-  * Ducking multibanda guiado pela voz: a faixa de inteligibilidade (250 Hz–4,5 kHz)
-    é a que mais abaixa; graves e agudos abaixam menos, então a ambientação continua
-    presente sob a voz, sem mascarar palavras.
-  * Proteção de fala: em cada janela de 10 ms com voz, a energia dos efeitos na faixa
-    de fala fica pelo menos SPEECH_SNR_DB abaixo da energia da narração.
+  * Ambiente e efeitos tocam o filme inteiro, inclusive durante a fala: nada é
+    silenciado sob a voz.
+  * Automação de volume guiada pela voz, por banda e por grupo (camas contínuas x
+    efeitos pontuais): recuo fixo e suave (ataque ~60 ms, liberação ~450 ms, sem
+    "bombear") + correção extra só quando um efeito ameaça a inteligibilidade
+    (fala SPEECH_SNR_DB acima dos efeitos na faixa 250 Hz–4,5 kHz). O recuo total
+    tem limite (MAX_DUCK_DB), então os efeitos continuam audíveis sob a narração.
+  * As camas contínuas têm um recorte fixo na faixa da fala (BED_SPEECH_CARVE_DB):
+    graves e agudos ficam cheios, a voz ganha espaço sem que o ambiente suma.
+  * Teto relativo à voz: enquanto o narrador fala, o volume percebido (filtro K da
+    BS.1770) dos efeitos fica pelo menos VOICE_LEAD_LU abaixo do nível da fala.
   * Limitador só na trilha de efeitos, para que narração + efeitos não passem de
     CEILING (a narração segue com ganho 1).
 
@@ -31,20 +37,32 @@ from pathlib import Path
 
 import numpy as np
 from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
-from scipy.signal import butter, fftconvolve, sosfilt, sosfiltfilt
+from scipy.signal import butter, fftconvolve, lfilter, sosfilt, sosfiltfilt
 
 ROOT = Path(__file__).resolve().parents[2]
 CUES = ROOT / "src/compositions/Scp682/cues.json"
 
 SR = 48000
 CEILING = 0.944  # -0.5 dBFS para narração + efeitos
-SPEECH_SNR_DB = 12.0  # fala acima dos efeitos na faixa de inteligibilidade
+SPEECH_SNR_DB = 6.0
+VOICE_LEAD_LU = 4.0  # enquanto há fala, efeitos pelo menos isso abaixo da voz (volume percebido)
+# pré-filtro K da ITU-R BS.1770 (48 kHz): prateleira de agudos + passa-altas
+K_SHELF = ([1.53512485958697, -2.69169618940638, 1.19839281085285], [1.0, -1.69065929318241, 0.73248077421585])
+K_HIGHPASS = ([1.0, -2.0, 1.0], [1.0, -1.99004745483398, 0.99007225036621])  # fala acima dos efeitos na faixa de inteligibilidade (sílabas)
 VOICE_ON_DB = -42.0  # RMS (10 ms) acima do qual a janela conta como voz
-# níveis gerais dos grupos (antes do ducking): efeitos > ambiente/trilha
-BUS_DB = {"sfx": -4.0, "amb": 4.0, "music": -2.0, "reverb": -3.0}
+# níveis gerais dos grupos (antes da automação): efeitos > ambiente/trilha
+BUS_DB = {"sfx": -2.0, "amb": 13.0, "music": 4.0, "reverb": 2.0}
 # bandas: graves (<250 Hz), fala (250 Hz–4,5 kHz), agudos (>4,5 kHz)
-BASE_DUCK_DB = (0.0, -3.0, -2.0)  # recuo fixo sob a voz
-BAND_SNR_DB = (-12.0, SPEECH_SNR_DB, 0.0)  # voz pelo menos X dB acima dos efeitos, por banda
+# recuo fixo sob a voz, por grupo: camas contínuas (ambiente/trilha) e efeitos pontuais
+BASE_DUCK_DB = {"beds": (-1.0, -4.0, -2.0), "spots": (-1.0, -2.0, -1.0)}
+BAND_SNR_DB = (-14.0, SPEECH_SNR_DB, -2.0)  # voz pelo menos X dB acima dos efeitos, por banda
+# recuo máximo sob a voz, por grupo: os efeitos nunca somem (os pontuais podem
+# abaixar mais por instantes para não cobrir uma sílaba)
+MAX_DUCK_DB = {"beds": (-3.0, -8.0, -5.0), "spots": (-8.0, -20.0, -12.0)}
+# recorte fixo das camas na faixa da fala (dB): graves e agudos ficam cheios
+BED_SPEECH_CARVE_DB = -6.0
+MUSIC_AS_SFX_DB = BUS_DB["music"] - BUS_DB["sfx"]
+ATTACK_S, RELEASE_S, LOOKAHEAD_S = 0.02, 0.6, 0.03
 
 # ----------------------------------------------------------------------------- utilitários
 
@@ -564,6 +582,41 @@ def s_slide(rng, dur=0.5):
     return fade(norm(fr * env_pts(n, [(0, 0), (0.05, 1), (dur * 0.8, 0.6), (dur, 0)])))
 
 
+def s_groan(rng, dur=2.5):
+    """Rangido grave de estrutura/tubulação (vibração metálica)."""
+    n = ns(dur)
+    t = tt(n)
+    f0 = rng.uniform(38, 70) * (1 + 0.12 * slow_noise(n, rng, 0.8))
+    rate = rng.uniform(14, 30)
+    stick = np.clip(np.sin(2 * np.pi * rate * t + 2 * slow_noise(n, rng, 2)), 0, None) ** 6
+    body = bp(saw(f0) * (0.4 + stick), 120, 900)
+    res = svf_bp(rng.standard_normal(n), 300 + 120 * slow_noise(n, rng, 1), 12) * stick
+    y = norm(body) + 0.5 * norm(res)
+    return fade(norm(y) * np.sin(np.pi * t / dur) ** 1.5, 0.05, 0.1)
+
+
+def s_static(rng, dur=0.6):
+    """Interferência de rádio sem fala: chiado, estalos e corte do squelch."""
+    n = ns(dur)
+    t = tt(n)
+    w = rng.standard_normal(n)
+    hiss = bp(w, 700, 3800) * (0.6 + 0.4 * np.abs(slow_noise(n, rng, 11)))
+    crack = hp(w * (rng.random(n) > 0.993) * 9, 1800)
+    whine = 0.15 * sine(np.full(n, rng.uniform(1600, 2600))) * (rng.random() > 0.5)
+    y = norm(hiss + crack + whine)
+    y[: ns(0.03)] *= 2.2
+    return fade(y, 0.004, 0.03)
+
+
+def s_valve(rng, dur=0.9):
+    """Válvula aliviando pressão (câmara de contenção)."""
+    n = ns(dur)
+    t = tt(n)
+    hiss = hp(rng.standard_normal(n), 2200) * env_pts(n, [(0, 0), (0.04, 1), (dur * 0.5, 0.6), (dur, 0)])
+    knock = lp(rng.standard_normal(n), 400) * np.exp(-t / 0.03)
+    return fade(norm(norm(hiss) + 0.6 * norm(knock)))
+
+
 def s_clicks(rng, count=3, spread=0.35):
     n = ns(spread + 0.1)
     y = np.zeros(n)
@@ -674,11 +727,40 @@ def build(dur, E, shots):
     tape = hiss * (1 + 0.2 * slow_noise(n, rng, 4)) + norm_rms(hum, -46) + bp(chamber, 300, 3000) * 0.5
     mx.add_full(widen(tape * W["cctv"], rng, 0.3), "amb")
 
-    # máquinas distantes: batidas metálicas soltas com muita reverberação
-    for i, T in enumerate(np.cumsum(rng_for("clank").uniform(4, 9, 30))):
+    # ecos distantes da instalação: batidas metálicas soltas com muita reverberação
+    for i, T in enumerate(np.cumsum(rng_for("clank").uniform(2.2, 5.5, 70))):
         if T < E["blackAt"] - 1:
             r = R(T)
-            mx.add(lp(s_metal(rng_for(f"clank{i}"), 1.2, 160, 10, 0.4), 1500), T, -36, pan=rng.uniform(-0.8, 0.8), room=r, send_db=0)
+            mx.add(lp(s_metal(rng_for(f"clank{i}"), 1.2, 160, 10, 0.4), 1500), T, -33, "amb", pan=rng.uniform(-0.8, 0.8), room=r, send_db=2)
+
+    # vibração metálica: a estrutura e a tubulação rangem o tempo todo
+    for i, T in enumerate(np.cumsum(rng_for("groan").uniform(4.0, 8.5, 40))):
+        if T < E["blackAt"] - 2:
+            mx.add(s_groan(rng_for(f"groan{i}"), rng_for(f"gd{i}").uniform(1.8, 3.6)), T, -31, "amb",
+                   pan=rng_for(f"gp{i}").uniform(-0.7, 0.7), room=R(T), send_db=-2)
+
+    # interferência de rádio esporádica no canal da segurança (sem vozes)
+    for i, T in enumerate(np.cumsum(rng_for("rint").uniform(5.0, 11.0, 30)) + 6.0):
+        if T < 128.5 and not any(a - 1.0 < T < b + 1.0 for a, b in E["radio"]):
+            mx.add(s_static(rng_for(f"st{i}"), rng_for(f"sd{i}").uniform(0.25, 0.8)), T, -35, "amb",
+                   pan=rng_for(f"sp{i}").uniform(0.1, 0.6), room=R(T), send_db=-12)
+
+    # câmara de contenção: bomba de circulação do ácido e válvulas de alívio
+    pump = np.zeros(n)
+    for T in np.arange(0.4, dur, 2.35):
+        i0 = ns(T)
+        m = min(n - i0, ns(1.4))
+        tp = tt(m)
+        pump[i0 : i0 + m] += lp(rng.standard_normal(m), 220, 4) * np.sin(np.pi * tp / 1.4) ** 2
+    valves = np.zeros(n)
+    for j, T in enumerate(np.cumsum(rng_for("valve").uniform(5.0, 9.0, 30))):
+        x = s_valve(rng_for(f"v{j}"), 0.9)
+        i0 = ns(T)
+        m = min(n - i0, len(x))
+        if m > 0:
+            valves[i0 : i0 + m] += x[:m]
+    machinery = norm_rms(pump, -41) + norm_rms(valves, -47)
+    mx.add_full(widen(machinery * (W["chamber"] + 0.5 * W["tank"] + 0.6 * W["cctv"]), rng, 0.6), "amb", room="chamber", send_db=-10)
 
     # ------------------------------------------------ trilha: drones graves, pulsos e golpes
     inten = k([(0, 0.25), (E["eyeOpen"], 0.7), (5.4, 0.45), (20, 0.5), (27.8, 0.55), (E["alarm"], 0.85),
@@ -701,14 +783,15 @@ def build(dur, E, shots):
             mx.add(thump, T, -16 + 4 * ((T - a) / (b - a)), "music")
             T += 60 / bpm
 
-    braam = lambda T, g, key: mx.add(s_cluster(rng_for(key)), T, g, "music", room="chamber", send_db=-8)  # noqa: E731
+    # golpes pontuais da trilha vão no grupo dos efeitos pontuais (MUSIC_AS_SFX_DB compensa o nível do grupo)
+    braam = lambda T, g, key: mx.add(s_cluster(rng_for(key)), T, g + MUSIC_AS_SFX_DB, "sfx", room="chamber", send_db=-8)  # noqa: E731
     braam(E["killHit"], -14, "b1")
     braam(E["glassBreak"], -15, "b2")
     braam(E["doorShut"], -13, "b3")
     braam(E["stinger"], -12, "b4")
     braam(E["finalHit"], -9, "b5")
-    mx.add(s_reverse_swell(rng_for("sw1"), 1.4), E["stinger"] - 1.4, -22, "music")
-    mx.add(s_reverse_swell(rng_for("sw2"), 1.2), E["killHit"] - 1.2, -26, "music")
+    mx.add(s_reverse_swell(rng_for("sw1"), 1.4), E["stinger"] - 1.4, -22 + MUSIC_AS_SFX_DB, "sfx")
+    mx.add(s_reverse_swell(rng_for("sw2"), 1.2), E["killHit"] - 1.2, -26 + MUSIC_AS_SFX_DB, "sfx")
 
     # ------------------------------------------------ ato 1: o olho, o corredor, as celas
     mx.add(s_wet(rng_for("eye1"), 0.7), E["eyeOpen"], -18, room="tank", send_db=-4)
@@ -789,6 +872,19 @@ def build(dur, E, shots):
     mx.add(s_roar(rng_for("lunger"), 0.8, 92, 1.4, 1.2), E["lunge"], -10, room="chamber", send_db=-6)
     mx.add(s_glass(rng_for("glass"), 2.2, 120), E["glassBreak"], -7, room="chamber", send_db=-4)
     mx.add(s_boom(rng_for("glassb"), 2.0, 80, 35), E["glassBreak"], -12, room="chamber")
+    # rombo: montante arrancado, consoles e cadeira arremessados e caindo, faíscas
+    # (tempos de STAGE.chamber.breach: arremesso começa 0,05 s após o vidro e dura 0,45 s)
+    gb, knock_s = E["glassBreak"], 0.45
+    mx.add(s_metal(rng_for("mullion"), 2.0, 140, 14, 1.2), gb + 0.05, -10, pan=-0.15, room="chamber", send_db=-4)
+    mx.add(s_metal(rng_for("mullionfall"), 1.4, 95, 10, 0.8), gb + 0.62, -15, pan=-0.35, room="chamber", send_db=-6)
+    for j, (p, key) in enumerate(((-0.45, "c1"), (0.5, "c2"))):
+        mx.add(s_metal(rng_for(f"smash{key}"), 1.6, 210, 12, 1.0), gb + 0.07 + 0.03 * j, -11, pan=p, room="chamber", send_db=-6)
+        mx.add(s_creature_step(rng_for(f"land{key}")), gb + 0.05 + knock_s + 0.02 * j, -13, pan=p, room="chamber", send_db=-6)
+        mx.add(lp(s_metal(rng_for(f"landm{key}"), 1.2, 120, 10, 0.8), 3000), gb + 0.05 + knock_s + 0.02 * j, -16, pan=p, room="chamber")
+        for k2, dt in enumerate((0.5, 1.7, 3.1)):
+            mx.add(s_spark(rng_for(f"ks{key}{k2}")), gb + dt, -21, pan=p, room="chamber", send_db=-8)
+    mx.add(s_metal(rng_for("chairfall"), 0.8, 380, 8, 0.6), gb + 0.5, -20, pan=0.55, room="chamber")
+    mx.add(lp(s_glass(rng_for("fallglass"), 2.5, 50), 6000), gb + 0.4, -19, room="chamber", send_db=-6)
 
     # ------------------------------------------------ ato 3: tiros, impactos, placas ósseas
     rg = rng_for("guns")
@@ -829,6 +925,9 @@ def build(dur, E, shots):
         mx.add(s_metal(rng_for(f"ds{j}"), 2.6, 95, 18, 1.2), T, -9, pan=(-0.4, 0.4, 0)[j], room="corridor", send_db=-2)
         mx.add(s_boom(rng_for(f"dsb{j}"), 2.2, 65, 30), T, -14, room="corridor")
         mx.add(s_roar(rng_for(f"dsr{j}"), 0.9, 62, 1.2, 0.6), T + 0.15, -19, room="corridor", send_db=-4)
+    for j, T in enumerate(E["doorSmash"]):  # destroços e vidro caindo depois de cada porta arrebentada
+        mx.add(lp(s_glass(rng_for(f"dsg{j}"), 1.4, 25), 5000), T + 0.35, -22, pan=(-0.4, 0.4, 0)[j], room="corridor", send_db=-6)
+        mx.add(lp(s_metal(rng_for(f"dsf{j}"), 0.7, 420, 6, 0.6), 4000), T + 0.8, -24, pan=(-0.3, 0.3, 0.1)[j], room="corridor")
     mx.add(s_whoosh(rng_for("lb"), 0.45), E["lookBack"], -20, room="corridor")
     mx.add(s_roar(rng_for("lookg"), 1.4, 52, 1.6, 0.5), E["lookGrowl"], -12, room="corridor", send_db=-4)
     for j, T in enumerate(E["creatureSteps"]):
@@ -858,6 +957,9 @@ def build(dur, E, shots):
         mx.add(lp(s_metal(rng_for(key), 3.2, 60, 20, 1.4), 2500, 4), T, g - 2, room="corridor", send_db=-2)
         mx.add(s_boom(rng_for(key + "b"), 3.8, 75, 24), T, g, room="corridor")
     mx.add(s_spark(rng_for("out"), 0.6), E["impact2"] + 0.03, -14, room="corridor")
+    for j, T in enumerate((E["impact1"], E["impact2"])):  # poeira, parafusos e luminária caindo
+        mx.add(lp(s_glass(rng_for(f"if{j}"), 1.6, 30), 4500), T + 0.4, -23, pan=(0.3, -0.3)[j], room="corridor", send_db=-4)
+        mx.add(lp(s_metal(rng_for(f"ifm{j}"), 0.8, 520, 6, 0.5), 4000), T + 0.9, -25, pan=(-0.2, 0.25)[j], room="corridor")
     nt = ns(3.0)
     tinn = np.sin(2 * np.pi * 3520 * tt(nt)) * np.exp(-tt(nt) / 1.2) * env_pts(nt, [(0, 0), (0.3, 1), (3.0, 0.2)])
     mx.add(fade(tinn), E["impact2"] + 0.25, -42)
@@ -896,7 +998,7 @@ def build(dur, E, shots):
     hb0, hb1 = E["heartbeat"]
     T = hb0
     while T < hb1:
-        mx.add(s_heartbeat(rng_for(f"hb{T:.2f}")), T, -12, "music")
+        mx.add(s_heartbeat(rng_for(f"hb{T:.2f}")), T, -12 + MUSIC_AS_SFX_DB, "sfx")
         T += 60 / (62 + 18 * (T - hb0) / (hb1 - hb0))
     mx.add(s_wet(rng_for("eye2"), 0.8), E["eyeOpenNow"], -15, room="tank", send_db=-4)
     mx.add(s_boom(rng_for("eye2b"), 2.5, 55, 28), E["eyeOpenNow"], -16, room="tank")
@@ -907,6 +1009,11 @@ def build(dur, E, shots):
     mx.add(s_roar(rng_for("final"), 0.9, 64, 1.5, 0.8), E["finalHit"] - 0.06, -14, room="tank", send_db=-6)
     mx.add(s_boom(rng_for("fh"), 3.0, 80, 24), E["finalHit"], -3, room="chamber")
     mx.add(s_metal(rng_for("fhm"), 2.4, 55, 16, 1.0), E["finalHit"], -12, room="chamber", send_db=0)
+
+    # camas mais presentes nos trechos calmos, onde não há ação para preencher o som
+    calm_db = k([(0, 3), (E["alarm"] - 1, 3), (E["alarm"] + 1, 0), (100.3, 0), (103, 3),
+                 (E["headTurn"] - 1, 3), (E["headTurn"] + 1, 1), (E["monitorsDie"][0], 3), (dur, 3)])
+    mx.bus["amb"] *= db(calm_db)[None, :]
     return mx
 
 
@@ -938,9 +1045,11 @@ def finalize(mx, narr, E, report):
     cut = ns(E["blackAt"])
     tail = np.ones(n)
     tail[cut:] = np.exp(-tt(n - cut) / 0.12)
-    stem = mx.bus["sfx"] * db(BUS_DB["sfx"]) + mx.bus["amb"] * tail * db(BUS_DB["amb"]) + mx.bus["music"] * db(BUS_DB["music"]) + wet * db(BUS_DB["reverb"])
+    beds = mx.bus["amb"] * tail * db(BUS_DB["amb"]) + mx.bus["music"] * db(BUS_DB["music"])
+    # a reverberação acompanha os efeitos pontuais (caudas de rugidos e impactos)
+    spots = mx.bus["sfx"] * db(BUS_DB["sfx"]) + wet * db(BUS_DB["reverb"])
 
-    # --- ducking multibanda guiado pela voz
+    # --- automação de volume guiada pela voz (por banda e por grupo)
     hop, win = ns(0.01), 1024
     bands = [(20, 250), (250, 4500), (4500, 16000)]
     ev = frame_energy(narr, bands, hop, win)
@@ -952,36 +1061,71 @@ def finalize(mx, narr, E, report):
     # referência da voz = nível das sílabas vizinhas (±45 ms), não o vale entre elas
     ref = [maximum_filter1d(e, 9) for e in ev]
 
-    lo_s = sosfiltfilt(_sos("lowpass", 250, 4), stem, axis=1)
-    hi_s = sosfiltfilt(_sos("highpass", 4500, 4), stem, axis=1)
-    split = (lo_s, stem - lo_s - hi_s, hi_s)
+    def split3(x):
+        lo_s = sosfiltfilt(_sos("lowpass", 250, 4), x, axis=1)
+        hi_s = sosfiltfilt(_sos("highpass", 4500, 4), x, axis=1)
+        return (lo_s, x - lo_s - hi_s, hi_s)
 
     def band_energy(x, band):
         return np.maximum(frame_energy(x[0], [band], hop, win)[0], frame_energy(x[1], [band], hop, win)[0])[:nfr]
 
-    def smooth_gain(gd):
-        # ataque antecipado de 30 ms, sustentação de 150 ms, suavização de 50 ms
-        gd = minimum_filter1d(np.maximum(gd, -40.0), 19, origin=6)
-        gd = uniform_filter1d(gd, 5)
-        return 10 ** (np.interp(np.arange(n), centers, gd) / 20), gd
+    def ar_smooth(gd):
+        """Curva de ganho (dB por janela de 10 ms): antecipa o ataque, desce em ATTACK_S, volta em RELEASE_S."""
+        gd = minimum_filter1d(gd, 2 * ns(LOOKAHEAD_S) // hop + 1, origin=-(ns(LOOKAHEAD_S) // hop))
+        a_att = np.exp(-hop / (ATTACK_S * SR))
+        a_rel = np.exp(-hop / (RELEASE_S * SR))
+        out = np.empty_like(gd)
+        cur = 0.0
+        for i, g in enumerate(gd):
+            a = a_att if g < cur else a_rel
+            cur = g + (cur - g) * a
+            out[i] = cur
+        return out
 
-    out = np.zeros_like(stem)
+    def to_samples(gd):
+        return 10 ** (np.interp(np.arange(n), centers, gd) / 20)
+
+    lo_b, mid_b, hi_b = split3(beds)
+    groups = {"beds": (lo_b, mid_b * db(BED_SPEECH_CARVE_DB), hi_b), "spots": split3(spots)}
+    venv = ar_smooth(-voice) * -1.0  # 0..1, com ataque/liberação suaves
+    out = np.zeros_like(beds)
     stats = {}
     for b in range(3):
-        es = band_energy(split[b], bands[b]) * 10 ** (BASE_DUCK_DB[b] * voice / 10)
+        # 1) recuo fixo e suave de cada grupo sob a voz
+        base = {g: BASE_DUCK_DB[g][b] * venv for g in groups}
+        es = sum(band_energy(groups[g][b], bands[b]) * 10 ** (base[g] / 10) for g in groups)
+        # 2) correção extra só se a fala perderia inteligibilidade, com teto de profundidade
         need = np.minimum(1.0, ref[b] / (es * 10 ** (BAND_SNR_DB[b] / 10) + 1e-18))
-        gd = BASE_DUCK_DB[b] * voice + 10 * np.log10(np.where(voice > 0, need, 1.0))
-        g_s, gd = smooth_gain(gd)
-        out += split[b] * g_s
-        stats[f"duck_band{b}_db_median"] = round(float(np.median(gd[voice > 0])), 2)
-        stats[f"duck_band{b}_db_p90"] = round(float(np.percentile(gd[voice > 0], 10)), 2)
+        extra = ar_smooth(10 * np.log10(np.where(voice > 0, need, 1.0)))
+        stats[f"extra_band{b}_db_median"] = round(float(np.median(extra[voice > 0])), 2)
+        stats[f"extra_band{b}_db_p10"] = round(float(np.percentile(extra[voice > 0], 10)), 2)
+        stats[f"extra_band{b}_db_p90"] = round(float(np.percentile(extra[voice > 0], 90)), 2)
+        for g in groups:
+            gd = np.maximum(base[g] + extra, MAX_DUCK_DB[g][b])
+            out += groups[g][b] * to_samples(gd)
+            stats[f"duck_{g}_band{b}_db_median"] = round(float(np.median(gd[voice > 0])), 2)
+            stats[f"duck_{g}_band{b}_db_p10"] = round(float(np.percentile(gd[voice > 0], 10)), 2)
 
-    # segunda passada (banda larga): pega vazamentos entre bandas e caudas de reverberação
-    fin = band_energy(out, bands[1])
-    need = np.minimum(1.0, ref[1] / (fin * 10 ** (SPEECH_SNR_DB / 10) + 1e-18))
-    g_s, gd = smooth_gain(10 * np.log10(np.where(voice > 0, need, 1.0)))
-    out *= g_s[None, :]
-    stats["safety_pass_db_p90"] = round(float(np.percentile(gd[voice > 0], 10)), 2)
+    # --- teto relativo à voz: enquanto o narrador fala, o volume percebido (K, janelas
+    # de 400 ms) dos efeitos fica pelo menos VOICE_LEAD_LU abaixo do nível da fala
+    # ao redor (máximo em ±300 ms, para não medir contra o vale entre palavras)
+    def k_energy(x):
+        y = lfilter(*K_SHELF, x, axis=-1)
+        y = lfilter(*K_HIGHPASS, y, axis=-1)
+        return y**2
+
+    kn = 2.0 * k_energy(narr)  # no filme a narração toca igual em L e R
+    win_m = ns(0.4)
+    ci = np.minimum(centers, n - 1)
+    ln = 10 * np.log10(uniform_filter1d(kn, win_m)[ci] + 1e-12)
+    ls = 10 * np.log10(uniform_filter1d(k_energy(out).sum(axis=0), win_m)[ci] + 1e-12)
+    ln = maximum_filter1d(ln, 61)
+    speaking = (voice > 0) & (ln > ln.max() - 30)
+    over = np.where(speaking, np.maximum(0.0, ls - (ln - VOICE_LEAD_LU)), 0.0)
+    g_lead = ar_smooth(-over)
+    out *= to_samples(g_lead)[None, :]
+    stats["voice_lead_gain_db_p1"] = round(float(np.percentile(g_lead[speaking], 1)), 2)
+    stats["voice_lead_active_share"] = round(float((g_lead[speaking] < -0.5).mean()), 3)
 
     # --- limitador da trilha contra a soma com a narração
     over = (np.abs(out) + np.abs(narr)[None, :]).max(axis=0)
@@ -997,7 +1141,15 @@ def finalize(mx, narr, E, report):
     fin = band_energy(out, bands[1])
     snr_ref = 10 * np.log10(ref[1] / fin)[voiced]
     snr_inst = 10 * np.log10(ev[1] / fin)[voiced]
+    low = np.nonzero(voiced)[0][10 * np.log10(ref[1] / fin)[voiced] < 3.0] * hop / SR
+    report["speech_snr_below3db_by_5s"] = {f"{int(a)}": int(c) for a, c in zip(*np.unique((low // 5) * 5, return_counts=True))}
     st_rms = np.sqrt(uniform_filter1d((out**2).mean(axis=0), ns(1.0)))[: ns(E["blackAt"])]
+    # efeitos sob a voz x nas pausas (RMS de 400 ms, só até o corte para o preto)
+    w4 = 10 * np.log10(uniform_filter1d((out**2).mean(axis=0), ns(0.4))[centers[centers < ns(E["blackAt"])]] + 1e-12)
+    v4 = voice[: len(w4)] > 0
+    report["stem_rms400_under_voice_db_median"] = round(float(np.median(w4[v4])), 2)
+    report["stem_rms400_under_voice_db_p5"] = round(float(np.percentile(w4[v4], 5)), 2)
+    report["stem_rms400_pauses_db_median"] = round(float(np.median(w4[~v4])), 2)
     quiet_at = float(np.argmin(st_rms) / SR)
     report.update(
         stats,

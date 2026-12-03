@@ -423,7 +423,7 @@ const CENTER_SCREEN: Vec3 = [0, 1.63, SCREEN_Z];
 export const ReviewShot: React.FC<ShotProps> = ({ start }) => {
   const { t, T } = useShotTime(start);
   const push = 115.7 - start;
-  const pose = seatedTyping(T);
+  const pose = seatedTyping(T, "desk");
   pose.headX += ramp(T, 113.2, 114.2) * 0.12;
   return (
     <Grade>
@@ -443,11 +443,16 @@ export const ReviewShot: React.FC<ShotProps> = ({ start }) => {
           time={T}
           handheld={0.5}
         />
-        <SecurityOffice time={T} screens={reviewScreens(T)} lamp={0.35} />
+        <SecurityOffice
+          time={T}
+          screens={reviewScreens(T)}
+          lamp={0.35}
+          chairZ={OF.operatorZ - 0.05}
+        />
         <Human
           outfit="narrator"
           pose={pose}
-          position={[0, 0, -0.45]}
+          position={[0, 0, OF.operatorZ]}
           rotationY={Math.PI}
           expression={{ fear: 0.55 }}
         />

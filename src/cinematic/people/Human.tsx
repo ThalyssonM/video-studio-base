@@ -147,6 +147,98 @@ const B: React.FC<{
   />
 );
 
+// ---------------------------------------------------------------- cinemática direta
+
+const node = (
+  parent: THREE.Object3D,
+  p: readonly [number, number, number],
+  r: readonly [number, number, number] = [0, 0, 0],
+) => {
+  const o = new THREE.Object3D();
+  o.position.set(p[0], p[1], p[2]);
+  o.rotation.set(r[0], r[1], r[2]);
+  parent.add(o);
+  return o;
+};
+const at = (o: THREE.Object3D, p: readonly [number, number, number]) =>
+  o.localToWorld(new THREE.Vector3(p[0], p[1], p[2]));
+
+/**
+ * Juntas do corpo em coordenadas do mundo, com a mesma hierarquia do modelo
+ * (pelve → coxa → canela → pé; tronco → braço → antebraço → mão). Usado para
+ * apoiar o corpo no chão e para conferir contatos e colisões nas cenas.
+ */
+export const humanLandmarks = (
+  P: Pose,
+  position: readonly [number, number, number] = [0, 0, 0],
+  rotationY = 0,
+) => {
+  const root = new THREE.Object3D();
+  root.position.set(position[0], position[1], position[2]);
+  root.rotation.set(0, rotationY, 0);
+  root.scale.setScalar(S);
+  const pelvis = node(root, [0, 0.97 + P.bob, 0], [P.pelvisX, P.pelvisY, 0]);
+  const legs = ([1, -1] as const).map((side) => {
+    const hip = node(
+      pelvis,
+      [side * 0.095, -0.04, 0],
+      [side > 0 ? P.lHipX : P.rHipX, 0, side > 0 ? P.lHipZ : P.rHipZ],
+    );
+    const knee = node(
+      hip,
+      [0, -0.44, 0],
+      [side > 0 ? P.lKneeX : P.rKneeX, 0, 0],
+    );
+    const ankle = node(
+      knee,
+      [0, -0.43, 0],
+      [side > 0 ? P.lAnkleX : P.rAnkleX, 0, 0],
+    );
+    return { hip, knee, ankle };
+  });
+  const torso = node(pelvis, [0, 0.05, 0], [P.spineX, P.spineY, P.spineZ]);
+  const arms = ([1, -1] as const).map((side) => {
+    const sh = node(
+      torso,
+      [side * 0.19, 0.43, 0],
+      side > 0 ? [P.lShX, P.lShY, P.lShZ] : [P.rShX, P.rShY, P.rShZ],
+    );
+    const el = node(sh, [0, -0.29, 0], [side > 0 ? P.lElX : P.rElX, 0, 0]);
+    return { sh, el };
+  });
+  const neck = node(torso, [0, 0.46, 0], [P.neckX, 0, 0]);
+  root.updateMatrixWorld(true);
+  return {
+    pelvis: at(pelvis, [0, -0.1, 0]),
+    knees: legs.map((l) => at(l.knee, [0, 0, 0])),
+    heels: legs.map((l) => at(l.ankle, [0, -0.07, -0.085])),
+    toes: legs.map((l) => at(l.ankle, [0, -0.07, 0.175])),
+    elbows: arms.map((a) => at(a.el, [0, 0, 0])),
+    hands: arms.map((a) => at(a.el, [0, -0.35, 0.005])),
+    head: at(neck, [0, 0.2, 0.02]),
+  };
+};
+
+/** Penetração tolerada da ponta da bota (flexão do pé ao caminhar). */
+const GROUND_TOLERANCE = 0.04;
+
+/**
+ * Apoio no chão: se a pose levaria pé, joelho, mão ou quadril para baixo do
+ * piso (y da posição), ergue o corpo o suficiente.
+ */
+export const groundPose = (P: Pose): Pose => {
+  const L = humanLandmarks(P, [0, 0, 0], 0);
+  const low = Math.min(
+    ...L.heels.map((v) => v.y),
+    ...L.toes.map((v) => v.y),
+    ...L.knees.map((v) => v.y - 0.05),
+    ...L.hands.map((v) => v.y),
+    L.pelvis.y - 0.06,
+  );
+  const lift = Math.max(0, -low - GROUND_TOLERANCE);
+  return lift > 0 ? { ...P, bob: P.bob + lift } : P;
+};
+
 export const Human: React.FC<Props> = ({
   outfit,
   pose,
@@ -198,7 +290,9 @@ export const Human: React.FC<Props> = ({
   const fear = expression.fear ?? 0;
   const mouth = expression.mouth ?? 0;
   const blink = expression.blink ?? 0;
-  const P = pose;
+  const P = groundPose(pose);
+  // abas do jaleco (0,52 m) nunca entram no chão: abrem quando o quadril desce
+  const flapClear = Math.acos(Math.min(1, Math.max(0, 0.97 + P.bob) / 0.53));
 
   // ---- membros
   const arm = (side: 1 | -1) => {
@@ -582,7 +676,11 @@ export const Human: React.FC<Props> = ({
                 key={`flap-${sd}`}
                 position={[sd * 0.1, 0.02, 0.06]}
                 rotation={[
-                  Math.min(0, sd > 0 ? P.lHipX : P.rHipX) * 0.7 + P.coatFlutter,
+                  Math.min(
+                    Math.min(0, sd > 0 ? P.lHipX : P.rHipX) * 0.7 +
+                      P.coatFlutter,
+                    -flapClear - P.pelvisX,
+                  ),
                   0,
                   sd * 0.08,
                 ]}
@@ -593,8 +691,11 @@ export const Human: React.FC<Props> = ({
             <group
               position={[0, 0.02, -0.1]}
               rotation={[
-                Math.max(0, Math.max(P.lHipX, P.rHipX)) * 0.6 +
-                  P.coatFlutter * 1.4,
+                Math.max(
+                  Math.max(0, Math.max(P.lHipX, P.rHipX)) * 0.6 +
+                    P.coatFlutter * 1.4,
+                  flapClear - P.pelvisX,
+                ),
                 0,
                 0,
               ]}

@@ -103,6 +103,35 @@ export class FlatTube {
     );
   }
 
+  /**
+   * Ponto exato da malha (com o relevo) sobre o anel `ring`, no ângulo dado.
+   * Entre dois vértices do anel o ponto fica sobre a aresta compartilhada
+   * pelas faces vizinhas, então o que for preso aqui encosta na pele.
+   */
+  ringPoint(
+    f: TubeFrame,
+    ring: number,
+    angle: number,
+    angleOffset = 0,
+    out = new THREE.Vector3(),
+  ) {
+    const { sides } = this;
+    const u =
+      ((((angle - angleOffset) / (Math.PI * 2)) * sides) % sides + sides) %
+      sides;
+    const k0 = Math.floor(u);
+    const vertex = (k: number, v: THREE.Vector3) => {
+      const a = (k / sides) * Math.PI * 2 + angleOffset;
+      const j = 1 + this.jitter[ring * sides + (k % sides)] * this.roughness;
+      return v
+        .copy(f.center)
+        .addScaledVector(f.binormal, Math.cos(a) * f.rx * j)
+        .addScaledVector(f.normal, Math.sin(a) * f.ry * j);
+    };
+    const next = vertex(k0 + 1, new THREE.Vector3());
+    return vertex(k0, out).lerp(next, u - k0);
+  }
+
   update(frames: TubeFrame[], color: FaceColor, angleOffset = 0) {
     const { sides, ringCount, positions, colors } = this;
     const verts: THREE.Vector3[] = [];
@@ -137,18 +166,19 @@ export class FlatTube {
         const c = verts[(i + 1) * sides + k];
         const d = verts[(i + 1) * sides + k2];
         const col = color(i, k, i * sides + k);
+        // sentido anti-horário visto de fora: normais para fora do tubo
         put(a, col);
-        put(c, col);
-        put(b, col);
         put(b, col);
         put(c, col);
+        put(b, col);
         put(d, col);
+        put(c, col);
       }
     }
-    // Tampas nas extremidades
+    // Tampas nas extremidades (a do anel 0 olha para trás, a última para a frente)
     for (const [ring, flip] of [
-      [0, true],
-      [ringCount - 1, false],
+      [0, false],
+      [ringCount - 1, true],
     ] as const) {
       const center = frames[ring].center;
       for (let k = 0; k < sides; k++) {

@@ -123,17 +123,37 @@ export const acidLevel = (T: number, full: number, low: number): number => {
 export const alarmLevel = (T: number): number =>
   sm(T, E.alarm, E.alarm + 0.2) * (1 - sm(T, 100.0, 100.4));
 
+const TURN_YAW = 0.3;
+const TURN_Z = 0.1;
+const LUNGE_YAW = 0.3;
+const LUNGE_Z = 1.6;
+/** Fração do bote em que o focinho encosta no vidro. */
+const LUNGE_CONTACT = 0.1;
+const LUNGE_THROUGH = 0.3;
+
+const lungeAt = (T: number): number => {
+  if (T <= E.lunge) return 0;
+  if (T < E.glassBreak) {
+    const x = (T - E.lunge) / (E.glassBreak - E.lunge);
+    return LUNGE_CONTACT * x * x * x;
+  }
+  const x = Math.min(1, (T - E.glassBreak) / LUNGE_THROUGH);
+  return LUNGE_CONTACT + (1 - LUNGE_CONTACT) * (1 - Math.pow(1 - x, 3));
+};
+
 /** Estado contínuo do SCP-682 dentro do tanque (27,8–54,2 s). */
 export const tankCreature = (T: number) => {
   const rise = sm(T, E.headRise, E.headRise + 1.0);
   const turn = sm(T, E.bodyShift - 0.3, E.headRise + 0.8);
-  const lunge = sm(T, E.lunge, E.glassBreak);
-  // vira na diagonal (cabe no tanque) e só encara o vidro no bote
-  const rotY = TANK.rotY - turn * 0.42 - lunge * 0.5;
+  // bote: acelera até o focinho tocar o vidro exatamente em E.glassBreak e
+  // atravessa depois que ele estoura (conferido com creatureLandmarks)
+  const lunge = lungeAt(T);
+  // vira na diagonal sem encostar no vidro nem na parede do fundo
+  const rotY = TANK.rotY - turn * TURN_YAW - lunge * LUNGE_YAW;
   const pos: Vec3 = [
     TANK.pos[0] - turn * 0.3,
     0,
-    TANK.pos[2] + turn * 0.6 + lunge * 1.2,
+    TANK.pos[2] + turn * TURN_Z + lunge * LUNGE_Z,
   ];
   const jaw =
     sm(T, E.jawOpen, E.jawOpen + 0.22) * (1 - sm(T, 49.7, 50.4) * 0.8) +

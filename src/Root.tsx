@@ -5,6 +5,7 @@ import {
   Scp682CastSheet,
   Scp682ModelSheet,
 } from "./compositions/Scp682/ModelSheet";
+import { Scp682Inspect } from "./compositions/Scp682/Inspect";
 import { Scp682 } from "./compositions/Scp682/Scp682Film";
 
 /**
@@ -22,6 +23,7 @@ export const RemotionRoot: React.FC = () => {
         <Scp682 />
         <Scp682ModelSheet />
         <Scp682CastSheet />
+        <Scp682Inspect />
       </Folder>
       <Productions />
     </>

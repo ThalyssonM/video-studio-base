@@ -146,23 +146,58 @@ export const run = (phase: number): Pose => {
 };
 
 /** Sentado à mesa, digitando. */
-export const seatedTyping = (t: number): Pose =>
-  with_({
-    bob: -0.47,
-    lHipX: -1.5,
-    rHipX: -1.5,
-    lKneeX: 1.45,
-    rKneeX: 1.45,
-    spineX: 0.12 + Math.sin(t * 1.3) * 0.01,
-    neckX: 0.05,
+/**
+ * Braços resolvidos para que as pontas dos dedos fiquem sobre a superfície:
+ * "console" = tampo inclinado dos consoles da câmara; "desk" = teclado da sala
+ * de segurança.
+ */
+const TYPING_ARMS = {
+  console: {
+    spineX: 0.34,
+    lShX: -1.465,
+    lShY: 0.039,
+    lShZ: 0,
+    lElX: -0.812,
+    rShX: -1.465,
+    rShY: -0.039,
+    rShZ: 0,
+    rElX: -0.812,
+  },
+  desk: {
+    spineX: 0.2,
+    lShX: -0.602,
+    lShY: -0.199,
+    lShZ: 0.1,
+    lElX: -1.119,
+    rShX: -0.602,
+    rShY: 0.199,
+    rShZ: -0.1,
+    rElX: -1.119,
+  },
+} as const;
+
+/** Sentado digitando (k = em qual superfície as mãos se apoiam). */
+export const seatedTyping = (
+  t: number,
+  surface: keyof typeof TYPING_ARMS = "console",
+): Pose => {
+  const A = TYPING_ARMS[surface];
+  return with_({
+    // quadril apoiado no assento (0,52 m) e pés no chão
+    bob: -0.33,
+    lHipX: -1.32,
+    rHipX: -1.32,
+    lKneeX: 1.3,
+    rKneeX: 1.3,
+    ...A,
+    spineX: A.spineX + Math.sin(t * 1.3) * 0.01,
+    neckX: 0.05 - (A.spineX - 0.12) * 0.6,
     headX: 0.12,
-    lShX: -0.62,
-    rShX: -0.62,
-    lShZ: 0.12,
-    rShZ: -0.12,
-    lElX: -1.0 + Math.sin(t * 13) * 0.04,
-    rElX: -1.0 + Math.sin(t * 11 + 1) * 0.04,
+    // dedos batendo nas teclas
+    lShX: A.lShX + Math.sin(t * 13) * 0.02,
+    rShX: A.rShX + Math.sin(t * 11 + 1) * 0.02,
   });
+};
 
 /** Em pé, segurando prancheta/tablet, examinando. */
 export const holdingTablet = (t: number): Pose =>
@@ -170,12 +205,15 @@ export const holdingTablet = (t: number): Pose =>
     spineX: 0.06,
     headX: 0.32,
     neckX: 0.1,
-    lShX: -0.35,
-    lShZ: 0.1,
-    lElX: -1.45,
-    rShX: -0.42 + Math.sin(t * 2.3) * 0.04,
-    rShZ: -0.12,
-    rElX: -1.2,
+    // cotovelos junto ao corpo, mãos segurando as bordas do tablet
+    lShX: 0.225,
+    lShY: -0.04,
+    lShZ: -0.074,
+    lElX: -1.897,
+    rShX: 0.08 + Math.sin(t * 2.3) * 0.01,
+    rShY: 0.355,
+    rShZ: -0.045,
+    rElX: -1.884,
     bob: Math.sin(t * 1.6) * 0.004,
   });
 
@@ -186,12 +224,15 @@ export const leaningConsole = (t: number): Pose =>
     pelvisX: 0.05,
     neckX: -0.12,
     headX: -0.12,
-    lShX: -0.85,
-    rShX: -0.8,
-    lShZ: 0.2,
-    rShZ: -0.2,
-    lElX: -0.55,
-    rElX: -0.65 + Math.sin(t * 9) * 0.04,
+    // palmas apoiadas no tampo inclinado do console
+    lShX: -0.623,
+    lShY: 0.212,
+    lShZ: 0.15,
+    lElX: -1.171,
+    rShX: -0.483,
+    rShY: 0.004,
+    rShZ: -0.3,
+    rElX: -1.308 + Math.sin(t * 9) * 0.03,
     lHipX: -0.08,
     rHipX: -0.04,
   });
@@ -238,22 +279,44 @@ export const aiming = (t: number, recoil: number): Pose =>
     bob: -0.03,
   });
 
+const STRIKE_BODY: Partial<Pose> = {
+  spineX: 0.15,
+  spineY: 0.2,
+  lShX: -0.3,
+  lShZ: 0.35,
+  lElX: -0.8,
+  lHipX: -0.3,
+  rHipX: 0.15,
+  lKneeX: 0.3,
+  rKneeX: 0.15,
+};
+/** Braço direito: erguendo → recuado → punho no botão do painel. */
+const STRIKE_ARM = {
+  raise: { rShX: -0.9, rShY: 0.5, rShZ: 0, rElX: -1.7 },
+  windup: { rShX: -1.346, rShY: 0.8, rShZ: 0.011, rElX: -2.028 },
+  hit: { rShX: -1.274, rShY: 0.307, rShZ: 0.203, rElX: -0.764 },
+} as const;
+const STRIKE_WINDUP_K = 0.15;
+
 /** Golpeando o botão de emergência (k: 0 recolhido → 1 batida). */
-export const strikeButton = (k: number): Pose =>
-  with_({
-    spineX: 0.15,
-    spineY: 0.2,
-    rShX: -1.6 + k * 0.4,
-    rShZ: -0.2,
-    rElX: -1.2 + k * 1.05,
-    lShX: -0.3,
-    lShZ: 0.35,
-    lElX: -0.8,
-    lHipX: -0.3,
-    rHipX: 0.15,
-    lKneeX: 0.3,
-    rKneeX: 0.15,
+export const strikeButton = (k: number): Pose => {
+  const [a, b, x] =
+    k < STRIKE_WINDUP_K
+      ? [STRIKE_ARM.raise, STRIKE_ARM.windup, k / STRIKE_WINDUP_K]
+      : [
+          STRIKE_ARM.windup,
+          STRIKE_ARM.hit,
+          (k - STRIKE_WINDUP_K) / (1 - STRIKE_WINDUP_K),
+        ];
+  const u = Math.min(1, Math.max(0, x));
+  return with_({
+    ...STRIKE_BODY,
+    rShX: a.rShX + (b.rShX - a.rShX) * u,
+    rShY: a.rShY + (b.rShY - a.rShY) * u,
+    rShZ: a.rShZ + (b.rShZ - a.rShZ) * u,
+    rElX: a.rElX + (b.rElX - a.rElX) * u,
   });
+};
 
 /** Mergulho/deslize sob a comporta (k 0 → 1). */
 export const slide = (k: number): Pose =>
@@ -262,9 +325,11 @@ export const slide = (k: number): Pose =>
     pelvisX: -0.4 * k,
     spineX: 0.3 * k,
     lHipX: -1.3 * k,
-    rHipX: -0.2 * k,
+    rHipX: -0.36 * k,
     lKneeX: 0.3,
-    rKneeX: 1.6 * k,
+    // perna dobrada por baixo, com a canela deitada no chão
+    rKneeX: 2.3 * Math.min(1, k * 1.7),
+    rAnkleX: 1.0 * Math.min(1, k * 1.7),
     lShX: -1.6 * k,
     rShX: -0.9 * k,
     lElX: -0.3,
@@ -276,15 +341,18 @@ export const slide = (k: number): Pose =>
 export const sitAgainstWall = (t: number, panic: number): Pose => {
   const br = Math.sin(t * (2.5 + panic * 3));
   return with_({
+    // sentado no chão com os joelhos dobrados para cima e os pés no piso
     bob: -0.82,
     pelvisX: -0.15,
     spineX: -0.12 + br * 0.03 * (1 + panic),
-    lHipX: -1.25,
-    rHipX: -1.05,
+    lHipX: -2.24,
+    rHipX: -2.12,
     lHipZ: 0.18,
     rHipZ: -0.2,
-    lKneeX: 1.9,
-    rKneeX: 1.6,
+    lKneeX: 1.79,
+    rKneeX: 1.52,
+    lAnkleX: 0.6,
+    rAnkleX: 0.72,
     lShX: -0.7,
     rShX: -0.35,
     lShZ: 0.2,
@@ -304,10 +372,13 @@ export const reaching = (t: number): Pose =>
     spineX: 0.7,
     neckX: -0.5,
     headX: -0.45,
-    lHipX: -1.4,
-    rHipX: -0.6,
-    lKneeX: 2.0,
-    rKneeX: 1.2,
+    // ajoelhado: canela direita deitada no chão, pé esquerdo plantado
+    lHipX: -1.68,
+    rHipX: -0.78,
+    lKneeX: 2.24,
+    lAnkleX: -0.75,
+    rKneeX: 2.3,
+    rAnkleX: 0.38,
     rShX: -1.45 + Math.sin(t * 7) * 0.12,
     rShZ: -0.05,
     rElX: -0.1,

@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { random } from "remotion";
 import { CINEMATIC } from "../../config/theme";
 import { STAGE } from "../../config/layout";
-import { flicker } from "../core/anim";
+import { easeOut, flicker } from "../core/anim";
 import { grimeTexture, hazardTexture } from "../core/textures";
 import { Beacon, Beam, Bubbles, Dust, Glow, Smoke, Sparks } from "../fx/Fx";
 
@@ -270,6 +270,36 @@ type ChamberProps = {
   glassBreakAt?: number;
 };
 
+type KnockId = keyof typeof CH.breach.knocked;
+
+/**
+ * Posição de um console/cadeira: no lugar original ou arremessado para fora do
+ * caminho da criatura (k 0 → 1), com um pequeno salto e balanço no trajeto.
+ */
+const knockedPose = (
+  id: string,
+  home: readonly [number, number, number],
+  k: number,
+): {
+  position: [number, number, number];
+  rotation: [number, number, number];
+} => {
+  const target =
+    id in CH.breach.knocked ? CH.breach.knocked[id as KnockId] : undefined;
+  if (!target || k <= 0)
+    return { position: [home[0], home[1], home[2]], rotation: [0, 0, 0] };
+  const hop = Math.sin(k * Math.PI) * 0.35;
+  const wobble = Math.sin(k * Math.PI) * 0.25;
+  return {
+    position: [
+      home[0] + (target.pos[0] - home[0]) * k,
+      hop,
+      home[2] + (target.pos[2] - home[2]) * k,
+    ],
+    rotation: [wobble * 0.6, target.yaw * k, wobble * Math.sign(target.yaw)],
+  };
+};
+
 export const Chamber: React.FC<ChamberProps> = ({
   time,
   acid = CH.acidFull,
@@ -352,6 +382,19 @@ export const Chamber: React.FC<ChamberProps> = ({
   const acidH = Math.max(0.05, acid);
   const broken =
     destroyed > 0.5 || (glassBreakAt !== undefined && time >= glassBreakAt);
+  // rombo aberto pela criatura (só quando o vidro estoura pela saída dela)
+  const breached = broken && glassBreakAt !== undefined;
+  const knock = breached
+    ? easeOut(
+        Math.min(
+          1,
+          Math.max(0, time - (glassBreakAt as number) - 0.05) /
+            CH.breach.knockSeconds,
+        ),
+      )
+    : 0;
+  const inBreach = (x: number) =>
+    breached && x > CH.breach.x[0] && x < CH.breach.x[1];
   const mode: MonitorMode = monitorMode ?? (alarm > 0.5 ? "alert" : "graph");
   const lamp = (i: number) =>
     flicker(time, `ch-${i}`, 0.04 + alarm * 0.2 + destroyed * 0.5, 9) *
@@ -443,6 +486,7 @@ export const Chamber: React.FC<ChamberProps> = ({
           {Array.from({ length: 16 }, (_, i) => {
             const x = -TW / 2 + (i + 0.5) * (TW / 16);
             const h = 0.4 + random(`shard-${i}`) * 1.4;
+            if (inBreach(x)) return null;
             return (
               <mesh
                 key={`sh-${i}`}
@@ -500,22 +544,63 @@ export const Chamber: React.FC<ChamberProps> = ({
           ))}
         </group>
       ) : null}
-      {[-7, -3.5, 0, 3.5, 7].map((x) => (
+      {[-7, -3.5, 0, 3.5, 7].map((x) =>
+        inBreach(x) ? (
+          // montante arrancado: sobra um toco torto no alto
+          <mesh
+            key={`mul-${x}`}
+            position={[x + 0.12, TH - 1.05, TD / 2 + 0.05]}
+            rotation={[0.12, 0, -0.18]}
+            material={M.metalDark}
+            castShadow
+          >
+            <boxGeometry args={[0.25, 2.1, 0.3]} />
+          </mesh>
+        ) : (
+          <mesh
+            key={`mul-${x}`}
+            position={[x, TH / 2, TD / 2 + 0.05]}
+            material={M.metalDark}
+            castShadow
+          >
+            <boxGeometry args={[0.25, TH, 0.3]} />
+          </mesh>
+        ),
+      )}
+      {breached ? (
+        // pedaço do montante caído fora do caminho da criatura
         <mesh
-          key={`mul-${x}`}
-          position={[x, TH / 2, TD / 2 + 0.05]}
+          position={[
+            CH.breach.fallenMullion.x,
+            0.13,
+            CH.breach.fallenMullion.z,
+          ]}
+          rotation={[Math.PI / 2, 0, CH.breach.fallenMullion.yaw]}
           material={M.metalDark}
           castShadow
+          receiveShadow
         >
-          <boxGeometry args={[0.25, TH, 0.3]} />
+          <boxGeometry args={[0.25, 2.3, 0.26]} />
         </mesh>
-      ))}
+      ) : null}
       <mesh position={[0, TH - 0.1, TD / 2 + 0.05]} material={M.metalDark}>
         <boxGeometry args={[TW + 0.5, 0.3, 0.35]} />
       </mesh>
-      <mesh position={[0, 0.15, TD / 2 + 0.05]} material={M.metalDark}>
-        <boxGeometry args={[TW + 0.5, 0.3, 0.35]} />
-      </mesh>
+      {(breached
+        ? [
+            [-TW / 2 - 0.25, CH.breach.x[0]],
+            [CH.breach.x[1], TW / 2 + 0.25],
+          ]
+        : [[-TW / 2 - 0.25, TW / 2 + 0.25]]
+      ).map(([a, b]) => (
+        <mesh
+          key={`base-${a}`}
+          position={[(a + b) / 2, 0.15, TD / 2 + 0.05]}
+          material={M.metalDark}
+        >
+          <boxGeometry args={[b - a, 0.3, 0.35]} />
+        </mesh>
+      ))}
 
       {/* ácido: volume + superfície + brilho */}
       {acidH > 0.1 ? (
@@ -659,7 +744,10 @@ export const Chamber: React.FC<ChamberProps> = ({
       {/* consoles de observação */}
       <group position={[0, 0, CH.consoleZ]}>
         {[-4.2, -1.4, 1.4, 4.2].map((x, i) => (
-          <group key={`con-${x}`} position={[x, 0, 0]}>
+          <group
+            key={`con-${x}`}
+            {...knockedPose(`console-${i}`, [x, 0, 0], knock)}
+          >
             <mesh
               position={[0, 0.45, 0]}
               material={M.metalDark}
@@ -698,7 +786,7 @@ export const Chamber: React.FC<ChamberProps> = ({
             <Monitor
               time={time}
               mode={
-                destroyed > 0.5
+                destroyed > 0.5 || (knock > 0 && (i === 1 || i === 2))
                   ? i % 2
                     ? "static"
                     : "off"
@@ -719,7 +807,13 @@ export const Chamber: React.FC<ChamberProps> = ({
             />
             <Monitor
               time={time}
-              mode={destroyed > 0.5 ? "off" : i === 1 ? "bars" : mode}
+              mode={
+                destroyed > 0.5 || (knock > 0 && (i === 1 || i === 2))
+                  ? "off"
+                  : i === 1
+                    ? "bars"
+                    : mode
+              }
               level={readout}
               position={[0.5, 1.45, -0.25]}
               rotation={[-0.08, 0, 0]}
@@ -727,9 +821,33 @@ export const Chamber: React.FC<ChamberProps> = ({
             />
           </group>
         ))}
+        {/* curto-circuito nos consoles arremessados */}
+        {breached
+          ? (["console-1", "console-2"] as const).map((id, n) =>
+              [0.5, 1.7, 3.1].map((dt, j) => (
+                <Sparks
+                  key={`ks-${id}-${j}`}
+                  time={time}
+                  at={(glassBreakAt as number) + dt + n * 0.2}
+                  origin={[
+                    CH.breach.knocked[id].pos[0],
+                    1.2,
+                    CH.breach.knocked[id].pos[2],
+                  ]}
+                  dir={[n ? 0.4 : -0.4, 0.8, 0.3]}
+                  count={j === 0 ? 50 : 18}
+                  speed={j === 0 ? 4 : 2.5}
+                  seed={`knock-${id}-${j}`}
+                />
+              )),
+            )
+          : null}
         {/* cadeiras */}
         {[-4.2, 1.4].map((x) => (
-          <group key={`chair-${x}`} position={[x, 0, 1.0]}>
+          <group
+            key={`chair-${x}`}
+            {...knockedPose(`chair-${x}`, [x, 0, 1.0], knock)}
+          >
             <mesh position={[0, 0.48, 0]} material={M.metalDark}>
               <boxGeometry args={[0.5, 0.08, 0.5]} />
             </mesh>
@@ -821,7 +939,15 @@ export const SecurityOffice: React.FC<{
   /** Brilho geral das telas. */
   glow?: number;
   lamp?: number;
-}> = ({ time, screens, glow = 1, lamp = 0.3 }) => {
+  /** Posição z da cadeira (puxada até a mesa quando há alguém sentado). */
+  chairZ?: number;
+}> = ({
+  time,
+  screens,
+  glow = 1,
+  lamp = 0.3,
+  chairZ = STAGE.securityOffice.chairZ,
+}) => {
   const O = STAGE.securityOffice;
   const M = useMemo(
     () => ({
@@ -887,7 +1013,7 @@ export const SecurityOffice: React.FC<{
         );
       })}
       {/* cadeira */}
-      <group position={[0, 0, -O.depth / 2 + 2.0]}>
+      <group position={[0, 0, chairZ]}>
         <mesh position={[0, 0.5, 0]} material={M.desk}>
           <boxGeometry args={[0.55, 0.08, 0.55]} />
         </mesh>

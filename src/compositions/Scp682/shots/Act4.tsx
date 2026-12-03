@@ -361,7 +361,8 @@ export const ProtocolShot: React.FC<ShotProps> = ({ start }) => {
   const k = keys(T, [
     [87.2, 0],
     [87.95, 0.15],
-    [E.glassCover, 1],
+    // o punho chega à face do vidro de proteção no instante da quebra
+    [E.glassCover, 0.83],
     [88.32, 0.2],
     [E.button, 1],
     [89.2, 0.9],
@@ -516,14 +517,16 @@ export const PassedShot: React.FC<ShotProps> = ({ start }) => {
     ],
     (x) => x,
   );
+  // Daruoxx chega tarde: para atrás da linha da comporta e estica o braço
+  // para a fresta, sem passar por baixo dela (a folha desce à frente da mão)
   const dz = keys(T, [
-    [92.2, DOOR_Z - 4.2],
-    [93.0, DOOR_Z - 1.6],
-    [93.4, DOOR_Z - 0.55],
+    [92.2, DOOR_Z - 4.4],
+    [93.05, DOOR_Z - 1.9],
+    [93.4, DOOR_Z - 1.3],
   ]);
-  const reach = ramp(T, 92.9, 93.3);
+  const reach = ramp(T, 92.95, 93.35);
   const dPose = mixPose(run((T - 92) * 1.45), reaching(T), reach);
-  // braço estendido por baixo da comporta
+  // braço estendido em direção à fresta
   dPose.spineX += reach * 0.3;
   dPose.bob -= reach * 0.22;
   dPose.rShX += reach * 0.6;

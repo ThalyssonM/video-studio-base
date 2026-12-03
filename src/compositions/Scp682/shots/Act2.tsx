@@ -329,10 +329,11 @@ export const RegenShot: React.FC<ShotProps> = ({ start }) => {
         <CameraRig
           position={cw(
             T,
+            // a câmera fica dentro do tanque até o vidro estourar
             keys3(t, [
               [0, [-3.6, 2.5, 0.6]],
-              [3.8, [-3.1, 2.3, 2.2]],
-              [4.5, [-3.6, 2.3, 3.0]],
+              [3.8, [-3.05, 2.3, 0.9]],
+              [4.5, [-3.4, 2.3, 1.5]],
             ]),
           )}
           target={cw(

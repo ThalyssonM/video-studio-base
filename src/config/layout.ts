@@ -65,8 +65,33 @@ export const STAGE = {
     acidLow: 0.75,
     /** Linha dos consoles de observação, em frente ao vidro (z). */
     consoleZ: 7.2,
+    /**
+     * Rombo aberto pelo SCP-682 ao sair do tanque: faixa x sem vidro, montante e
+     * base; os consoles do meio e uma cadeira são arremessados para fora do
+     * caminho (posição final relativa à linha de consoles, giro em y).
+     */
+    breach: {
+      x: [-1.9, 2.9] as const,
+      knocked: {
+        "console-1": { pos: [-2.3, 0, 2.0] as const, yaw: 1.25 },
+        "console-2": { pos: [3.5, 0, 2.0] as const, yaw: -1.1 },
+        "chair-1.4": { pos: [2.85, 0, -0.95] as const, yaw: 2.2 },
+      },
+      /** Pedaço do montante central caído no chão (x, z, giro em y). */
+      fallenMullion: { x: -2.7, z: 5.9, yaw: 0.25 },
+      /** Duração do arremesso (s), a partir do vidro estourado. */
+      knockSeconds: 0.45,
+    },
   },
-  securityOffice: { width: 6, depth: 5, height: 3 },
+  securityOffice: {
+    width: 6,
+    depth: 5,
+    height: 3,
+    /** Onde fica a cadeira quando a sala está vazia (z). */
+    chairZ: -0.5,
+    /** Operador sentado diante do teclado (z do quadril; cadeira logo atrás). */
+    operatorZ: -0.82,
+  },
   /** Câmera padrão: campo de visão vertical (graus) para o quadro 9:16. */
   lens: { wide: 62, normal: 46, tele: 30, macro: 24 },
 } as const;

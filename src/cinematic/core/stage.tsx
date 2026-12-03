@@ -15,6 +15,23 @@ export const useShotTime = (shotStart: number) => {
   return { t, T: shotStart + t, dur: durationInFrames / fps, frame, fps };
 };
 
+/**
+ * Vista de inspeção (controle de qualidade): quando definida pela composição
+ * SCP682-Inspect, substitui a câmera do plano e acrescenta luz neutra, para
+ * conferir encaixes e interseções de qualquer ângulo. Os planos não a usam.
+ */
+export type InspectView = {
+  position: Vec3;
+  target: Vec3;
+  fov: number;
+  /** Intensidade da luz neutra extra (0 = só a luz do plano). */
+  light: number;
+};
+let inspectView: InspectView | null = null;
+export const setInspectView = (v: InspectView | null) => {
+  inspectView = v;
+};
+
 type CameraProps = {
   position: Vec3;
   target: Vec3;
@@ -41,6 +58,17 @@ export const CameraRig: React.FC<CameraProps> = ({
 }) => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   useLayoutEffect(() => {
+    if (inspectView) {
+      const v = inspectView;
+      camera.position.set(...v.position);
+      camera.up.set(0, 1, 0);
+      camera.lookAt(...v.target);
+      camera.fov = v.fov;
+      camera.near = 0.03;
+      camera.far = 400;
+      camera.updateProjectionMatrix();
+      return;
+    }
     const amp =
       CINEMATIC.motion.handheld * handheld +
       CINEMATIC.motion.impactShake * shake;
@@ -95,7 +123,19 @@ export const Stage: React.FC<StageProps> = ({
       style={{ position: "absolute", inset: 0 }}
     >
       <color attach="background" args={[background]} />
-      <fog attach="fog" args={[fog, fogNear, fogFar]} />
+      <fog
+        attach="fog"
+        args={[fog, inspectView ? 300 : fogNear, inspectView ? 400 : fogFar]}
+      />
+      {inspectView && inspectView.light > 0 ? (
+        <hemisphereLight
+          args={[
+            CINEMATIC.colors.sheetSky,
+            CINEMATIC.colors.sheetGround,
+            inspectView.light,
+          ]}
+        />
+      ) : null}
       {children}
     </ThreeCanvas>
   );

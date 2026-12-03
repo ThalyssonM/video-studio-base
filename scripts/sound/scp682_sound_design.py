@@ -11,8 +11,8 @@ Regras de mixagem (prioridade: narração > efeitos > ambiente/trilha):
   * Ambiente e efeitos tocam o filme inteiro, inclusive durante a fala: nada é
     silenciado sob a voz.
   * Automação de volume guiada pela voz, por banda e por grupo (camas contínuas x
-    efeitos pontuais): recuo fixo e suave (ataque ~60 ms, liberação ~450 ms, sem
-    "bombear") + correção extra só quando um efeito ameaça a inteligibilidade
+    efeitos pontuais): recuo fixo e suave (antecipação LOOKAHEAD_S, ataque ATTACK_S,
+    liberação RELEASE_S, sem "bombear") + correção extra só quando um efeito ameaça a inteligibilidade
     (fala SPEECH_SNR_DB acima dos efeitos na faixa 250 Hz–4,5 kHz). O recuo total
     tem limite (MAX_DUCK_DB), então os efeitos continuam audíveis sob a narração.
   * As camas contínuas têm um recorte fixo na faixa da fala (BED_SPEECH_CARVE_DB):

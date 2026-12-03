@@ -57,6 +57,15 @@ O modelo é único e parametrizado; as cenas só mudam a pose e o estado:
 | `wounds`, `hits`                                             | ferimentos que regeneram; tiros na carne ou ricochete na armadura |
 | `wet`, `dripping`, `eyeGlow`, `eyeLight`                     | ácido escorrendo e brilho dos olhos                               |
 
+Corpo **completo e sólido**: malha do tronco com normais para fora (sem faces invertidas),
+patas com quadril, joelho, tornozelo, pé e dedos ligados ao corpo, cauda e pescoço
+contínuos. Tudo o que fica sobre a pele (costelas, vértebras, placas ósseas, saliências
+da bacia e da escápula, marcas de tiro) é posicionado no ponto exato da superfície
+(`FlatTube.ringPoint`): nada flutua acima da pele nem afunda dentro dela.
+
+Até o estouro do vidro, a criatura fica inteira dentro do tanque (não atravessa vidro,
+parede do fundo nem montantes); o rombo derruba montante, viga e consoles do caminho.
+
 Revisão do modelo: composições `SCP682-ModelSheet` e `SCP682-CastSheet` (pasta Cinematic).
 
 ## Personagens (`src/cinematic/people/`)
@@ -70,6 +79,18 @@ e boca que reagem ao medo; nada de cartum):
 
 Poses em `poses.ts` (andar, correr, digitar, apontar, gritar, apertar botão, deslizar,
 sentar encostado, alcançar) misturáveis com `mixPose`.
+
+Contato com o mundo:
+
+- `groundPose` ergue o corpo quando alguma parte desceria abaixo do chão: ninguém afunda.
+- Mãos encostam de verdade no que usam. As poses são calibradas com `humanLandmarks`
+  (pontas e palmas das mãos, empunhadura, guarda-mão e boca do fuzil):
+  `seatedTyping(t, "console")` com as mãos no tampo inclinado do console,
+  `seatedTyping(t, "desk")` com os antebraços sobre a mesa do escritório, o tablet seguro
+  pelas bordas, o punho que chega ao vidro de proteção no instante da quebra e o fuzil
+  com a coronha no ombro e as duas mãos na arma.
+- Ninguém atravessa móveis, portas ou destroços: personagens a pelo menos 0,5 m dos
+  consoles derrubados.
 
 ## Estrutura de uma produção
 
@@ -86,6 +107,19 @@ public/productions/scp-682/            narracao.mp3 (original) e efeitos.mp3 (ge
 `cues.json` é a fonte única de tempo para a imagem **e** para o som: ao ajustar um evento
 (ex.: um impacto), rode de novo a trilha de efeitos.
 
+## Colisões e controle de qualidade
+
+- Todo objeto se apoia em algo. Os destroços da câmara (`CHAMBER_DEBRIS`, regras em
+  `STAGE.chamber.debris`) são sorteados de forma determinística fora das áreas livres
+  (caminho dos personagens, consoles, cadeira, montantes) e assentados pelo canto mais
+  baixo, levemente inclinados.
+- Revise cada plano também de fora do enquadramento com a composição `SCP682-Inspect`
+  (câmera livre: `shot`, `at`, `position`, `target`). Interseções se corrigem na cena,
+  nunca escondendo com ângulo de câmera.
+- Correções localizadas não exigem renderizar o filme inteiro: compare quadros do plano
+  com o vídeo anterior e renderize só os intervalos que mudaram (`--frames=a-b`),
+  emendando com os quadros mantidos numa única codificação final.
+
 ## Áudio
 
 Prioridade: **narração > efeitos > ambiente/trilha**.
@@ -98,14 +132,22 @@ Prioridade: **narração > efeitos > ambiente/trilha**.
   drones graves, ecos de corredor, ácido borbulhando, alarme, tiros, impactos, ricochetes,
   passos, portas, rugidos, respiração, regeneração, ossos estalando, rádio, monitores,
   batimentos e golpes graves.
-- Mixagem automática (no script):
-  - ducking multibanda guiado pela voz: a faixa de fala (250 Hz–4,5 kHz) recua mais;
-    graves e agudos menos, para a ambientação continuar presente sob a voz;
-  - proteção de fala: em toda janela de 10 ms com voz, os efeitos ficam pelo menos
-    12 dB abaixo da narração na faixa de fala;
+- Camadas contínuas sob a fala (nunca silenciadas): ventilação, zumbido, drones, rangidos
+  e batidas metálicas esparsas, gemidos da estrutura, estática de rádio, bombas e válvulas
+  conforme o cenário. Nos trechos calmos a ambientação sobe cerca de 3 dB.
+- Mixagem automática (no script), em dois grupos: **camas** (ambiente + trilha) e
+  **pontuais** (efeitos + reverberação):
+  - recorte fixo das camas na faixa da fala (`BED_SPEECH_CARVE_DB`, 250 Hz–4,5 kHz);
+  - ducking multibanda guiado pela voz (antecipação 30 ms, ataque 20 ms, liberação
+    600 ms): recuo base pequeno + correção extra só quando a inteligibilidade exige,
+    com limite por grupo (`MAX_DUCK_DB`), para os efeitos continuarem audíveis;
+  - proteção de fala: na faixa de fala a voz fica `SPEECH_SNR_DB` acima dos efeitos;
+  - teto relativo à voz: enquanto há fala, o volume percebido (filtro K da BS.1770,
+    janelas de 400 ms) dos efeitos fica pelo menos `VOICE_LEAD_LU` abaixo da narração;
   - limitador só nos efeitos: narração + efeitos ≤ −0,5 dBFS.
-- O script imprime as métricas (SNR de fala, picos, nível mínimo da trilha); confira-as
-  depois de qualquer mudança.
+- O script imprime as métricas (SNR de fala, diferença efeitos × voz em LU, picos, nível
+  mínimo da trilha, nível sob a voz × nas pausas); confira-as depois de qualquer mudança.
+  Referência atual: efeitos ~9 LU abaixo da voz (mediana), trilha nunca em silêncio.
 
 ## Comandos
 

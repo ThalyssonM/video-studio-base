@@ -42,3 +42,31 @@ export const LAYOUT = {
   floating: { top: 1150, bottom: 1360 },
   presenter: { top: 1360, bottom: VIDEO.height, width: 620 },
 } as const;
+
+/**
+ * Composição da linha narrativa cinematográfica (HORROR_THEME).
+ * Sem faixas de texto: o quadro inteiro é imagem; só a interface
+ * diegética do celular respeita as zonas seguras.
+ */
+export const HORROR_LAYOUT = {
+  phone: {
+    width: 640,
+    height: 1320,
+    centerX: VIDEO.width / 2,
+    centerY: 990,
+    radius: 84,
+    bezel: 16,
+    /** Altura da barra de status dentro da tela. */
+    statusBar: 74,
+  },
+  /** Tela do celular ocupa o quadro inteiro ao "entrar" na foto. */
+  photoChrome: {
+    top: SAFE_ZONE.top + 30,
+    left: SAFE_ZONE.left + 10,
+    bottom: SAFE_ZONE.bottom + 40,
+    iconSize: 44,
+  },
+  peephole: { radius: 500, centerY: 940 },
+  /** Resolução dos fundos desfocados atrás do celular (render barato). */
+  blurredBackground: { width: 270, height: 480, blurPx: 16 },
+} as const;

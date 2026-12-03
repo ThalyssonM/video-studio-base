@@ -95,6 +95,38 @@ sobre o Whisper que usa apenas assets já presentes em `public/`.
 
 Todos os templates e produções seguem [`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md).
 
+## Produção cinematográfica: SCP-1471 · MalO
+
+Curta vertical de terror psicológico em 3D low-poly (Three.js via `@remotion/three`),
+composição `Scp1471Malo` (pasta **Cinematicos** no Studio), ~99 s.
+
+- Narração: `public/productions/scp-1471-malo/narracao.mp3` (sem processamento).
+- Folha de deixas: `src/compositions/Scp1471Malo/cues.json` — tempos de cada frase
+  (medidos no áudio) e de cada efeito sonoro; planos e sons leem dela.
+- Ambiência e efeitos: sintetizados por `scripts/audio/scp1471_sfx.py` (numpy + ffmpeg)
+  em `public/productions/scp-1471-malo/ambiencia-efeitos.mp3`, com níveis relativos à voz.
+
+```bash
+npm run audio:scp1471
+```
+
+```bash
+npm run render:scp1471 -- --browser-executable=/caminho/para/chrome
+```
+
+Organização do código em `src/compositions/Scp1471Malo/`:
+
+```
+cues.json, timing.ts      Deixas (segundos) → quadros
+Video.tsx                 Decupagem: lista de planos, transições, grão, vinheta e áudio
+shots/                    Planos: celular (2D sobre fundo 3D desfocado), fotos e cenas 3D
+three/                    Criatura, pessoas, aparelhos, arquitetura e cenários (quarto, corredor…)
+ui/                       Celular em CSS, telas do app, moldura de foto, grão e vinheta
+```
+
+O render 3D precisa de WebGL: em servidores sem GPU use `--gl=swangle`
+(já incluído no script).
+
 ## Requisitos
 
 - Node.js `^20.19.0 || ^22.13.0 || >=24`

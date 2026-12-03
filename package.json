@@ -9,14 +9,18 @@
   },
   "private": true,
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
     "@remotion/cli": "4.0.547",
+    "@remotion/three": "4.0.547",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.547"
+    "remotion": "4.0.547",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.547",
     "@types/react": "19.3.0",
+    "@types/three": "0.187.0",
     "@types/web": "0.0.166",
     "eslint": "10.15.0",
     "prettier": "3.8.1",
@@ -29,6 +33,8 @@
     "compositions": "remotion compositions",
     "render:demo": "remotion render DemoVertical out/demo.mp4",
     "still:demo": "remotion still DemoVertical out/demo.png --frame=100",
+    "render:scp1471": "remotion render Scp1471Malo out/scp-1471-malo.mp4 --gl=swangle --concurrency=4",
+    "audio:scp1471": "python3 scripts/audio/scp1471_sfx.py --report",
     "upgrade": "remotion upgrade",
     "produce": "node scripts/produce.mjs"
   },

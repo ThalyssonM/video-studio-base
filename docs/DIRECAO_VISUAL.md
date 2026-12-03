@@ -95,6 +95,24 @@ referências (sem rosto humano, barba, cabelo ou moletom).
 - Entradas com mola (`springEnter`); selos e palavras-chave com leve “pop” (`springPop`).
 - Transições acontecem no conteúdo das faixas; a composição permanece estável.
 
+## Linha cinematográfica (terror psicológico)
+
+Produções da pasta **Cinematicos** no Studio (ex.: `Scp1471Malo`) são narrativas
+de ficção em 3D low-poly e seguem uma variação desta direção, pedida
+explicitamente para esse formato:
+
+- **Sem apresentador e sem laranja.** A paleta é fria e escura
+  (`HORROR_THEME` em `src/config/theme.ts`); a composição usa
+  `HORROR_LAYOUT` em `src/config/layout.ts`.
+- **Mantém-se:** tema escuro, movimento constante (câmera lenta, parallax,
+  ambiente vivo) e a proibição de slides ou imagens estáticas.
+- **Sem texto narrativo na tela.** Só aparece texto diegético (interface do
+  celular: nome do app e algarismos de hora/data). Nada de legendas.
+- **Silhuetas legíveis.** Figuras escuras usam o contorno de Fresnel
+  (`HORROR_THEME.rim`) para não desaparecerem no escuro.
+- **Áudio:** a narração manda; efeitos e ambiência ficam 15–25 dB abaixo
+  (ver `scripts/audio/scp1471_sfx.py`).
+
 ## Referências
 
 `references/estilo-visual/` contém as imagens de referência. Elas indicam a

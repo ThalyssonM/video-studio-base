@@ -94,6 +94,30 @@ sobre o Whisper que usa apenas assets já presentes em `public/`.
 ## Direção visual
 
 Todos os templates e produções seguem [`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md).
+Relatos narrados em 3D (terror/suspense, sem texto na tela) seguem
+[`docs/DIRECAO_CINEMATICA.md`](docs/DIRECAO_CINEMATICA.md).
+
+## Produção cinematográfica: SCP-682
+
+Animação 3D low-poly de terror (1080×1920, 30 FPS, 2min21s) construída sobre a narração
+original em `public/productions/scp-682/narracao.mp3`, sem legendas nem texto na tela.
+
+- Composição `SCP682` (pasta **Cinematic** no Studio); `SCP682-ModelSheet` e
+  `SCP682-CastSheet` servem para revisar a criatura e os personagens.
+- Sincronismo: `src/compositions/Scp682/cues.json` (planos e eventos em segundos, a partir
+  da transcrição palavra a palavra da narração).
+- Efeitos e ambientação: `public/productions/scp-682/efeitos.mp3`, gerado por
+  `scripts/sound/scp682_sound_design.py` (Python + numpy/scipy + ffmpeg).
+
+```bash
+pip install -r scripts/sound/requirements.txt
+npm run sfx:scp682      # regenera a trilha de efeitos (e imprime as métricas de mixagem)
+npm run still:scp682    # quadro de conferência
+npm run render:scp682   # out/scp-682/scp-682.mp4
+```
+
+O render usa WebGL por software (`--gl=swangle`): funciona sem GPU, mas leva cerca de uma hora.
+Detalhes em [`docs/DIRECAO_CINEMATICA.md`](docs/DIRECAO_CINEMATICA.md).
 
 ## Requisitos
 
@@ -153,8 +177,10 @@ Renderizar qualquer composição: `npx remotion render <ID> out/<arquivo>.mp4`.
 public/                      Assets estáticos (referenciados por caminho relativo)
   demo/neural-network.svg    Imagem usada pela demo
   sfx/pop.wav                Efeito sonoro curto usado pela demo
+  productions/scp-682/       Narração original e trilha de efeitos do SCP-682
 productions/<slug>/production.json   Entrada de cada vídeo (assunto + roteiro)
 scripts/produce.mjs          Comando de render com saída versionada em out/<slug>/
+scripts/sound/               Design de som procedural (trilha de efeitos do SCP-682)
 src/
   index.ts                   Ponto de entrada (registerRoot)
   Root.tsx                   Registro de composições (pasta "Shorts" no Studio)
@@ -192,7 +218,15 @@ src/
     calculateMetadata.ts     Mede narrações (via navegador) e gera o roteiro
     registry.ts              Descobre productions/*/production.json
     ProductionVideo.tsx      Componente da composição prod-<slug>
+  cinematic/                 3D LOW-POLY (three.js via @remotion/three)
+    core/                    Palco, câmera, animação determinística, geometria, texturas
+    creature/Scp682.tsx      SCP-682 procedural (pose, placas ósseas, ferimentos)
+    people/                  Humanos low-poly (narrador, Daruoxx, segurança) e poses
+    sets/                    Corredor, comporta, câmara de contenção, sala de segurança
+    fx/                      Poeira, fumaça, faíscas, bolhas, feixes, giroflex, traçantes
+    post/                    Granulação, vinheta, flashes, fades, visual de CCTV
   compositions/
+    Scp682/                  Relato SCP-682: cues.json, planos (shots/) e composição
     Productions.tsx          Registra uma composição por produção
     VerticalVideo.tsx        Registra uma composição vertical para um roteiro
     DemoVertical/            Composição de demonstração (roteiro + registro)

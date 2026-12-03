@@ -4,6 +4,10 @@ Documento normativo: orienta **todos** os templates, cenas e produções.
 Valores implementados em `src/config/theme.ts` (cores, tipografia, movimento)
 e `src/config/layout.ts` (composição). Em caso de divergência, o código é a fonte.
 
+Exceção: relatos narrados em 3D (terror/suspense, sem texto na tela e sem o robô
+apresentador) seguem [`DIRECAO_CINEMATICA.md`](DIRECAO_CINEMATICA.md), que mantém o tema
+escuro, o movimento constante e a proibição de slides/imagens estáticas.
+
 ## Princípios
 
 - **Moderno, tecnológico, educativo e dinâmico**, mantendo a simplicidade:

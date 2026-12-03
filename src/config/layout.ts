@@ -42,3 +42,31 @@ export const LAYOUT = {
   floating: { top: 1150, bottom: 1360 },
   presenter: { top: 1360, bottom: VIDEO.height, width: 620 },
 } as const;
+
+/**
+ * Dimensões dos cenários 3D da linha cinematográfica (metros, eixo Y para cima).
+ * Ver docs/DIRECAO_CINEMATICA.md. Os modelos usam estas escalas para que
+ * pessoas, criatura e ambientes mantenham as mesmas proporções em todas as cenas.
+ */
+export const STAGE = {
+  /** Altura de referência de uma pessoa adulta. */
+  personHeight: 1.78,
+  /** SCP-682: comprimento total (focinho → cauda) e altura dos ombros. */
+  creature: { length: 9.5, shoulderHeight: 1.7 },
+  corridor: { width: 5.2, height: 4.4, bay: 4 },
+  chamber: {
+    width: 26,
+    depth: 26,
+    height: 14,
+    /** Tanque de ácido com frente de vidro: x ∈ ±width/2, z ∈ ±depth/2, chão em y = 0. */
+    tank: { width: 14, depth: 8, height: 5.6 },
+    /** Nível do ácido (y) cheio e após o esvaziamento. */
+    acidFull: 5.0,
+    acidLow: 0.75,
+    /** Linha dos consoles de observação, em frente ao vidro (z). */
+    consoleZ: 7.2,
+  },
+  securityOffice: { width: 6, depth: 5, height: 3 },
+  /** Câmera padrão: campo de visão vertical (graus) para o quadro 9:16. */
+  lens: { wide: 62, normal: 46, tele: 30, macro: 24 },
+} as const;

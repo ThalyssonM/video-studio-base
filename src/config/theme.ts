@@ -136,3 +136,126 @@ export const THEME = {
 } as const;
 
 export type Theme = typeof THEME;
+
+/**
+ * Linha cinematográfica (terror low-poly), usada por produções narradas em 3D
+ * como `SCP682`. Ver docs/DIRECAO_CINEMATICA.md.
+ * Paleta fria e escura: cinzas industriais, verde ácido, preto e vermelho
+ * de emergência. Sem texto na tela.
+ */
+export const CINEMATIC = {
+  colors: {
+    // Ambiente
+    void: "#020304",
+    fog: "#06090a",
+    fogAcid: "#071a08",
+    fogAlarm: "#1a0304",
+    fogUnderwater: "#0a2a10",
+    fogChamber: "#050d0a",
+    fogChamberAlarm: "#120405",
+    fogOffice: "#030504",
+    underwater: "#02100a",
+    smoke: "#55605a",
+    smokeGlass: "#5f6a63",
+    smokeBlood: "#4b2a28",
+    smokeBloodDark: "#3a2222",
+    acidMist: "#7da36a",
+    acidSmoke: "#86a86f",
+    acidSteam: "#9db58c",
+    panel: "#5a0b08",
+    panelLit: "#ff6040",
+    shard: "#d7ebe2",
+    strobe: "#ffffff",
+    sheetSky: "#9fb7b0",
+    sheetGround: "#1a1410",
+    concrete: "#3b4044",
+    concreteDark: "#202427",
+    metal: "#4d545a",
+    metalDark: "#272b30",
+    metalLight: "#7a838a",
+    grating: "#2f3439",
+    rust: "#4b362a",
+    pipe: "#39413f",
+    hazard: "#b39424",
+    hazardDark: "#151515",
+    glass: "#6f8f86",
+    // Luzes
+    fluorescent: "#d6efe6",
+    fluorescentWarm: "#e8e4c8",
+    emergency: "#ff1d16",
+    emergencyDim: "#4a0503",
+    acid: "#86ff3c",
+    acidDeep: "#1d5e10",
+    acidSurface: "#4fd12a",
+    monitor: "#47ff8f",
+    monitorDim: "#0b3a1e",
+    flashlight: "#f2f0dc",
+    spark: "#ffd27a",
+    muzzle: "#ffcf86",
+    // SCP-682
+    hide: "#2a2722", // couro escuro
+    hideDark: "#16130f",
+    hideScar: "#4a4136", // cicatrizes
+    hideGreen: "#252b20", // manchas esverdeadas
+    bone: "#b9ae92",
+    boneDark: "#7a705c",
+    teeth: "#d3c9ad",
+    flesh: "#6e130e", // tecido queimado / em regeneração
+    fleshHot: "#d8261a",
+    gum: "#3a0d0b",
+    eye: "#ff3a12",
+    blood: "#2c0604",
+    // Pessoas
+    skinA: "#b88a6e",
+    skinB: "#8d6248",
+    hairDark: "#1d1714",
+    hairBrown: "#3a291e",
+    uniform: "#2b333a", // narrador: técnico de segurança
+    uniformDark: "#1b2025",
+    vest: "#15181b",
+    labCoat: "#c7ccc8", // Daruoxx: pesquisador
+    shirt: "#5f6d78",
+    trousers: "#23272c",
+    boots: "#101214",
+    glove: "#7d9a8a",
+    guard: "#1a1d1c", // equipe de segurança
+    guardLight: "#2c302e",
+    visor: "#0c1410",
+    badge: "#d8d8d0",
+    stripe: "#9fa8a3", // faixa refletiva
+  },
+  /** Intensidades de luz (unidades físicas do three.js). */
+  light: {
+    ambient: 0.12,
+    hemisphere: 0.45,
+    fluorescent: 22,
+    emergency: 40,
+    acid: 30,
+    eyes: 3,
+    muzzle: 60,
+    flashlight: 60,
+  },
+  /** Distâncias de neblina (m). */
+  fog: { near: 3, far: 34 },
+  /** Acabamento de imagem (camadas HTML sobre o canvas). */
+  grade: {
+    grainOpacity: 0.11,
+    vignette: 0.82,
+    contrast: 1.08,
+    saturation: 0.92,
+    cctvTint: "rgba(120, 190, 150, 0.16)",
+    scanlineOpacity: 0.16,
+  },
+  motion: {
+    /** Amplitude do tremor de câmera "na mão" (m). */
+    handheld: 0.012,
+    /** Tremor máximo em impactos (m). */
+    impactShake: 0.14,
+    /** Frequência de cintilação das fluorescentes (Hz). */
+    flickerHz: 11,
+    /** Ciclo de respiração do SCP-682 (s). */
+    breathSeconds: 3.4,
+    /** Rotação do giroflex (voltas/s). */
+    beaconTurnsPerSecond: 0.9,
+  },
+} as const;

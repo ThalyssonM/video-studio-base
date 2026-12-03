@@ -7,4 +7,5 @@ build
 # Ignore the output video from Git but not videos you import into src/.
 out
 
-build__pycache__/
+build
+__pycache__/

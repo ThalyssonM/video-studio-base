@@ -422,9 +422,12 @@ export const Scp682: React.FC<CreatureProps> = ({
         flatShading: true,
         roughness: 0.4,
       }),
-      dark: new THREE.MeshStandardMaterial({ color: "#050403", roughness: 1 }),
+      dark: new THREE.MeshStandardMaterial({
+        color: C.creatureCavity,
+        roughness: 1,
+      }),
       eye: new THREE.MeshBasicMaterial({ color: C.eye, toneMapped: false }),
-      pupil: new THREE.MeshBasicMaterial({ color: "#000000" }),
+      pupil: new THREE.MeshBasicMaterial({ color: C.black }),
       claw: new THREE.MeshStandardMaterial({
         color: C.boneDark,
         flatShading: true,

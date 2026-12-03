@@ -10,6 +10,7 @@ import { grainDataUrl } from "../core/textures";
  */
 
 const G = CINEMATIC.grade;
+const C = CINEMATIC.colors;
 
 const TILE = 256;
 const COLS = Math.ceil(VIDEO.width / TILE) + 1;
@@ -78,7 +79,7 @@ export const FilmLook: React.FC<{ grain?: number }> = ({
 /** Clarão de tela cheia (disparos, impactos). */
 export const Flash: React.FC<{ amount: number; color?: string }> = ({
   amount,
-  color = "#fff4dc",
+  color = C.flashWarm,
 }) =>
   amount > 0.003 ? (
     <AbsoluteFill
@@ -96,7 +97,7 @@ export const Fade: React.FC<{ amount: number }> = ({ amount }) =>
   amount > 0.003 ? (
     <AbsoluteFill
       style={{
-        background: "#000",
+        background: C.black,
         opacity: Math.min(1, amount),
         pointerEvents: "none",
       }}
@@ -115,7 +116,7 @@ export const CctvLook: React.FC<{
   const roll = ((frame * 7) % 2400) - 300;
   const rec = Math.floor(frame / 18) % 2 === 0;
   return (
-    <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
+    <AbsoluteFill style={{ overflow: "hidden", background: C.black }}>
       <AbsoluteFill
         style={{
           filter: `grayscale(0.85) sepia(0.35) hue-rotate(55deg) saturate(1.4) contrast(1.25) brightness(${1.05 + g * 0.4})`,

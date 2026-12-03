@@ -115,7 +115,7 @@ export const grimeTexture = () =>
     256,
     256,
     (ctx) => {
-      ctx.fillStyle = "#8a8a8a";
+      ctx.fillStyle = CINEMATIC.colors.texGrime;
       ctx.fillRect(0, 0, 256, 256);
       for (let i = 0; i < 120; i++) {
         const x = random(`gr-x-${i}`) * 256;
@@ -159,9 +159,9 @@ export const gratingTexture = () =>
     128,
     128,
     (ctx) => {
-      ctx.fillStyle = "#6e6e6e";
+      ctx.fillStyle = CINEMATIC.colors.texGratingLight;
       ctx.fillRect(0, 0, 128, 128);
-      ctx.fillStyle = "#1c1c1c";
+      ctx.fillStyle = CINEMATIC.colors.texGratingDark;
       for (let y = 0; y < 8; y++) {
         for (let x = 0; x < 4; x++) {
           ctx.fillRect(x * 32 + 4, y * 16 + 4, 24, 8);

@@ -215,8 +215,8 @@ export const Corridor: React.FC<Props> = ({
       )}
       <hemisphereLight
         args={[
-          "#3a4a48",
-          "#0a0808",
+          C.corridorSky,
+          C.corridorGround,
           CINEMATIC.light.hemisphere * power * (1 - alarm * 0.5),
         ]}
       />
@@ -429,7 +429,7 @@ const SideDoorMesh: React.FC<{
       {/* abertura escura atrás */}
       <mesh position={[x + door.side * 0.08, 1.35, z]}>
         <boxGeometry args={[0.05, 2.7, 2.1]} />
-        <meshBasicMaterial color="#020202" />
+        <meshBasicMaterial color={C.doorVoid} />
       </mesh>
       {/* folha */}
       <group
@@ -454,7 +454,7 @@ const SideDoorMesh: React.FC<{
         ))}
         <mesh position={[-door.side * 0.09, 0.9, 0]}>
           <boxGeometry args={[0.02, 0.3, 0.5]} />
-          <meshBasicMaterial color="#0b100e" />
+          <meshBasicMaterial color={C.panelScreen} />
         </mesh>
       </group>
       {smashed ? (
@@ -494,7 +494,11 @@ const CellMesh: React.FC<{
   const x = cell.side * (W / 2 + 0.1);
   const inner = x + cell.side * 2.2;
   const light =
-    cell.anomaly === 0 ? C.acid : cell.anomaly === 1 ? "#9aa7b8" : "#d8c9a0";
+    cell.anomaly === 0
+      ? C.acid
+      : cell.anomaly === 1
+        ? C.cellLightCold
+        : C.cellLightWarm;
   const fl = flicker(
     time,
     `cell-${cell.bay}`,
@@ -549,7 +553,7 @@ const CellMesh: React.FC<{
           <mesh rotation={[time * 0.3, time * 0.5, 0]}>
             <icosahedronGeometry args={[0.55, 0]} />
             <meshStandardMaterial
-              color="#050505"
+              color={C.nearBlack}
               roughness={0.2}
               metalness={0.8}
               flatShading
@@ -568,7 +572,7 @@ const CellMesh: React.FC<{
                 rotation={[a, a * 2, 0]}
               >
                 <tetrahedronGeometry args={[0.09, 0]} />
-                <meshStandardMaterial color="#202820" flatShading />
+                <meshStandardMaterial color={C.anomalyShard} flatShading />
               </mesh>
             );
           })}
@@ -580,11 +584,15 @@ const CellMesh: React.FC<{
           {/* figura alta e magra de costas, no canto */}
           <mesh position={[0, 1.6, 0]} scale={[0.22, 1.6, 0.14]}>
             <boxGeometry args={[1, 2, 1]} />
-            <meshStandardMaterial color="#0a0a0c" roughness={1} />
+            <meshStandardMaterial color={C.anomalyFigure} roughness={1} />
           </mesh>
           <mesh position={[0, 3.45, 0]} scale={[0.15, 0.22, 0.15]}>
             <icosahedronGeometry args={[1, 0]} />
-            <meshStandardMaterial color="#0a0a0c" roughness={1} flatShading />
+            <meshStandardMaterial
+              color={C.anomalyFigure}
+              roughness={1}
+              flatShading
+            />
           </mesh>
           {[1, -1].map((s) => (
             <mesh
@@ -594,7 +602,7 @@ const CellMesh: React.FC<{
               scale={[0.06, 1.5, 0.06]}
             >
               <boxGeometry args={[1, 2, 1]} />
-              <meshStandardMaterial color="#0a0a0c" />
+              <meshStandardMaterial color={C.anomalyFigure} />
             </mesh>
           ))}
         </group>
@@ -608,15 +616,20 @@ const CellMesh: React.FC<{
             >
               <torusGeometry args={[0.5 + i * 0.22, 0.03, 4, 14]} />
               <meshStandardMaterial
-                color="#b9ab84"
-                emissive="#4a3c1c"
+                color={C.anomalyRing}
+                emissive={C.anomalyRingGlow}
                 metalness={0.7}
                 roughness={0.3}
                 flatShading
               />
             </mesh>
           ))}
-          <Glow position={[0, 0, 0]} color="#f0d890" size={1} opacity={0.5} />
+          <Glow
+            position={[0, 0, 0]}
+            color={C.anomalyHalo}
+            size={1}
+            opacity={0.5}
+          />
         </group>
       ) : null}
       {/* sinalizador da cela: lâmpada verde/vermelha, sem texto */}

@@ -61,10 +61,10 @@ export const Monitor: React.FC<{
     const w = canvas.width;
     const h = canvas.height;
     const green = C.monitor;
-    ctx.fillStyle = mode === "alert" ? "#2a0503" : "#04110a";
+    ctx.fillStyle = mode === "alert" ? C.screenAlertBg : C.screenBg;
     ctx.fillRect(0, 0, w, h);
     if (mode === "off") {
-      ctx.fillStyle = "#020302";
+      ctx.fillStyle = C.screenOff;
       ctx.fillRect(0, 0, w, h);
     } else if (mode === "static") {
       const img = ctx.createImageData(w, h);
@@ -161,7 +161,7 @@ export const Monitor: React.FC<{
       }
       if (mode === "alert") {
         const on = Math.sin(time * 9) > 0;
-        ctx.strokeStyle = on ? C.emergency : "#550806";
+        ctx.strokeStyle = on ? C.emergency : C.screenAlertDim;
         ctx.lineWidth = 8;
         ctx.strokeRect(4, 4, w - 8, h - 8);
       }
@@ -179,7 +179,7 @@ export const Monitor: React.FC<{
     >
       <mesh position={[0, 0, -0.04]}>
         <boxGeometry args={[size[0] + 0.06, size[1] + 0.06, 0.06]} />
-        <meshStandardMaterial color="#0c0e0f" roughness={0.6} />
+        <meshStandardMaterial color={C.bezel} roughness={0.6} />
       </mesh>
       <mesh>
         <planeGeometry args={[size[0], size[1]]} />
@@ -341,7 +341,7 @@ export const Chamber: React.FC<ChamberProps> = ({
         return new THREE.MeshStandardMaterial({ map: t, roughness: 0.7 });
       })(),
       floor: new THREE.MeshStandardMaterial({
-        color: "#2b2f31",
+        color: C.chamberFloor,
         map: grimeTexture(),
         roughness: 0.85,
         metalness: 0.2,
@@ -429,7 +429,7 @@ export const Chamber: React.FC<ChamberProps> = ({
           rotation={[0, Math.PI / 2, 0]}
         >
           <planeGeometry args={[i % 2 ? 0.4 : 0.9, 0.05]} />
-          <meshBasicMaterial color={i % 2 ? "#4c5a52" : "#8fa196"} />
+          <meshBasicMaterial color={i % 2 ? C.levelMarkDim : C.levelMark} />
         </mesh>
       ))}
 
@@ -465,7 +465,7 @@ export const Chamber: React.FC<ChamberProps> = ({
             dir={[0, 0.3, 1]}
             count={120}
             speed={8}
-            color="#cfe6dc"
+            color={C.glassSpark}
             life={1.4}
             seed="glass"
           />
@@ -476,7 +476,7 @@ export const Chamber: React.FC<ChamberProps> = ({
             dir={[0.3, 0.1, 1]}
             count={80}
             speed={6}
-            color="#a8c8bc"
+            color={C.glassSparkDim}
             life={1.2}
             seed="glass2"
           />
@@ -557,7 +557,7 @@ export const Chamber: React.FC<ChamberProps> = ({
         center={[0, acidH + 0.6, 0]}
         spread={[TW - 2, 0.5, TD - 2]}
         count={12}
-        color="#6f9a5c"
+        color={C.acidVapor}
         opacity={0.16 + agitation * 0.1}
         scale={4}
         rise={0.12}
@@ -637,7 +637,7 @@ export const Chamber: React.FC<ChamberProps> = ({
         );
       })}
       <hemisphereLight
-        args={["#2b3a36", "#050505", CINEMATIC.light.hemisphere * power]}
+        args={[C.chamberSky, C.nearBlack, CINEMATIC.light.hemisphere * power]}
       />
 
       {/* giroflex da câmara */}
@@ -689,7 +689,7 @@ export const Chamber: React.FC<ChamberProps> = ({
                       ? C.emergency
                       : random(`btn-${i}-${k}`) > 0.6
                         ? C.acid
-                        : "#1e2a24"
+                        : C.buttonOff
                   }
                   toneMapped={false}
                 />
@@ -776,7 +776,7 @@ export const Chamber: React.FC<ChamberProps> = ({
             center={[0, 2, TD / 2 + 2]}
             spread={[16, 3, 6]}
             count={18}
-            color="#55605a"
+            color={C.smoke}
             opacity={0.28 * destroyed}
             scale={5}
             rise={0.2}
@@ -852,7 +852,7 @@ export const SecurityOffice: React.FC<{
         receiveShadow
       >
         <planeGeometry args={[O.width, O.depth]} />
-        <meshStandardMaterial color="#1c1f21" roughness={0.9} />
+        <meshStandardMaterial color={C.officeFloor} roughness={0.9} />
       </mesh>
       {/* mesa */}
       <mesh
@@ -905,7 +905,7 @@ export const SecurityOffice: React.FC<{
         intensity={2.5 * fl}
         distance={5}
       />
-      <hemisphereLight args={["#1f2a26", "#050505", 0.15]} />
+      <hemisphereLight args={[C.officeSky, C.nearBlack, 0.15]} />
     </group>
   );
 };

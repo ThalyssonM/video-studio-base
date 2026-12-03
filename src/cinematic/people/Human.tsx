@@ -169,8 +169,8 @@ export const Human: React.FC<Props> = ({
       vest: mat(C.vest, 0.7),
       coat: mat(C.labCoat, 0.75),
       stripe: mat(C.stripe, 0.3, 0.4),
-      white: mat("#d9d6cc", 0.4),
-      dark: mat("#0a0a0a", 0.6),
+      white: mat(C.sclera, 0.4),
+      dark: mat(C.humanDark, 0.6),
       badge: mat(C.badge, 0.4),
       metal: mat(C.metalDark, 0.4, 0.6),
       helmet: mat(C.guardLight, 0.5, 0.2),
@@ -180,7 +180,7 @@ export const Human: React.FC<Props> = ({
         metalness: 0.9,
       }),
       lens: new THREE.MeshStandardMaterial({
-        color: "#9fb4bf",
+        color: C.lens,
         roughness: 0.05,
         metalness: 0.9,
         transparent: true,
@@ -298,7 +298,7 @@ export const Human: React.FC<Props> = ({
       {[1, -1].map((sd) => (
         <group key={`eye-${sd}`} position={[sd * 0.034, 0.121, 0.094]}>
           <B
-            m={mat("#1a0d0a", 1)}
+            m={mat(C.eyeSocket, 1)}
             g={geo.sphere}
             p={[0, 0.002, -0.004]}
             s={[0.021, 0.014, 0.008]}
@@ -337,7 +337,7 @@ export const Human: React.FC<Props> = ({
       ))}
       {/* boca */}
       <B
-        m={mat("#2a0f0c", 0.9)}
+        m={mat(C.mouth, 0.9)}
         g={geo.sphere}
         p={[0, 0.064 - mouth * 0.012, 0.09]}
         s={[0.019 + mouth * 0.005, 0.003 + mouth * 0.018, 0.008]}

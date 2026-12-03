@@ -91,6 +91,28 @@ distribuídos ao longo da fala. Sem transcrição, o sincronismo com a narraçã
 Exemplo completo: `productions/whisper-transcricao-local/production.json`, um vídeo educativo
 sobre o Whisper que usa apenas assets já presentes em `public/`.
 
+## Produção de terror 3D: `SCP939`
+
+Curta vertical de terror em 3D low-poly (three.js via `@remotion/three`), pasta **Terror** no
+Studio. É uma exceção pedida à direção visual padrão: sem laranja, sem robô apresentador e
+**sem nenhum texto na tela**; paleta própria em `HORROR` (`src/config/theme.ts`).
+
+- Narração original intocada: `public/productions/scp-939/narracao.mp3` (volume 1, sem cortes).
+- Decupagem casada palavra a palavra com a narração: `src/compositions/Scp939/timeline.ts`.
+- Planos: `src/compositions/Scp939/shots/Act1..4.tsx`; kit 3D (pesquisadores, SCP-939,
+  corredores, portas, poeira, fumaça, câmera, grade): `src/components/horror3d/`.
+- Paisagem sonora (ambiência contínua + efeitos + vozes imitadas sem palavras, ducking pela
+  voz e limitador que mantém os efeitos ≥ 7 dB abaixo da fala):
+  `scripts/scp-939/sound_design.py` → `public/productions/scp-939/soundscape.flac`.
+
+```bash
+npm run sound:scp939
+```
+
+```bash
+npm run render:scp939 -- --browser-executable=/caminho/chrome-headless-shell
+```
+
 ## Direção visual
 
 Todos os templates e produções seguem [`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md).

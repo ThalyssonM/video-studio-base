@@ -135,4 +135,64 @@ export const THEME = {
   },
 } as const;
 
+/**
+ * Paleta e parâmetros das produções de terror em 3D low-poly (ex.: SCP-939).
+ * Fica separada da identidade principal: não usa laranja nem o robô apresentador.
+ * Componentes de `src/components/horror3d/` leem daqui.
+ */
+export const HORROR = {
+  colors: {
+    void: "#020203", // preto do fundo e da névoa
+    fog: "#05060a",
+    concrete: "#565a61", // paredes (multiplicado pela textura)
+    concreteDark: "#33363b",
+    floor: "#2a2c30",
+    metal: "#4b5057", // portas, tubos
+    metalDark: "#2a2d32",
+    hazard: "#2f4a3a", // faixa verde-escura nas paredes (detalhe verde)
+    fluorescent: "#dfe9f2", // lâmpadas acesas
+    fluorescentLight: "#b9d0e6", // cor da luz fria
+    emergency: "#ff1a12", // luz vermelha de emergência
+    emergencyDim: "#5a0705",
+    signalGreen: "#38ff7a", // LEDs de sensor e saída de emergência
+    signalRed: "#ff2a1a",
+    monitor: "#7fe0a6",
+    // SCP-939
+    creatureSkin: "#7a1410",
+    creatureSkinDark: "#3d0806",
+    creatureMouth: "#1a0202",
+    teeth: "#d8cfb0",
+    claws: "#1c1512",
+    // Pesquisadores (uniformes da Fundação)
+    labCoat: "#c9ccd0",
+    labCoatShade: "#a4a9b0",
+    uniform: "#2d3137",
+    pants: "#22252a",
+    shoes: "#0e0f11",
+    badge: "#e8e8e8",
+    skinNarrator: "#c99a7a",
+    skinDarwalks: "#b98a6c",
+    hairNarrator: "#1f1915",
+    hairDarwalks: "#6b4a2e",
+    eyes: "#0b0b0c",
+    eyeWhite: "#e8e4dc",
+    guard: "#1d2228",
+  },
+  /** Intensidades de luz (unidades físicas do three.js). */
+  light: {
+    ambient: 0.05,
+    fluorescent: 9,
+    emergency: 18,
+    rim: 14,
+  },
+  /** Pós-processamento 2D sobre o 3D. */
+  grade: {
+    grainOpacity: 0.09,
+    vignette: 0.85,
+    coldTint: "rgba(40, 70, 110, 0.10)",
+  },
+  /** Fade curto entre planos, em frames. */
+  cutFadeFrames: 5,
+} as const;
+
 export type Theme = typeof THEME;

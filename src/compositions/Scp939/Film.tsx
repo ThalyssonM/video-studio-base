@@ -9,6 +9,14 @@ export const SCP939_AUDIO = {
   soundscape: "productions/scp-939/soundscape.flac",
 } as const;
 
+/**
+ * Volume da paisagem sonora (ambiência + efeitos) na mixagem final.
+ * O Remotion distribui a narração mono nos dois canais a -3 dB (potência constante);
+ * a paisagem recebe esses -3 dB e mais -9 dB (ajuste aprovado na revisão: efeitos sutis,
+ * narração sempre dominante — ~23 LU abaixo da voz durante a fala).
+ */
+const SOUNDSCAPE_VOLUME = Math.SQRT1_2 * Math.pow(10, -9 / 20);
+
 /** Filme completo: planos em sequência + narração + paisagem sonora. */
 export const Scp939Film: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
   const { fps } = useVideoConfig();
@@ -26,10 +34,7 @@ export const Scp939Film: React.FC<{ withAudio?: boolean }> = ({ withAudio = true
       {withAudio ? (
         <>
           <Audio src={staticFile(SCP939_AUDIO.narration)} volume={1} />
-          {/* O Remotion distribui a narração mono nos dois canais a -3 dB (lei de potência
-              constante); a paisagem estéreo recebe o mesmo ganho para manter as margens
-              projetadas em sound_design.py (efeitos sempre abaixo da voz). */}
-          <Audio src={staticFile(SCP939_AUDIO.soundscape)} volume={Math.SQRT1_2} />
+          <Audio src={staticFile(SCP939_AUDIO.soundscape)} volume={SOUNDSCAPE_VOLUME} />
         </>
       ) : null}
     </AbsoluteFill>

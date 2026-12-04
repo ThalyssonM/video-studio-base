@@ -1,12 +1,38 @@
-# Estúdio de vídeos curtos (Remotion)
+# LPV · Estúdio de tutoriais (Remotion)
 
-Base técnica para produzir vídeos **verticais** (YouTube Shorts / TikTok) educativos sobre
-inteligência artificial: ferramentas, novidades, tutoriais e automações.
+Estúdio de produção da **LPV**, canal de **tutoriais práticos sobre o Claude e ferramentas
+de IA**. Cada vídeo mostra a ferramenta em uso com **gravação de tela**, **narração**,
+**zooms e destaques**, **textos curtos** na tela e o **mascote professor**, único
+personagem do canal.
 
-- Formato: **1080×1920, 30 FPS** (definido em `src/config/video.ts`).
+- Direção dos tutoriais: [`docs/DIRECAO_TUTORIAIS.md`](docs/DIRECAO_TUTORIAIS.md).
+- Mascote: [`docs/MASCOTE.md`](docs/MASCOTE.md) (referência oficial em
+  `references/mascote/professor.png`; design aguardando aprovação).
+- Formato principal: **vertical 1080×1920, 30 FPS** (YouTube Shorts, TikTok, Instagram
+  Reels, Facebook Reels), definido em `src/config/video.ts`. O horizontal 1920×1080 para
+  tutoriais longos no YouTube está planejado como formato adicional.
 - Cada vídeo é descrito por um **roteiro** (`VideoScript`) em dados; a montagem transforma o
   roteiro em cenas, legendas e áudio.
 - Sem serviços pagos e sem chamadas a APIs externas: apenas Remotion e React.
+- A narração é gerada por IA fora do estúdio e entregue como arquivos de áudio.
+
+## Estado da migração
+
+O estúdio está sendo convertido da direção anterior (Shorts explicativos com robô
+apresentador) para tutoriais com gravação de tela. O pipeline de produção descrito abaixo
+continua válido; os recursos de tutorial chegam por etapas.
+
+| Recurso | Estado |
+| --- | --- |
+| Linha de produção (`production.json` → vídeo), narração por cena, trilha com ducking, SFX, legendas estimadas | pronto |
+| Direção dos tutoriais e do mascote (`docs/`) | em revisão |
+| Mascote professor 3D + composição `MascotModelSheet` | planejado (aguarda aprovação do design) |
+| Cena de gravação de tela com zoom, reenquadramento, destaques, chamadas, cliques e censura | planejado |
+| Transcrição local, legendas exatas e eventos ancorados em palavras | planejado |
+| Formato horizontal 1920×1080 | planejado |
+| Robô apresentador e template `explainer` | **legado**: não usar em novas produções; remoção após aprovação |
+
+A lista completa de etapas está no fim de `docs/DIRECAO_TUTORIAIS.md`.
 
 ## Produzir um vídeo (linha de produção)
 
@@ -44,10 +70,13 @@ Não é preciso editar a timeline nem registrar a composição: toda pasta com
 }
 ```
 
-### Template principal: `explainer`
+### Template legado: `explainer`
 
-Segue `docs/DIRECAO_VISUAL.md`: frase falada (karaokê, gerada do `text`), selo de etapa,
-janela de demonstração e robô apresentador. Use em todas as novas produções.
+Template da direção anterior (`docs/DIRECAO_VISUAL.md`): frase falada (karaokê, gerada do
+`text`), selo de etapa, janela de demonstração e **robô apresentador**. Continua
+funcionando para as produções existentes, mas **não deve ser usado em novas produções**:
+o robô não faz parte da LPV. Seus componentes (frase karaokê, selo, janela,
+demonstrações) serão reaproveitados no template de tutorial.
 
 ```jsonc
 "visual": {
@@ -91,9 +120,39 @@ distribuídos ao longo da fala. Sem transcrição, o sincronismo com a narraçã
 Exemplo completo: `productions/whisper-transcricao-local/production.json`, um vídeo educativo
 sobre o Whisper que usa apenas assets já presentes em `public/`.
 
-## Direção visual
+## Direção
 
-Todos os templates e produções seguem [`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md).
+- Novas produções, cenas e templates: [`docs/DIRECAO_TUTORIAIS.md`](docs/DIRECAO_TUTORIAIS.md).
+- Mascote professor: [`docs/MASCOTE.md`](docs/MASCOTE.md).
+- [`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md) documenta a direção anterior (robô
+  apresentador) e vale apenas para o código legado.
+
+## Arquivo das linhas anteriores
+
+As produções de storytelling e SCP feitas antes da LPV de tutoriais estão preservadas em
+branches próprias e em tags de arquivo. Elas **não são mescladas** nesta base; servem
+apenas para consulta (por exemplo, a infraestrutura 3D com `@remotion/three`).
+
+| Tag | Branch | Conteúdo |
+| --- | --- | --- |
+| `arquivo/scp-682` | `claude/scp-682-cinematic-animation-cqs1mi` | SCP-682, animação cinematográfica 3D |
+| `arquivo/scp-096` | `claude/intelligent-knuth-a8kt1s` | SCP-096, terror lowpoly 3D com rig e poses |
+| `arquivo/scp-173` | `ccr-ddfc759a-d6j0dd` | SCP-173, terror lowpoly 3D |
+| `arquivo/scp-939` | `claude/magical-mendel-4dig6d` | SCP-939, 3D com paisagem sonora |
+| `arquivo/scp-1471-malo` | `claude/ecstatic-galileo-vledg8` | SCP-1471, 3D com celular animado |
+| `arquivo/mary-celeste` | `claude/busy-shannon-7gk5zr` | Mary Celeste, 3D low-poly, TTS local e alinhamento |
+| `arquivo/epidemia-danca-1518` | `claude/busy-keller-2cnk3b` | Documentário 2D sobre 1518 |
+| `arquivo/claude-artifacts-apps` | `claude/sleepy-heisenberg-vctvfp` | Produção explainer sobre Claude Artifacts + correção da duração das cenas |
+
+Consultar um arquivo sem alterar a branch atual:
+
+```bash
+git fetch origin tag arquivo/scp-682
+```
+
+```bash
+git show arquivo/scp-682 --stat
+```
 
 ## Requisitos
 
@@ -150,6 +209,13 @@ Renderizar qualquer composição: `npx remotion render <ID> out/<arquivo>.mp4`.
 ## Estrutura
 
 ```
+docs/
+  DIRECAO_TUTORIAIS.md       Direção oficial da LPV (tutoriais)
+  MASCOTE.md                 Mascote professor: design, expressões, ações, regras
+  DIRECAO_VISUAL.md          Direção anterior (legado, robô apresentador)
+references/
+  mascote/professor.png      Referência oficial do mascote (não editar)
+  estilo-visual/             Referências da direção anterior (legado)
 public/                      Assets estáticos (referenciados por caminho relativo)
   demo/neural-network.svg    Imagem usada pela demo
   sfx/pop.wav                Efeito sonoro curto usado pela demo
@@ -175,11 +241,11 @@ src/
     text/                    Title, Headline, BulletList (com animações de entrada)
     captions/CaptionTrack    Legendas sincronizadas pelo tempo global
     audio/AudioLayer.tsx     Narração, trilha (fade + ducking) e efeitos sonoros
-    presenter/Robot.tsx      Robô apresentador (SVG 3D simplificado, expressões, gestos)
+    presenter/Robot.tsx      LEGADO: robô da direção anterior (não usar; remoção após aprovação)
     explainer/               KineticHeadline, StepBadge, AppWindow, FloatingParticles
     demo/                    Terminal, PromptBubble, Checklist, BarChart, LineChart
   scenes/                    CENAS: combinam componentes para cada tipo de cena
-    PresenterExplainer       Template principal (frase, selo, janela, robô)
+    PresenterExplainer       LEGADO: template explainer (frase, selo, janela, robô)
     TitleScene, MediaScene, BulletsScene
     index.tsx                SceneRenderer: tipo da cena → componente
   assembly/                  LÓGICA DE MONTAGEM

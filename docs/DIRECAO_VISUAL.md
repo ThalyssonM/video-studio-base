@@ -1,5 +1,10 @@
 # Direção visual oficial do estúdio
 
+> **LEGADO.** Esta era a direção anterior (Shorts explicativos com robô apresentador).
+> Novas produções seguem [`DIRECAO_TUTORIAIS.md`](DIRECAO_TUTORIAIS.md) e
+> [`MASCOTE.md`](MASCOTE.md). Este documento continua apenas como referência do código
+> legado (template `explainer`, `Robot.tsx`) até a sua remoção.
+
 Documento normativo: orienta **todos** os templates, cenas e produções.
 Valores implementados em `src/config/theme.ts` (cores, tipografia, movimento)
 e `src/config/layout.ts` (composição). Em caso de divergência, o código é a fonte.

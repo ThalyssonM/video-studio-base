@@ -1,6 +1,6 @@
 """Mede as tomadas da narração e gera a linha do tempo do vídeo.
 
-Uso: python -I medir_narracao.py <narracao.json> <pasta_wav> <saida_tempos.json>
+Uso: python -I medir_narracao.py <narracao.json> <pasta_audio> <saida_tempos.json>\n\nLê <id>.wav ou <id>.mp3 de cada cena (narração do ElevenLabs).
 
 Para cada cena: duração do arquivo, início/fim da voz e o início de cada frase,
 detectado pelas pausas reais da fala (as N-1 pausas mais longas entre o início e o
@@ -19,7 +19,7 @@ import soundfile as sf
 
 LEAD = 0.45  # respiro antes da fala (s)
 TAIL = 0.75  # respiro depois da fala (s)
-WORDS_PER_SECOND = 2.3  # ritmo médio medido nas tomadas da Sadaltager (estimativa)
+WORDS_PER_SECOND = 2.3  # estimativa só para cenas ainda sem áudio
 
 spec = json.load(open(sys.argv[1], encoding="utf-8"))
 wavdir, outpath = sys.argv[2], sys.argv[3]
@@ -77,7 +77,9 @@ out = {"lead": LEAD, "tail": TAIL, "cenas": []}
 t = 0.0
 for cena in spec["cenas"]:
     frs = sentences(cena["texto"])
-    path = os.path.join(wavdir, f"{cena['id']}.wav")
+    # Aceita .wav ou .mp3 (exportação do ElevenLabs); o .wav tem prioridade.
+    cands = [os.path.join(wavdir, f"{cena['id']}.{ext}") for ext in ("wav", "mp3")]
+    path = next((c for c in cands if os.path.exists(c)), cands[0])
     if os.path.exists(path):
         a = analyse(path, len(frs), [len(f.split()) for f in frs])
         provisorio = False
@@ -102,7 +104,7 @@ for cena in spec["cenas"]:
         "inicio": round(t, 3),
         "duracao": round(dur, 3),
         "audioEm": round(audio_at, 3),
-        "arquivo": f"{cena['id']}.wav",
+        "arquivo": os.path.basename(path),
         "provisorio": provisorio,
         **a,
     }

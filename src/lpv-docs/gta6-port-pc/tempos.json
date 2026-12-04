@@ -4,72 +4,72 @@
  "cenas": [
   {
    "id": "c01-gancho",
-   "texto": "GTA 6 já está rodando no PC. Mas não do jeito que você imagina. Não existe versão oficial para computador. O que existe é outra coisa.",
+   "texto": "GTA seis já está rodando no PC. Mas não do jeito que você imagina. Não existe versão oficial para computador. O que existe é outra coisa.",
    "frasesTexto": [
-    "GTA 6 já está rodando no PC.",
+    "GTA seis já está rodando no PC.",
     "Mas não do jeito que você imagina.",
     "Não existe versão oficial para computador.",
     "O que existe é outra coisa."
    ],
    "inicio": 0.0,
-   "duracao": 11.8,
-   "audioEm": 0.23,
+   "duracao": 14.004,
+   "audioEm": 0.25,
    "arquivo": "c01-gancho.wav",
-   "provisorio": false,
-   "arquivoSegundos": 10.931,
-   "vozInicio": 0.22,
-   "vozFim": 10.82,
+   "provisorio": true,
+   "arquivoSegundos": 13.204,
+   "vozInicio": 0.2,
+   "vozFim": 13.004,
    "frases": [
     [
-     0.22,
-     3.04
+     0.2,
+     3.243
     ],
     [
-     3.5,
-     5.46
+     3.743,
+     6.787
     ],
     [
-     5.94,
-     8.46
+     7.287,
+     9.896
     ],
     [
-     8.92,
-     10.82
+     10.396,
+     13.004
     ]
    ],
-   "pausasDetectadas": 3
+   "pausasDetectadas": null
   },
   {
    "id": "c02-contexto",
-   "texto": "O jogo saiu em 19 de novembro, só para PlayStation 5 e Xbox Series. Segundo a Take-Two, a Rockstar começa pelos consoles. O PC fica para depois.",
+   "texto": "O jogo saiu em dezenove de novembro, só para PlayStation cinco e Xbox Series. Segundo a Take-Two, a Rockstar começa pelos consoles. O PC fica para depois.",
    "frasesTexto": [
-    "O jogo saiu em 19 de novembro, só para PlayStation 5 e Xbox Series.",
+    "O jogo saiu em dezenove de novembro, só para PlayStation cinco e Xbox Series.",
     "Segundo a Take-Two, a Rockstar começa pelos consoles.",
     "O PC fica para depois."
    ],
-   "inicio": 11.8,
-   "duracao": 13.16,
-   "audioEm": 0.29,
+   "inicio": 14.004,
+   "duracao": 13.939,
+   "audioEm": 0.25,
    "arquivo": "c02-contexto.wav",
-   "provisorio": false,
-   "arquivoSegundos": 12.171,
-   "vozInicio": 0.16,
-   "vozFim": 12.12,
+   "provisorio": true,
+   "arquivoSegundos": 13.139,
+   "vozInicio": 0.2,
+   "vozFim": 12.939,
    "frases": [
     [
-     0.16,
-     5.88
+     0.2,
+     6.287
     ],
     [
-     6.62,
-     10.28
+     6.787,
+     10.265
     ],
     [
-     10.58,
-     12.12
+     10.765,
+     12.939
     ]
    ],
-   "pausasDetectadas": 5
+   "pausasDetectadas": null
   },
   {
    "id": "c03-vazamento",
@@ -79,66 +79,66 @@
     "A data está nos avisos da própria Take-Two ao GitHub.",
     "Reportagens atribuem o vazamento ao grupo Cyberleek."
    ],
-   "inicio": 24.96,
-   "duracao": 17.46,
-   "audioEm": 0.19,
+   "inicio": 27.943,
+   "duracao": 15.678,
+   "audioEm": 0.25,
    "arquivo": "c03-vazamento.wav",
-   "provisorio": false,
-   "arquivoSegundos": 16.611,
-   "vozInicio": 0.26,
-   "vozFim": 16.52,
+   "provisorio": true,
+   "arquivoSegundos": 14.878,
+   "vozInicio": 0.2,
+   "vozFim": 14.678,
    "frases": [
     [
-     0.26,
-     7.52
+     0.2,
+     6.287
     ],
     [
-     8.28,
-     12.0
+     6.787,
+     11.135
     ],
     [
-     12.98,
-     16.52
+     11.635,
+     14.678
     ]
    ],
-   "pausasDetectadas": 5
+   "pausasDetectadas": null
   },
   {
    "id": "c04-corrida",
-   "texto": "No dia seguinte, já havia projetos tentando rodar essa build no PC. O Leonida se dizia uma recompilação nativa para PC. O Victory, uma tentativa de rodar GTA 6 no PC. E dele nasceram milhares de forks.",
+   "texto": "No dia seguinte, já havia projetos tentando rodar essa build no PC. O Leonida se dizia uma recompilação nativa para PC. O Victory, uma tentativa de rodar GTA seis no PC. E dele nasceram milhares de forks.",
    "frasesTexto": [
     "No dia seguinte, já havia projetos tentando rodar essa build no PC.",
     "O Leonida se dizia uma recompilação nativa para PC.",
-    "O Victory, uma tentativa de rodar GTA 6 no PC.",
+    "O Victory, uma tentativa de rodar GTA seis no PC.",
     "E dele nasceram milhares de forks."
    ],
-   "inicio": 42.42,
-   "duracao": 18.12,
-   "audioEm": 0.23,
+   "inicio": 43.621,
+   "duracao": 18.787,
+   "audioEm": 0.25,
    "arquivo": "c04-corrida.wav",
-   "provisorio": false,
-   "arquivoSegundos": 17.331,
-   "vozInicio": 0.22,
-   "vozFim": 17.14,
+   "provisorio": true,
+   "arquivoSegundos": 17.987,
+   "vozInicio": 0.2,
+   "vozFim": 17.787,
    "frases": [
     [
-     0.22,
-     4.7
+     0.2,
+     5.417
     ],
     [
-     5.42,
-     9.4
+     5.917,
+     9.83
     ],
     [
-     9.98,
-     13.8
+     10.33,
+     14.678
     ],
     [
-     14.34,
-     17.14
+     15.178,
+     17.787
     ]
    ],
-   "pausasDetectadas": 7
+   "pausasDetectadas": null
   },
   {
    "id": "c05-progresso",
@@ -149,45 +149,45 @@
     "Mas os relatos da comunidade descrevem desempenho baixo e instável, texturas faltando e áudio quebrado.",
     "Nada disso passou por um teste independente."
    ],
-   "inicio": 60.54,
-   "duracao": 18.26,
-   "audioEm": 0.21,
+   "inicio": 62.408,
+   "duracao": 18.352,
+   "audioEm": 0.25,
    "arquivo": "c05-progresso.wav",
-   "provisorio": false,
-   "arquivoSegundos": 17.491,
-   "vozInicio": 0.24,
-   "vozFim": 17.3,
+   "provisorio": true,
+   "arquivoSegundos": 17.552,
+   "vozInicio": 0.2,
+   "vozFim": 17.352,
    "frases": [
     [
-     0.24,
-     1.98
+     0.2,
+     1.939
     ],
     [
-     2.5,
-     6.14
+     2.439,
+     6.787
     ],
     [
-     6.76,
-     14.18
+     7.287,
+     13.809
     ],
     [
-     14.78,
-     17.3
+     14.309,
+     17.352
     ]
    ],
-   "pausasDetectadas": 6
+   "pausasDetectadas": null
   },
   {
    "id": "c06-por-que",
-   "texto": "Só que isso não é um port. O jogo foi feito para o hardware do Xbox. Rodar no PC exige traduzir o código do processador, converter os gráficos para DirectX 12 ou Vulkan, e imitar o sistema do console. Um projeto só traduzia o que aquele jogo, naquela versão, precisava. Outro admitia: a inicialização completa não estava verificada.",
+   "texto": "Só que isso não é um port. O jogo foi feito para o hardware do Xbox. Rodar no PC exige traduzir o código do processador, converter os gráficos para DirectX doze ou Vulkan, e imitar o sistema do console. Um projeto só traduzia o que aquele jogo, naquela versão, precisava. Outro admitia: a inicialização completa não estava verificada.",
    "frasesTexto": [
     "Só que isso não é um port.",
     "O jogo foi feito para o hardware do Xbox.",
-    "Rodar no PC exige traduzir o código do processador, converter os gráficos para DirectX 12 ou Vulkan, e imitar o sistema do console.",
+    "Rodar no PC exige traduzir o código do processador, converter os gráficos para DirectX doze ou Vulkan, e imitar o sistema do console.",
     "Um projeto só traduzia o que aquele jogo, naquela versão, precisava.",
     "Outro admitia: a inicialização completa não estava verificada."
    ],
-   "inicio": 78.8,
+   "inicio": 80.76,
    "duracao": 28.417,
    "audioEm": 0.25,
    "arquivo": "c06-por-que.wav",
@@ -221,35 +221,35 @@
   },
   {
    "id": "c07-ps5",
-   "texto": "E pelo PlayStation 5? Builds de PS5 também vazaram. Mas os emuladores ainda engatinham, e não há prova de GTA 6 jogável por esse caminho.",
+   "texto": "E pelo PlayStation cinco? Builds de PS cinco também vazaram. Mas os emuladores ainda engatinham, e não há prova de GTA seis jogável por esse caminho.",
    "frasesTexto": [
-    "E pelo PlayStation 5?",
-    "Builds de PS5 também vazaram.",
-    "Mas os emuladores ainda engatinham, e não há prova de GTA 6 jogável por esse caminho."
+    "E pelo PlayStation cinco?",
+    "Builds de PS cinco também vazaram.",
+    "Mas os emuladores ainda engatinham, e não há prova de GTA seis jogável por esse caminho."
    ],
-   "inicio": 107.217,
-   "duracao": 12.38,
-   "audioEm": 0.17,
+   "inicio": 109.177,
+   "duracao": 13.504,
+   "audioEm": 0.25,
    "arquivo": "c07-ps5.wav",
-   "provisorio": false,
-   "arquivoSegundos": 11.651,
-   "vozInicio": 0.28,
-   "vozFim": 11.46,
+   "provisorio": true,
+   "arquivoSegundos": 12.704,
+   "vozInicio": 0.2,
+   "vozFim": 12.504,
    "frases": [
     [
-     0.28,
-     2.08
+     0.2,
+     1.939
     ],
     [
-     2.56,
-     5.0
+     2.439,
+     5.048
     ],
     [
-     5.56,
-     11.46
+     5.548,
+     12.504
     ]
    ],
-   "pausasDetectadas": 3
+   "pausasDetectadas": null
   },
   {
    "id": "c08-take-two",
@@ -259,7 +259,7 @@
     "Só o aviso contra o Leonida derrubou três mil e sete de uma vez.",
     "Hoje, é isso que aparece."
    ],
-   "inicio": 119.597,
+   "inicio": 122.681,
    "duracao": 20.461,
    "audioEm": 0.25,
    "arquivo": "c08-take-two.wav",
@@ -285,12 +285,12 @@
   },
   {
    "id": "c09-risco",
-   "texto": "Fora do GitHub, as versões circulam sem nenhuma garantia. E os golpistas aproveitam: a Bitdefender achou um falso cliente de GTA 6 para PC, que instalava um programa para roubar senhas, contas e criptomoedas.",
+   "texto": "Fora do GitHub, as versões circulam sem nenhuma garantia. E os golpistas aproveitam: a Bitdefender achou um falso cliente de GTA seis para PC, que instalava um programa para roubar senhas, contas e criptomoedas.",
    "frasesTexto": [
     "Fora do GitHub, as versões circulam sem nenhuma garantia.",
-    "E os golpistas aproveitam: a Bitdefender achou um falso cliente de GTA 6 para PC, que instalava um programa para roubar senhas, contas e criptomoedas."
+    "E os golpistas aproveitam: a Bitdefender achou um falso cliente de GTA seis para PC, que instalava um programa para roubar senhas, contas e criptomoedas."
    ],
-   "inicio": 140.058,
+   "inicio": 143.142,
    "duracao": 16.483,
    "audioEm": 0.25,
    "arquivo": "c09-risco.wav",
@@ -312,21 +312,21 @@
   },
   {
    "id": "c10-fatos",
-   "texto": "Separando os fatos: a build vazou e foi recompilada. Isso é comprovado. Desempenho jogável é só alegação. E a data oficial do PC não existe: a GamesBeat fala no início de 2027, com fontes anônimas, sem confirmação da Rockstar.",
+   "texto": "Separando os fatos: a build vazou e foi recompilada. Isso é comprovado. Desempenho jogável é só alegação. E a data oficial do PC não existe: a GamesBeat fala no início de dois mil e vinte e sete, com fontes anônimas, sem confirmação da Rockstar.",
    "frasesTexto": [
     "Separando os fatos: a build vazou e foi recompilada.",
     "Isso é comprovado.",
     "Desempenho jogável é só alegação.",
-    "E a data oficial do PC não existe: a GamesBeat fala no início de 2027, com fontes anônimas, sem confirmação da Rockstar."
+    "E a data oficial do PC não existe: a GamesBeat fala no início de dois mil e vinte e sete, com fontes anônimas, sem confirmação da Rockstar."
    ],
-   "inicio": 156.541,
-   "duracao": 19.657,
+   "inicio": 159.625,
+   "duracao": 21.83,
    "audioEm": 0.25,
    "arquivo": "c10-fatos.wav",
    "provisorio": true,
-   "arquivoSegundos": 18.857,
+   "arquivoSegundos": 21.03,
    "vozInicio": 0.2,
-   "vozFim": 18.657,
+   "vozFim": 20.83,
    "frases": [
     [
      0.2,
@@ -342,20 +342,20 @@
     ],
     [
      9.091,
-     18.657
+     20.83
     ]
    ],
    "pausasDetectadas": null
   },
   {
    "id": "c11-conclusao",
-   "texto": "Resumindo: GTA 6 roda no PC, mas como uma build vazada, instável e ilegal. Não é um port completo. Para jogar no computador com segurança, o caminho ainda é esperar a Rockstar.",
+   "texto": "Resumindo: GTA seis roda no PC, mas como uma build vazada, instável e ilegal. Não é um port completo. Para jogar no computador com segurança, o caminho ainda é esperar a Rockstar.",
    "frasesTexto": [
-    "Resumindo: GTA 6 roda no PC, mas como uma build vazada, instável e ilegal.",
+    "Resumindo: GTA seis roda no PC, mas como uma build vazada, instável e ilegal.",
     "Não é um port completo.",
     "Para jogar no computador com segurança, o caminho ainda é esperar a Rockstar."
    ],
-   "inicio": 176.198,
+   "inicio": 181.455,
    "duracao": 16.113,
    "audioEm": 0.25,
    "arquivo": "c11-conclusao.wav",
@@ -380,5 +380,5 @@
    "pausasDetectadas": null
   }
  ],
- "total": 192.311
+ "total": 197.568
 }

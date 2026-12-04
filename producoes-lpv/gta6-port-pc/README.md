@@ -9,22 +9,26 @@ Produção isolada na branch `teste-visual/gta6-port-pc`. Não altera `src/Root.
 
 ## Narração
 
-Gemini TTS (Gemini Developer API, nível gratuito), modelo `gemini-2.5-flash-preview-tts`, voz Sadaltager, pt-BR, gerada por cena (`narracao.json`).
+Toda a narração deste vídeo é gerada pelo usuário no **ElevenLabs**, uma tomada por cena. Os textos estão em `NARRACAO_ELEVENLABS.md` e em `narracao.json`.
+Os áudios vão para `public/lpv-docs/gta6-port-pc/narracao/<id>.wav` (ou `.mp3`).
+As tomadas antigas do Gemini TTS foram descartadas e não fazem parte desta versão.
+`gerar_narracao.py` e `revisar_narracao.py` (Gemini) não são usados neste vídeo.
+
 Nada é acelerado ou cortado: cada cena dura a sua tomada (+0,45 s antes, +0,75 s depois).
-Cada tomada é transcrita e comparada ao roteiro (`revisao_narracao.json`).
+Enquanto uma cena não tem áudio, sua duração é estimada e ela fica marcada como provisória (sem voz).
 
 ## Como reproduzir
 
 ```bash
-PY=<python com numpy, soundfile, pillow>
-cd producoes-lpv/gta6-port-pc
-$PY -I ferramentas/gerar_narracao.py narracao.json ../../public/lpv-docs/gta6-port-pc/narracao   # chave injetada pelo proxy do ambiente
-$PY -I ferramentas/revisar_narracao.py narracao.json ../../public/lpv-docs/gta6-port-pc/narracao revisao_narracao.json
-cd ../..
+PY=<python com numpy, soundfile>
+# 1) medir as tomadas do ElevenLabs (só lê os arquivos)
 $PY -I producoes-lpv/gta6-port-pc/ferramentas/medir_narracao.py producoes-lpv/gta6-port-pc/narracao.json public/lpv-docs/gta6-port-pc/narracao src/lpv-docs/gta6-port-pc/tempos.json
+# 2) trilha com ducking nas frases reais
 $PY -I producoes-lpv/gta6-port-pc/ferramentas/gerar_trilha.py src/lpv-docs/gta6-port-pc/tempos.json /tmp/trilha.wav
 ffmpeg -i /tmp/trilha.wav -c:a libmp3lame -b:a 192k public/lpv-docs/gta6-port-pc/trilha.mp3
+# capturas (já geradas)
 node producoes-lpv/gta6-port-pc/ferramentas/capturar.js producoes-lpv/gta6-port-pc/capturas.config.json public/lpv-docs/gta6-port-pc/capturas src/lpv-docs/gta6-port-pc/capturas.json
+# 3) render
 npx remotion render src/lpv-docs/gta6-port-pc/index.ts LPV-GTA6-PC-Completo producoes-lpv/gta6-port-pc/render/lpv_gta6-port-pc_completo.mp4 --codec=h264 --crf=18 --audio-codec=aac
 ```
 

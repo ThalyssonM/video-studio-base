@@ -19,7 +19,8 @@ gravação de tela, narração, zooms, destaques, textos curtos e o mascote prof
   versões alternativas e sem *squash and stretch*.
 - Gestos curtos, naturais e sincronizados com a narração; nunca cobrir a interface.
 - O design está **aguardando aprovação**: não integrar o mascote em cenas ou produções
-  antes de a composição `MascotModelSheet` ser aprovada pelo usuário.
+  antes de a composição `MascotModelSheet` ser aprovada pelo usuário. O modelo
+  (`src/components/mascot/`) e as prévias (`src/previews/`) ficam fora do pipeline.
 
 ## Código
 

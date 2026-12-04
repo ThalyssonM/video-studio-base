@@ -37,6 +37,25 @@ const palette = {
   robotVisor: "#07090C", // tela do rosto
   robotGlow: "#FF8A4C", // olhos e antena (luz laranja)
 
+  // Mascote professor (docs/MASCOTE.md). Cores do PERSONAGEM, amostradas em
+  // references/mascote/professor.png: não usar em textos, contornos ou gráficos.
+  mascotBody: "#CC7C54", // terracota (face iluminada)
+  mascotBodyShade: "#7B3421", // terracota na sombra (referência de iluminação)
+  mascotCap: "#3D3D40", // capelo
+  mascotCapShade: "#1C1718", // capelo na sombra (referência de iluminação)
+  mascotTassel: "#8E8D92", // cordão e borla, cinza-prateado
+  mascotTasselRing: "#A28D74", // anel dourado da borla
+  mascotEyes: "#26170F", // traços dos olhos (quase preto)
+  /** Fundo da imagem de referência (comparação na folha de modelo). */
+  referenceBackground: "#FFFFFF",
+
+  // Tutoriais: recursos sobre a gravação de tela
+  spotlightDim: "rgba(10, 9, 7, 0.62)", // escurecimento ao redor do foco
+  stageBorder: "rgba(245, 245, 240, 0.10)", // contorno do palco da tela
+  guide: "rgba(80, 200, 255, 0.85)", // guias de revisão do layout (não vai ao ar)
+  guideFill: "rgba(80, 200, 255, 0.10)",
+  unsafeZone: "rgba(255, 0, 80, 0.16)", // zonas cobertas pelos apps (revisão)
+
   // Gráficos: sequência para séries/cartões; laranja sempre primeiro
   chart: [
     "#F26A2E",
@@ -132,7 +151,40 @@ export const THEME = {
     floatPeriodSeconds: 3,
     /** Atraso entre itens em sequência, em frames. */
     staggerFrames: 6,
+    /** Transição do enquadramento da gravação (zoom/pan), em segundos. */
+    cameraMoveSeconds: 0.7,
+    /** Destaque: tempo para o contorno se desenhar, em frames. */
+    highlightDrawFrames: 10,
+  },
+
+  /** Recursos sobre a gravação de tela (tutoriais). */
+  tutorial: {
+    highlightStroke: 6,
+    highlightRadius: 16,
+    /** Folga do destaque ao redor do elemento, em px do quadro. */
+    highlightPadding: 10,
+    clickPulseRadius: 70,
+    calloutFontSize: 40,
+    shortTextFontSize: 64,
+    captionFontSize: 60,
   },
 } as const;
 
 export type Theme = typeof THEME;
+
+/**
+ * Paleta da GRAVAÇÃO DE EXEMPLO usada só nas prévias de layout (src/previews).
+ * Representa um app de chat genérico; vídeos reais usam gravações reais.
+ */
+export const MOCK_APP = {
+  background: "#FAF9F6",
+  sidebar: "#EFEDE7",
+  border: "#DEDAD2",
+  text: "#24211C",
+  textMuted: "#8A857C",
+  bubble: "#ECE9E2",
+  accent: "#3F6FD8",
+  check: "#2BAA5E",
+  fonts: THEME.fonts,
+  fontSize: { title: 30, body: 26, small: 20 },
+} as const;

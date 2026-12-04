@@ -4,9 +4,9 @@ Documento normativo sobre o **único personagem** da LPV. Complementa
 [`docs/DIRECAO_TUTORIAIS.md`](DIRECAO_TUTORIAIS.md).
 
 > **Status do design: AGUARDANDO APROVAÇÃO.**
-> O mascote ainda não existe no código. Antes de qualquer integração em cenas ou
-> produções, a composição `MascotModelSheet` (vistas, expressões e gestos, lado a lado
-> com a referência) precisa ser aprovada. Até lá, nenhuma produção usa o mascote.
+> O modelo 3D e a composição `MascotModelSheet` (Studio, pasta **Aprovacao**) existem
+> para revisão, mas o mascote **não está integrado** ao pipeline de produções. Ele só
+> entra em cenas e produções depois que a folha de modelo for aprovada.
 
 ## Referência oficial
 
@@ -39,24 +39,26 @@ Um **pequeno professor fofo** que acompanha o espectador durante o aprendizado.
 | **Pés** | Blocos que avançam um pouco para a frente na base das pernas. |
 | **Material** | Fosco, aspecto de argila ou plástico macio, iluminação suave de estúdio, sombras suaves. |
 
-### Proporções (aproximadas)
+### Proporções
 
-Medidas tomadas na imagem de referência, em relação à largura frontal do cubo (**L**).
-Servem de ponto de partida para o modelo; a folha de modelo confirma cada valor contra a
-imagem.
+Medidas tomadas na imagem de referência, em relação à largura frontal do cubo (**L**),
+e conferidas lado a lado com o modelo 3D na folha de modelo (página 1). Os valores
+usados pelo modelo ficam em `src/config/mascot.ts`.
 
-| Medida | Valor aproximado |
+| Medida | Valor |
 | --- | --- |
-| Cubo: largura × altura × profundidade | 1,0 L × 1,05 L × 0,9 L |
-| Altura das pernas (sem os pés) | ≈ 0,35 L |
-| Largura de cada perna / vão entre elas | ≈ 0,2 L / ≈ 0,05 L |
-| Avanço dos pés à frente das pernas | ≈ 0,15 L |
-| Comprimento / largura dos braços | ≈ 0,55 L / ≈ 0,18 L |
-| Placa do capelo (largura) | ≈ 1,3 L |
-| Altura dos olhos (a partir do topo do cubo) | ≈ 0,4 L |
-| Distância entre os olhos | ≈ 0,45 L |
-| Tamanho de cada olho | ≈ 0,12 L |
-| Altura total (pés ao topo do capelo) | ≈ 1,75 L |
+| Cubo: largura × altura × profundidade | 1,0 L × 1,0 L × 0,95 L |
+| Altura das pernas + pés (chão à base do cubo) | ≈ 0,44 L |
+| Largura de cada perna / distância entre os centros | ≈ 0,25 L / ≈ 0,33 L |
+| Altura dos pés / avanço à frente das pernas | ≈ 0,13 L / ≈ 0,13 L |
+| Braços: largura (face larga, voltada para a frente) × espessura × comprimento | ≈ 0,19 L × 0,09 L × 0,6 L |
+| Ombros (do topo do cubo para baixo) | ≈ 0,47 L |
+| Calota do capelo: largura em cima / embaixo / altura | ≈ 0,8 L / 0,66 L / 0,26 L |
+| Placa do capelo (largura) | ≈ 1,28 L |
+| Borla (comprimento) | ≈ 0,26 L |
+| Olhos: centro (do topo do cubo) / distância entre centros | ≈ 0,37 L / ≈ 0,37 L |
+| Olhos: largura × altura / espessura do traço | ≈ 0,13 L × 0,165 L / ≈ 0,046 L |
+| Altura total (chão ao topo do capelo) | ≈ 1,8 L |
 
 ### Cores
 
@@ -67,11 +69,12 @@ base é a da face iluminada; as variações vêm da iluminação, não de tintas
 | --- | --- | --- |
 | Corpo, braços, pernas (terracota) | `#CC7C54` | `#7B3421` |
 | Capelo | `#3D3D40` | `#1C1718` |
-| Borla | `#737176` (cinza-prateado) | — |
-| Olhos | `#130100` (quase preto) | — |
+| Borla | `#8E8D92` (cinza-prateado) | — |
+| Anel da borla | `#A28D74` (dourado) | — |
+| Olhos | `#26170F` (quase preto) | — |
 
-Os tokens serão criados em `src/config/theme.ts` (`mascot*`) na etapa 3. São cores do
-personagem, não da interface (ver `docs/DIRECAO_TUTORIAIS.md`).
+Tokens: `THEME.colors.mascot*` em `src/config/theme.ts`. São cores do personagem, não da
+interface (ver `docs/DIRECAO_TUTORIAIS.md`).
 
 ## Regras de preservação
 
@@ -146,20 +149,27 @@ Regras de uso:
 - Sempre inteiro dentro do quadro quando visível (sem cortes no meio do corpo), exceto
   em entradas e saídas.
 
-## Implementação planejada (etapa 3)
+## Implementação (etapa 3, em aprovação)
 
-- Modelo **3D** montado com primitivas (caixas com arestas arredondadas) via
-  `@remotion/three`, para reproduzir forma, volume e iluminação da referência e permitir
-  poses paramétricas. Infraestrutura 3D de referência: tags `arquivo/scp-682` e
-  `arquivo/scp-096` (não mesclar; apenas consultar).
-- Componentes previstos em `src/components/mascot/` (modelo, olhos, poses, ações).
-- Composição **`MascotModelSheet`** para aprovação, contendo:
-  1. A referência e o modelo lado a lado, no mesmo ângulo da referência (¾ frontal);
-  2. Vistas: frente, ¾, perfil, costas;
-  3. Expressões: padrão e cada alternativa proposta;
-  4. Gestos do catálogo, em poses-chave e em animação curta;
-  5. O mascote em escala real sobre o layout vertical, com uma gravação de exemplo.
-- Só após a aprovação: tokens `mascot*` definitivos, integração nas cenas e remoção do robô.
+- Modelo **3D** montado com primitivas de arestas arredondadas via `@remotion/three`
+  (corpo rígido; sem deformação), em `src/components/mascot/`:
+  - `MascotModel.tsx`: cubo, olhos, capelo, borla, braços, pernas e pés;
+  - `pose.ts`: pose (ângulos e deslocamentos) e expressões;
+  - `actions.ts`: catálogo de ações, `idle`, piscadas e deixas (`MascotCue`) por tempo;
+  - `MascotCanvas.tsx`: câmera de lente longa e luz de estúdio como na referência;
+  - `MascotSlot.tsx`: mascote na vaga da base do layout vertical (usado só na prévia).
+- Proporções, vistas e luz: `src/config/mascot.ts`. Cores: `THEME.colors.mascot*`.
+- Composição **`MascotModelSheet`** (1920×1080, 33 s):
+  1. referência e modelo lado a lado, no mesmo ângulo, enquadramento e pose;
+  2. vistas: frente, três quartos, perfil, costas;
+  3. expressões: padrão e as três alternativas propostas;
+  4. e 5. as 10 ações do catálogo, em loop.
+- O mascote em escala real sobre o layout vertical está na composição
+  `TutorialLayoutPreview`.
+- Diferenças conhecidas em relação à referência, a decidir na aprovação: a borla é
+  um cone liso (a referência tem franjas) e a calota não tem o pequeno “V” na borda
+  frontal inferior.
+- Renderização: requer WebGL (`--gl=angle`), ver `README.md`.
 
 ## Proibido
 

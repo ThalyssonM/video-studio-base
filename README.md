@@ -25,9 +25,10 @@ continua válido; os recursos de tutorial chegam por etapas.
 | Recurso | Estado |
 | --- | --- |
 | Linha de produção (`production.json` → vídeo), narração por cena, trilha com ducking, SFX, legendas estimadas | pronto |
-| Direção dos tutoriais e do mascote (`docs/`) | em revisão |
-| Mascote professor 3D + composição `MascotModelSheet` | planejado (aguarda aprovação do design) |
-| Cena de gravação de tela com zoom, reenquadramento, destaques, chamadas, cliques e censura | planejado |
+| Direção dos tutoriais e do mascote (`docs/`) | concluída |
+| Mascote professor 3D + composição `MascotModelSheet` | em aprovação (não integrado ao pipeline) |
+| Layout vertical de tutorial (`TUTORIAL_LAYOUT`) + prévia `TutorialLayoutPreview` | em aprovação |
+| Cena de gravação de tela no pipeline (zoom, destaque, chamada e clique já existem na prévia; censura, teclas e aceleração pendentes) | planejado |
 | Transcrição local, legendas exatas e eventos ancorados em palavras | planejado |
 | Formato horizontal 1920×1080 | planejado |
 | Robô apresentador e template `explainer` | **legado**: não usar em novas produções; remoção após aprovação |
@@ -204,6 +205,22 @@ npm run render:demo
 ```
 
 Renderizar uma produção: `npm run produce -- <slug>` (ver seção acima).
+
+### Prévias para aprovação (pasta **Aprovacao** no Studio)
+
+Usam WebGL (`@remotion/three`), por isso pedem `--gl=angle` na renderização. Saída em
+`out/aprovacao/`:
+
+```bash
+npm run render:mascote
+```
+
+```bash
+npm run render:layout
+```
+
+Em ambientes sem acesso ao download do Chrome do Remotion, acrescente
+`-- --browser-executable=/caminho/para/chrome-headless-shell`.
 Renderizar qualquer composição: `npx remotion render <ID> out/<arquivo>.mp4`.
 
 ## Estrutura
@@ -218,6 +235,7 @@ references/
   estilo-visual/             Referências da direção anterior (legado)
 public/                      Assets estáticos (referenciados por caminho relativo)
   demo/neural-network.svg    Imagem usada pela demo
+  mascote/professor.png      Cópia da referência do mascote, exibida na folha de modelo
   sfx/pop.wav                Efeito sonoro curto usado pela demo
 productions/<slug>/production.json   Entrada de cada vídeo (assunto + roteiro)
 scripts/produce.mjs          Comando de render com saída versionada em out/<slug>/
@@ -227,7 +245,8 @@ src/
   config/
     video.ts                 Formato (1080x1920, 30fps) e zonas seguras dos apps
     theme.ts                 Identidade visual: cores, fontes, tamanhos, espaçamentos, movimento
-    layout.ts                Composição em faixas (frase, selo, janela, apresentador)
+    layout.ts                Faixas do legado (LAYOUT) e do tutorial vertical (TUTORIAL_LAYOUT)
+    mascot.ts                Proporções, vistas e luz do mascote
   types/
     script.ts                Modelo de dados do roteiro (cenas, mídia, áudio, legendas)
   lib/
@@ -242,6 +261,8 @@ src/
     captions/CaptionTrack    Legendas sincronizadas pelo tempo global
     audio/AudioLayer.tsx     Narração, trilha (fade + ducking) e efeitos sonoros
     presenter/Robot.tsx      LEGADO: robô da direção anterior (não usar; remoção após aprovação)
+    mascot/                  Mascote professor 3D (em aprovação; fora do pipeline)
+    tutorial/                Palco da tela, câmera, destaque, chamada, clique, cabeçalho, legenda
     explainer/               KineticHeadline, StepBadge, AppWindow, FloatingParticles
     demo/                    Terminal, PromptBubble, Checklist, BarChart, LineChart
   scenes/                    CENAS: combinam componentes para cada tipo de cena
@@ -258,6 +279,7 @@ src/
     calculateMetadata.ts     Mede narrações (via navegador) e gera o roteiro
     registry.ts              Descobre productions/*/production.json
     ProductionVideo.tsx      Componente da composição prod-<slug>
+  previews/                  Composições de aprovação: MascotModelSheet, TutorialLayoutPreview
   compositions/
     Productions.tsx          Registra uma composição por produção
     VerticalVideo.tsx        Registra uma composição vertical para um roteiro

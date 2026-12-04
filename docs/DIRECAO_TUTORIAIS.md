@@ -88,7 +88,8 @@ Regras:
 
 ## Composição vertical (1080×1920)
 
-Valores iniciais propostos; serão fixados em `src/config/layout.ts` na etapa 2.
+Valores em `TUTORIAL_LAYOUT` (`src/config/layout.ts`); prévia na composição
+`TutorialLayoutPreview` (e `TutorialLayoutGuides`, com as faixas desenhadas).
 As zonas seguras dos apps continuam em `SAFE_ZONE` (`src/config/video.ts`:
 topo 220, base 420, esquerda 60, direita 160).
 
@@ -131,7 +132,7 @@ Uma captura de 1920 px reduzida para 860 px fica com escala 0,45: um texto de 14
 - O enquadramento acompanha a ação: quando o foco muda de região, a câmera se desloca
   com movimento suave (mola), nunca com cortes bruscos dentro da mesma tela.
 
-### Recursos sobre a gravação *(planejado, etapa 4)*
+### Recursos sobre a gravação *(parcial: zoom, foco, destaque, chamada e clique já existem na prévia; o restante na etapa 4)*
 
 Todos com posição em **coordenadas normalizadas da gravação** (0–1), para continuarem
 corretos quando o enquadramento muda.
@@ -217,9 +218,9 @@ gestos curtos e sincronizados com a narração; nunca cobre a interface; nunca d
 | Etapa | Conteúdo | Estado |
 | --- | --- | --- |
 | 0 | Branches antigas preservadas (tags `arquivo/*`); referência do mascote salva | concluída |
-| 1 | Este documento, `docs/MASCOTE.md`, `CLAUDE.md`, `README.md` | em revisão |
-| 2 | Formatos (vertical + horizontal) e layout de tutorial em `src/config/` | pendente |
-| 3 | Mascote em 3D + composição `MascotModelSheet` para aprovação | pendente |
+| 1 | Este documento, `docs/MASCOTE.md`, `CLAUDE.md`, `README.md` | concluída |
+| 2 | Formatos e layout vertical de tutorial (`TUTORIAL_LAYOUT`) + prévia `TutorialLayoutPreview` | em aprovação |
+| 3 | Mascote em 3D + composição `MascotModelSheet` | em aprovação |
 | 4 | Cena de gravação de tela e recursos sobre a gravação | pendente |
 | 5 | Transcrição local, legendas exatas e eventos ancorados em palavras | pendente |
 | 6 | Formato de produção de tutorial (`production.json`) | pendente |

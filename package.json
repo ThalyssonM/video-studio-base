@@ -9,14 +9,18 @@
   },
   "private": true,
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
     "@remotion/cli": "4.0.547",
+    "@remotion/three": "4.0.547",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.547"
+    "remotion": "4.0.547",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.547",
     "@types/react": "19.3.0",
+    "@types/three": "0.187.0",
     "@types/web": "0.0.166",
     "eslint": "10.15.0",
     "prettier": "3.8.1",
@@ -30,7 +34,9 @@
     "render:demo": "remotion render DemoVertical out/demo.mp4",
     "still:demo": "remotion still DemoVertical out/demo.png --frame=100",
     "upgrade": "remotion upgrade",
-    "produce": "node scripts/produce.mjs"
+    "produce": "node scripts/produce.mjs",
+    "render:mascote": "remotion render MascotModelSheet out/aprovacao/mascote-folha-de-modelo.mp4 --gl=angle",
+    "render:layout": "remotion render TutorialLayoutPreview out/aprovacao/previa-layout-tutorial.mp4 --gl=angle"
   },
   "allowScripts": {
     "esbuild": false

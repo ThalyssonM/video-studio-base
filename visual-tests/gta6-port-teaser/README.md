@@ -4,7 +4,11 @@ Teste da **nova direção de mini-documentário do LPV**. Não é o vídeo compl
 Não reutiliza a identidade antiga (robô, janelas creme, laranja, low poly 3D):
 tokens próprios em `src/visual-tests/gta6-port-teaser/theme.ts` e `layout.ts`.
 
-**Vídeo:** `render/teste-visual_gta6-port-pc.mp4` (H.264 + AAC, 30 fps, 10,0 s)
+**Vídeos** (H.264 + AAC, 30 fps, 10,0 s):
+
+- `render/teste-visual_gta6-port-pc.mp4` — v1, narração Kokoro (`pm_alex`).
+- `render/teste-visual_gta6-port-pc_v2-voz.mp4` — v2, **mesma edição**, narração
+  Gemini TTS voz **Sadaltager** (aprovada; voz padrão do LPV para vídeos informativos).
 
 ## Roteiro (narração)
 
@@ -63,6 +67,21 @@ imagens oficiais da Rockstar e capturas das matérias.
 
 ## Áudio
 
+### v2 — voz Sadaltager (Gemini TTS)
+
+- Modelo `gemini-2.5-flash-preview-tts` (Gemini Developer API, nível gratuito), voz
+  `Sadaltager`, com instrução de narrador brasileiro de mini-documentário
+  (`ferramentas/gerar_narracao_gemini.py`; a chave vai como segredo de rede no header
+  `x-goog-api-key`, nunca no código). Vozes comparadas: Charon, Orus, Fenrir, Algenib,
+  Sadaltager.
+- Tomada original: `vozes/sadaltager_tomada-original.wav` (11,3 s).
+- Ajuste aos 10 s (`ferramentas/montar_narracao_v2.py`): pausas entre frases reduzidas,
+  pausa interna da frase 2 encurtada, aceleração uniforme de 8% com tom preservado
+  (WSOLA). Frases em 0,10–2,55 / 2,74–5,64 / 5,84–7,08 / 7,28–9,69 s; cortes inalterados.
+- Composição `TesteVisual-GTA6-Port-v2-voz` (mesmo componente; só muda a narração).
+
+### v1 — Kokoro
+
 - Narração: síntese de voz local Kokoro (modelo `kokoro-v1.0`, voz `pm_alex`, pt-BR),
   modelo baixado de github.com/thewh1teagle/kokoro-onnx (releases). Grafias fonéticas
   no texto ("Équis Box", "Teique Tu", "pórt") para a pronúncia.
@@ -79,6 +98,8 @@ npx remotion render src/visual-tests/gta6-port-teaser/index.ts TesteVisual-GTA6-
   visual-tests/gta6-port-teaser/render/teste-visual_gta6-port-pc.mp4 \
   --codec=h264 --crf=18 --audio-codec=aac \
   --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+# v2 (voz Sadaltager): mesma linha, com a composição TesteVisual-GTA6-Port-v2-voz
+# e a saída render/teste-visual_gta6-port-pc_v2-voz.mp4
 ```
 
 Ferramentas em `ferramentas/`: captura dos avisos (Playwright), recorte, narração

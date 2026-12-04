@@ -473,7 +473,17 @@ const SHOT_COMPONENTS = {
 } as const;
 
 /** TESTE VISUAL — abertura de ~10 s do mini-documentário sobre o port de GTA 6. */
-export const Gta6PortTeaser: React.FC = () => {
+export type TeaserProps = {
+  /** Arquivo da narração (relativo a public/visual-tests/gta6-port-teaser/audio/). */
+  narrationFile?: string;
+  /** Início da narração no vídeo, em segundos. */
+  narrationOffset?: number;
+};
+
+export const Gta6PortTeaser: React.FC<TeaserProps> = ({
+  narrationFile = "narracao.wav",
+  narrationOffset = NARRATION_OFFSET,
+}) => {
   const segments = SHOT_ORDER.map((name) => ({
     from: f(SHOTS[name].from),
     to: f(SHOTS[name].to),
@@ -493,8 +503,8 @@ export const Gta6PortTeaser: React.FC = () => {
       })}
       <TopBar segments={segments} />
       <FilmFinish />
-      <Sequence from={f(NARRATION_OFFSET)} name="Narração">
-        <Audio src={staticFile(AUDIO + "narracao.wav")} volume={1} />
+      <Sequence from={f(narrationOffset)} name="Narração">
+        <Audio src={staticFile(AUDIO + narrationFile)} volume={1} />
       </Sequence>
       <Audio src={staticFile(AUDIO + "trilha.wav")} volume={0.7} />
     </AbsoluteFill>

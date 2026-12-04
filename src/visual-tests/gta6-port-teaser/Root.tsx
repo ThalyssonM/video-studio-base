@@ -17,5 +17,18 @@ export const TeaserRoot: React.FC = () => (
       width={VIDEO.width}
       height={VIDEO.height}
     />
+    {/* v2: mesma edição, narração Gemini TTS (voz Sadaltager) já posicionada nos 10 s. */}
+    <Composition
+      id="TesteVisual-GTA6-Port-v2-voz"
+      component={Gta6PortTeaser}
+      durationInFrames={TEASER_DURATION_FRAMES}
+      fps={VIDEO.fps}
+      width={VIDEO.width}
+      height={VIDEO.height}
+      defaultProps={{
+        narrationFile: "narracao-v2-sadaltager.wav",
+        narrationOffset: 0,
+      }}
+    />
   </Folder>
 );

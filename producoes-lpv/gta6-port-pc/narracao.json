@@ -1,0 +1,18 @@
+{
+  "modelo": "gemini-2.5-flash-preview-tts",
+  "voz": "Sadaltager",
+  "instrucao": "Leia em português do Brasil, com sotaque brasileiro nativo, como um narrador experiente de mini-documentário para YouTube: voz confiante e bem informada, com presença, tom jornalístico e envolvente. Ritmo natural e confortável, sem pressa, com pausas naturais entre as frases e uma pausa breve antes das informações importantes. Varie a intensidade como numa reportagem. Não acelere e não corte o final das frases. Pronuncie nomes em inglês como em inglês (Xbox, Take-Two, GitHub, Victory, Leonida, Cyberleek, DirectX, Vulkan) e DMCA letra por letra.",
+  "cenas": [
+    {"id": "c01-gancho", "texto": "GTA 6 já está rodando no PC. Mas não do jeito que você imagina. Não existe versão oficial para computador. O que existe é outra coisa."},
+    {"id": "c02-contexto", "texto": "O jogo saiu em 19 de novembro, só para PlayStation 5 e Xbox Series. Segundo a Take-Two, a Rockstar começa pelos consoles. O PC fica para depois."},
+    {"id": "c03-vazamento", "texto": "Mas, um dia depois, arquivos de uma versão de Xbox Series foram distribuídos ilegalmente. A data está nos avisos da própria Take-Two ao GitHub. Reportagens atribuem o vazamento ao grupo Cyberleek."},
+    {"id": "c04-corrida", "texto": "No dia seguinte, já havia projetos tentando rodar essa build no PC. O Leonida se dizia uma recompilação nativa para PC. O Victory, uma tentativa de rodar GTA 6 no PC. E dele nasceram milhares de forks."},
+    {"id": "c05-progresso", "texto": "E até onde chegaram? A própria Take-Two fala em uma build de PC funcional. Mas os relatos da comunidade descrevem desempenho baixo e instável, texturas faltando e áudio quebrado. Nada disso passou por um teste independente."},
+    {"id": "c06-por-que", "texto": "Só que isso não é um port. O jogo foi feito para o hardware do Xbox. Rodar no PC exige traduzir o código do processador, converter os gráficos para DirectX 12 ou Vulkan, e imitar o sistema do console. Um projeto só traduzia o que aquele jogo, naquela versão, precisava. Outro admitia: a inicialização completa não estava verificada."},
+    {"id": "c07-ps5", "texto": "E pelo PlayStation 5? Builds de PS5 também vazaram. Mas os emuladores ainda engatinham, e não há prova de GTA 6 jogável por esse caminho."},
+    {"id": "c08-take-two", "texto": "A resposta da Take-Two veio rápido: vinte e dois avisos DMCA ao GitHub em dez dias, e mais de treze mil repositórios removidos. Só o aviso contra o Leonida derrubou três mil e sete de uma vez. Hoje, é isso que aparece."},
+    {"id": "c09-risco", "texto": "Fora do GitHub, as versões circulam sem nenhuma garantia. E os golpistas aproveitam: a Bitdefender achou um falso cliente de GTA 6 para PC, que instalava um programa para roubar senhas, contas e criptomoedas."},
+    {"id": "c10-fatos", "texto": "Separando os fatos: a build vazou e foi recompilada. Isso é comprovado. Desempenho jogável é só alegação. E a data oficial do PC não existe: a GamesBeat fala no início de 2027, com fontes anônimas, sem confirmação da Rockstar."},
+    {"id": "c11-conclusao", "texto": "Resumindo: GTA 6 roda no PC, mas como uma build vazada, instável e ilegal. Não é um port completo. Para jogar no computador com segurança, o caminho ainda é esperar a Rockstar."}
+  ]
+}

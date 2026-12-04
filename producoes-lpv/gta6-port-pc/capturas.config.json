@@ -1,0 +1,96 @@
+{
+  "base": "https://raw.githubusercontent.com/github/dmca/master/",
+  "viewport": { "width": 300, "deviceScaleFactor": 3 },
+  "avisos": [
+    {
+      "id": "leonida",
+      "arquivo": "2026/11/2026-11-24-take-two.md",
+      "data": "24/11/2026",
+      "repo": "ItsNotRexed/Leonida",
+      "trechos": {
+        "rede": "network of 3,007 repositories",
+        "descricao": "Leonida Is A Native PC Recompilation Of The Xbox Version Of Grand Theft Auto 6",
+        "vazamento": "On November 20, 2026, stolen game files from an Xbox Series build of Grand Theft Auto VI were publicly distributed",
+        "dia_seguinte": "The following day, this Leonida repository opened with the purpose of running the Xbox Series version of GTA VI on PC"
+      }
+    },
+    {
+      "id": "victory",
+      "arquivo": "2026/12/2026-12-01-take-two-6.md",
+      "data": "01/12/2026",
+      "repo": "Marvisak/VIctory",
+      "trechos": {
+        "rede": "network of 2.7k repositories",
+        "builds": "unlawfully obtained and distributed online proprietary Xbox and PlayStation 5 builds of GRAND THEFT AUTO VI",
+        "funcional": "an unauthorized, functioning PC build of GRAND THEFT AUTO VI",
+        "descricao": "An attempt at running GTA VI on PC",
+        "commit": "Run Grand Theft Auto VI from first boot into the world",
+        "fork_amd": "https://github.com/Federico-Galan/VIctory-AMD",
+        "fork_linux": "https://github.com/ntgata1-dotcom/VIctory-Linux",
+        "fork_rtx": "https://github.com/v1vidvibez/victory-rtx5060"
+      }
+    },
+    {
+      "id": "victory-macos",
+      "arquivo": "2026/12/2026-12-01-take-two-10.md",
+      "data": "01/12/2026",
+      "repo": "halfwave50/VIctory-macOS-halfwave50",
+      "trechos": {
+        "rede": "network of 50 repositories",
+        "alegacao": "World, sunlight, shadows and saves work; 2–5 fps on an M4 Pro"
+      }
+    },
+    {
+      "id": "victory-nvidia",
+      "arquivo": "2026/12/2026-12-01-take-two-2.md",
+      "data": "01/12/2026",
+      "repo": "trustno1-coder/VIctory-NVIDIA",
+      "trechos": { "rede": "network of 3.4k repositories" }
+    },
+    {
+      "id": "anyxboxx",
+      "arquivo": "2026/12/2026-12-01-take-two-3.md",
+      "data": "01/12/2026",
+      "repo": "LooperSalty/AnyXboxX",
+      "trechos": {
+        "uma_build": "specialised on one build, Grand Theft Auto VI for Xbox Series, version 1.0.2.1, and only translates what that game needs"
+      }
+    },
+    {
+      "id": "xbox2windows",
+      "arquivo": "2026/12/2026-12-03-take-two-5.md",
+      "data": "03/12/2026",
+      "repo": "R0Y00/Xbox2Windows",
+      "trechos": {
+        "pesquisa": "Static recompilation research for Xbox Series X|S software on x64 Windows",
+        "nao_verificado": "Full-game startup is unverified."
+      }
+    },
+    {
+      "id": "kelvaroq",
+      "arquivo": "2026/12/2026-12-03-take-two.md",
+      "data": "03/12/2026",
+      "repo": "stellarr-studio/kelvaroq",
+      "trechos": {
+        "rede": "network of 141 repositories",
+        "componentes": "provides the native engine's loader, runtime services, Direct3D 12 renderer and shader recompiler"
+      }
+    },
+    {
+      "id": "scarlettport",
+      "arquivo": "2026/12/2026-12-01-take-two-9.md",
+      "data": "01/12/2026",
+      "repo": "ZigZagBoi1/ScarlettPort",
+      "trechos": { "rede": "network of 282 repositories" }
+    }
+  ],
+  "status": [
+    "Marvisak/VIctory",
+    "ZigZagBoi1/ScarlettPort",
+    "fxceless/victory-fork",
+    "LooperSalty/AnyXboxX",
+    "R0Y00/Xbox2Windows",
+    "trustno1-coder/VIctory-NVIDIA",
+    "ItsNotRexed/Leonida"
+  ]
+}

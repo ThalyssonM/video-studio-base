@@ -1,0 +1,599 @@
+{
+  "capturadoEm": "2026-12-04T18:37:53.982Z",
+  "viewport": {
+    "width": 300,
+    "deviceScaleFactor": 3
+  },
+  "avisos": {
+    "leonida": {
+      "url": "https://raw.githubusercontent.com/github/dmca/master/2026/11/2026-11-24-take-two.md",
+      "pagina": "https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md",
+      "status": 200,
+      "data": "24/11/2026",
+      "repo": "ItsNotRexed/Leonida",
+      "imagem": "dmca-leonida.png",
+      "larguraCss": 300,
+      "alturaCss": 1548,
+      "escala": 3,
+      "trechos": {
+        "rede": {
+          "citacao": "network of 3,007 repositories",
+          "linhas": [
+            [
+              8,
+              148,
+              227,
+              15
+            ]
+          ]
+        },
+        "descricao": {
+          "citacao": "Leonida Is A Native PC Recompilation Of The Xbox Version Of Grand Theft Auto 6",
+          "linhas": [
+            [
+              16,
+              688,
+              180,
+              15
+            ],
+            [
+              8,
+              703,
+              290,
+              15
+            ],
+            [
+              8,
+              718,
+              141,
+              15
+            ]
+          ]
+        },
+        "vazamento": {
+          "citacao": "On November 20, 2026, stolen game files from an Xbox Series build of Grand Theft Auto VI were publicly distributed",
+          "linhas": [
+            [
+              8,
+              1183,
+              266,
+              15
+            ],
+            [
+              8,
+              1198,
+              274,
+              15
+            ],
+            [
+              8,
+              1213,
+              266,
+              15
+            ],
+            [
+              8,
+              1228,
+              86,
+              15
+            ]
+          ]
+        },
+        "dia_seguinte": {
+          "citacao": "The following day, this Leonida repository opened with the purpose of running the Xbox Series version of GTA VI on PC",
+          "linhas": [
+            [
+              110,
+              1228,
+              188,
+              15
+            ],
+            [
+              8,
+              1243,
+              274,
+              15
+            ],
+            [
+              8,
+              1258,
+              274,
+              15
+            ],
+            [
+              8,
+              1273,
+              180,
+              15
+            ]
+          ]
+        }
+      }
+    },
+    "victory": {
+      "url": "https://raw.githubusercontent.com/github/dmca/master/2026/12/2026-12-01-take-two-6.md",
+      "pagina": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-6.md",
+      "status": 200,
+      "data": "01/12/2026",
+      "repo": "Marvisak/VIctory",
+      "imagem": "dmca-victory.png",
+      "larguraCss": 300,
+      "alturaCss": 4383,
+      "escala": 3,
+      "trechos": {
+        "rede": {
+          "citacao": "network of 2.7k repositories",
+          "linhas": [
+            [
+              157,
+              118,
+              125,
+              15
+            ],
+            [
+              8,
+              133,
+              94,
+              15
+            ]
+          ]
+        },
+        "builds": {
+          "citacao": "unlawfully obtained and distributed online proprietary Xbox and PlayStation 5 builds of GRAND THEFT AUTO VI",
+          "linhas": [
+            [
+              47,
+              2968,
+              188,
+              15
+            ],
+            [
+              8,
+              2983,
+              282,
+              15
+            ],
+            [
+              8,
+              2998,
+              266,
+              15
+            ],
+            [
+              8,
+              3013,
+              102,
+              15
+            ]
+          ]
+        },
+        "funcional": {
+          "citacao": "an unauthorized, functioning PC build of GRAND THEFT AUTO VI",
+          "linhas": [
+            [
+              118,
+              3088,
+              133,
+              15
+            ],
+            [
+              8,
+              3103,
+              282,
+              15
+            ],
+            [
+              8,
+              3118,
+              55,
+              15
+            ]
+          ]
+        },
+        "descricao": {
+          "citacao": "An attempt at running GTA VI on PC",
+          "linhas": [
+            [
+              118,
+              3208,
+              172,
+              15
+            ],
+            [
+              8,
+              3223,
+              94,
+              15
+            ]
+          ]
+        },
+        "commit": {
+          "citacao": "Run Grand Theft Auto VI from first boot into the world",
+          "linhas": [
+            [
+              102,
+              4093,
+              188,
+              15
+            ],
+            [
+              8,
+              4108,
+              235,
+              15
+            ]
+          ]
+        },
+        "fork_amd": {
+          "citacao": "https://github.com/Federico-Galan/VIctory-AMD",
+          "linhas": [
+            [
+              47,
+              1438,
+              219,
+              15
+            ],
+            [
+              8,
+              1453,
+              133,
+              15
+            ]
+          ]
+        },
+        "fork_linux": {
+          "citacao": "https://github.com/ntgata1-dotcom/VIctory-Linux",
+          "linhas": [
+            [
+              47,
+              1948,
+              211,
+              15
+            ],
+            [
+              8,
+              1963,
+              157,
+              15
+            ]
+          ]
+        },
+        "fork_rtx": {
+          "citacao": "https://github.com/v1vidvibez/victory-rtx5060",
+          "linhas": [
+            [
+              8,
+              2158,
+              282,
+              15
+            ],
+            [
+              8,
+              2173,
+              70,
+              15
+            ]
+          ]
+        }
+      }
+    },
+    "victory-macos": {
+      "url": "https://raw.githubusercontent.com/github/dmca/master/2026/12/2026-12-01-take-two-10.md",
+      "pagina": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-10.md",
+      "status": 200,
+      "data": "01/12/2026",
+      "repo": "halfwave50/VIctory-macOS-halfwave50",
+      "imagem": "dmca-victory-macos.png",
+      "larguraCss": 300,
+      "alturaCss": 1953,
+      "escala": 3,
+      "trechos": {
+        "rede": {
+          "citacao": "network of 50 repositories",
+          "linhas": [
+            [
+              157,
+              118,
+              110,
+              15
+            ],
+            [
+              8,
+              133,
+              94,
+              15
+            ]
+          ]
+        },
+        "alegacao": {
+          "citacao": "World, sunlight, shadows and saves work; 2–5 fps on an M4 Pro",
+          "linhas": [
+            [
+              243,
+              1648,
+              55,
+              15
+            ],
+            [
+              8,
+              1663,
+              282,
+              15
+            ],
+            [
+              8,
+              1678,
+              141,
+              15
+            ]
+          ]
+        }
+      }
+    },
+    "victory-nvidia": {
+      "url": "https://raw.githubusercontent.com/github/dmca/master/2026/12/2026-12-01-take-two-2.md",
+      "pagina": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-2.md",
+      "status": 200,
+      "data": "01/12/2026",
+      "repo": "trustno1-coder/VIctory-NVIDIA",
+      "imagem": "dmca-victory-nvidia.png",
+      "larguraCss": 300,
+      "alturaCss": 900,
+      "escala": 3,
+      "trechos": {
+        "rede": {
+          "citacao": "network of 3.4k repositories",
+          "linhas": [
+            [
+              157,
+              118,
+              125,
+              15
+            ],
+            [
+              8,
+              133,
+              94,
+              15
+            ]
+          ]
+        }
+      }
+    },
+    "anyxboxx": {
+      "url": "https://raw.githubusercontent.com/github/dmca/master/2026/12/2026-12-01-take-two-3.md",
+      "pagina": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-3.md",
+      "status": 200,
+      "data": "01/12/2026",
+      "repo": "LooperSalty/AnyXboxX",
+      "imagem": "dmca-anyxboxx.png",
+      "larguraCss": 300,
+      "alturaCss": 1938,
+      "escala": 3,
+      "trechos": {
+        "uma_build": {
+          "citacao": "specialised on one build, Grand Theft Auto VI for Xbox Series, version 1.0.2.1, and only translates what that game needs",
+          "linhas": [
+            [
+              149,
+              1618,
+              149,
+              15
+            ],
+            [
+              8,
+              1633,
+              282,
+              15
+            ],
+            [
+              8,
+              1648,
+              266,
+              15
+            ],
+            [
+              8,
+              1663,
+              243,
+              15
+            ]
+          ]
+        }
+      }
+    },
+    "xbox2windows": {
+      "url": "https://raw.githubusercontent.com/github/dmca/master/2026/12/2026-12-03-take-two-5.md",
+      "pagina": "https://github.com/github/dmca/blob/master/2026/12/2026-12-03-take-two-5.md",
+      "status": 200,
+      "data": "03/12/2026",
+      "repo": "R0Y00/Xbox2Windows",
+      "imagem": "dmca-xbox2windows.png",
+      "larguraCss": 300,
+      "alturaCss": 1953,
+      "escala": 3,
+      "trechos": {
+        "pesquisa": {
+          "citacao": "Static recompilation research for Xbox Series X|S software on x64 Windows",
+          "linhas": [
+            [
+              16,
+              1618,
+              266,
+              15
+            ],
+            [
+              8,
+              1633,
+              250,
+              15
+            ],
+            [
+              8,
+              1648,
+              55,
+              15
+            ]
+          ]
+        },
+        "nao_verificado": {
+          "citacao": "Full-game startup is unverified.",
+          "linhas": [
+            [
+              94,
+              1663,
+              164,
+              15
+            ],
+            [
+              8,
+              1678,
+              86,
+              15
+            ]
+          ]
+        }
+      }
+    },
+    "kelvaroq": {
+      "url": "https://raw.githubusercontent.com/github/dmca/master/2026/12/2026-12-03-take-two.md",
+      "pagina": "https://github.com/github/dmca/blob/master/2026/12/2026-12-03-take-two.md",
+      "status": 200,
+      "data": "03/12/2026",
+      "repo": "stellarr-studio/kelvaroq",
+      "imagem": "dmca-kelvaroq.png",
+      "larguraCss": 300,
+      "alturaCss": 2073,
+      "escala": 3,
+      "trechos": {
+        "rede": {
+          "citacao": "network of 141 repositories",
+          "linhas": [
+            [
+              157,
+              118,
+              117,
+              15
+            ],
+            [
+              8,
+              133,
+              94,
+              15
+            ]
+          ]
+        },
+        "componentes": {
+          "citacao": "provides the native engine's loader, runtime services, Direct3D 12 renderer and shader recompiler",
+          "linhas": [
+            [
+              118,
+              1753,
+              157,
+              15
+            ],
+            [
+              8,
+              1768,
+              274,
+              15
+            ],
+            [
+              8,
+              1783,
+              250,
+              15
+            ],
+            [
+              8,
+              1798,
+              78,
+              15
+            ]
+          ]
+        }
+      }
+    },
+    "scarlettport": {
+      "url": "https://raw.githubusercontent.com/github/dmca/master/2026/12/2026-12-01-take-two-9.md",
+      "pagina": "https://github.com/github/dmca/blob/master/2026/12/2026-12-01-take-two-9.md",
+      "status": 200,
+      "data": "01/12/2026",
+      "repo": "ZigZagBoi1/ScarlettPort",
+      "imagem": "dmca-scarlettport.png",
+      "larguraCss": 300,
+      "alturaCss": 900,
+      "escala": 3,
+      "trechos": {
+        "rede": {
+          "citacao": "network of 282 repositories",
+          "linhas": [
+            [
+              157,
+              118,
+              117,
+              15
+            ],
+            [
+              8,
+              133,
+              94,
+              15
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "status": [
+    {
+      "repo": "Marvisak/VIctory",
+      "url": "https://github.com/Marvisak/VIctory",
+      "http": 451,
+      "mensagem": "Repository unavailable due to DMCA takedown. This repository is currently disabled due to a DMCA takedown notice. We have disabled public access to the reposito",
+      "imagem": "github-Marvisak__VIctory.png"
+    },
+    {
+      "repo": "ZigZagBoi1/ScarlettPort",
+      "url": "https://github.com/ZigZagBoi1/ScarlettPort",
+      "http": 451,
+      "mensagem": "Repository unavailable due to DMCA takedown. This repository is currently disabled due to a DMCA takedown notice. We have disabled public access to the reposito",
+      "imagem": "github-ZigZagBoi1__ScarlettPort.png"
+    },
+    {
+      "repo": "fxceless/victory-fork",
+      "url": "https://github.com/fxceless/victory-fork",
+      "http": 451,
+      "mensagem": "Repository unavailable due to DMCA takedown. This repository is currently disabled due to a DMCA takedown notice. We have disabled public access to the reposito",
+      "imagem": "github-fxceless__victory-fork.png"
+    },
+    {
+      "repo": "LooperSalty/AnyXboxX",
+      "url": "https://github.com/LooperSalty/AnyXboxX",
+      "http": 451,
+      "mensagem": "Repository unavailable due to DMCA takedown. This repository is currently disabled due to a DMCA takedown notice. We have disabled public access to the reposito",
+      "imagem": "github-LooperSalty__AnyXboxX.png"
+    },
+    {
+      "repo": "R0Y00/Xbox2Windows",
+      "url": "https://github.com/R0Y00/Xbox2Windows",
+      "http": 451,
+      "mensagem": "Repository unavailable due to DMCA takedown. This repository is currently disabled due to a DMCA takedown notice. We have disabled public access to the reposito",
+      "imagem": "github-R0Y00__Xbox2Windows.png"
+    },
+    {
+      "repo": "trustno1-coder/VIctory-NVIDIA",
+      "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+      "http": 451,
+      "mensagem": "Repository unavailable due to DMCA takedown. This repository is currently disabled due to a DMCA takedown notice. We have disabled public access to the reposito",
+      "imagem": "github-trustno1-coder__VIctory-NVIDIA.png"
+    },
+    {
+      "repo": "ItsNotRexed/Leonida",
+      "url": "https://github.com/ItsNotRexed/Leonida",
+      "http": 404,
+      "mensagem": "Find code, projects, and people on GitHub: Search",
+      "imagem": null
+    }
+  ]
+}

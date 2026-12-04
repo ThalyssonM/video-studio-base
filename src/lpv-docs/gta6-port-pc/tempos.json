@@ -1,0 +1,384 @@
+{
+ "lead": 0.45,
+ "tail": 0.75,
+ "cenas": [
+  {
+   "id": "c01-gancho",
+   "texto": "GTA 6 já está rodando no PC. Mas não do jeito que você imagina. Não existe versão oficial para computador. O que existe é outra coisa.",
+   "frasesTexto": [
+    "GTA 6 já está rodando no PC.",
+    "Mas não do jeito que você imagina.",
+    "Não existe versão oficial para computador.",
+    "O que existe é outra coisa."
+   ],
+   "inicio": 0.0,
+   "duracao": 11.8,
+   "audioEm": 0.23,
+   "arquivo": "c01-gancho.wav",
+   "provisorio": false,
+   "arquivoSegundos": 10.931,
+   "vozInicio": 0.22,
+   "vozFim": 10.82,
+   "frases": [
+    [
+     0.22,
+     3.04
+    ],
+    [
+     3.5,
+     5.46
+    ],
+    [
+     5.94,
+     8.46
+    ],
+    [
+     8.92,
+     10.82
+    ]
+   ],
+   "pausasDetectadas": 3
+  },
+  {
+   "id": "c02-contexto",
+   "texto": "O jogo saiu em 19 de novembro, só para PlayStation 5 e Xbox Series. Segundo a Take-Two, a Rockstar começa pelos consoles. O PC fica para depois.",
+   "frasesTexto": [
+    "O jogo saiu em 19 de novembro, só para PlayStation 5 e Xbox Series.",
+    "Segundo a Take-Two, a Rockstar começa pelos consoles.",
+    "O PC fica para depois."
+   ],
+   "inicio": 11.8,
+   "duracao": 13.16,
+   "audioEm": 0.29,
+   "arquivo": "c02-contexto.wav",
+   "provisorio": false,
+   "arquivoSegundos": 12.171,
+   "vozInicio": 0.16,
+   "vozFim": 12.12,
+   "frases": [
+    [
+     0.16,
+     5.88
+    ],
+    [
+     6.62,
+     10.28
+    ],
+    [
+     10.58,
+     12.12
+    ]
+   ],
+   "pausasDetectadas": 5
+  },
+  {
+   "id": "c03-vazamento",
+   "texto": "Mas, um dia depois, arquivos de uma versão de Xbox Series foram distribuídos ilegalmente. A data está nos avisos da própria Take-Two ao GitHub. Reportagens atribuem o vazamento ao grupo Cyberleek.",
+   "frasesTexto": [
+    "Mas, um dia depois, arquivos de uma versão de Xbox Series foram distribuídos ilegalmente.",
+    "A data está nos avisos da própria Take-Two ao GitHub.",
+    "Reportagens atribuem o vazamento ao grupo Cyberleek."
+   ],
+   "inicio": 24.96,
+   "duracao": 17.46,
+   "audioEm": 0.19,
+   "arquivo": "c03-vazamento.wav",
+   "provisorio": false,
+   "arquivoSegundos": 16.611,
+   "vozInicio": 0.26,
+   "vozFim": 16.52,
+   "frases": [
+    [
+     0.26,
+     7.52
+    ],
+    [
+     8.28,
+     12.0
+    ],
+    [
+     12.98,
+     16.52
+    ]
+   ],
+   "pausasDetectadas": 5
+  },
+  {
+   "id": "c04-corrida",
+   "texto": "No dia seguinte, já havia projetos tentando rodar essa build no PC. O Leonida se dizia uma recompilação nativa para PC. O Victory, uma tentativa de rodar GTA 6 no PC. E dele nasceram milhares de forks.",
+   "frasesTexto": [
+    "No dia seguinte, já havia projetos tentando rodar essa build no PC.",
+    "O Leonida se dizia uma recompilação nativa para PC.",
+    "O Victory, uma tentativa de rodar GTA 6 no PC.",
+    "E dele nasceram milhares de forks."
+   ],
+   "inicio": 42.42,
+   "duracao": 18.12,
+   "audioEm": 0.23,
+   "arquivo": "c04-corrida.wav",
+   "provisorio": false,
+   "arquivoSegundos": 17.331,
+   "vozInicio": 0.22,
+   "vozFim": 17.14,
+   "frases": [
+    [
+     0.22,
+     4.7
+    ],
+    [
+     5.42,
+     9.4
+    ],
+    [
+     9.98,
+     13.8
+    ],
+    [
+     14.34,
+     17.14
+    ]
+   ],
+   "pausasDetectadas": 7
+  },
+  {
+   "id": "c05-progresso",
+   "texto": "E até onde chegaram? A própria Take-Two fala em uma build de PC funcional. Mas os relatos da comunidade descrevem desempenho baixo e instável, texturas faltando e áudio quebrado. Nada disso passou por um teste independente.",
+   "frasesTexto": [
+    "E até onde chegaram?",
+    "A própria Take-Two fala em uma build de PC funcional.",
+    "Mas os relatos da comunidade descrevem desempenho baixo e instável, texturas faltando e áudio quebrado.",
+    "Nada disso passou por um teste independente."
+   ],
+   "inicio": 60.54,
+   "duracao": 18.26,
+   "audioEm": 0.21,
+   "arquivo": "c05-progresso.wav",
+   "provisorio": false,
+   "arquivoSegundos": 17.491,
+   "vozInicio": 0.24,
+   "vozFim": 17.3,
+   "frases": [
+    [
+     0.24,
+     1.98
+    ],
+    [
+     2.5,
+     6.14
+    ],
+    [
+     6.76,
+     14.18
+    ],
+    [
+     14.78,
+     17.3
+    ]
+   ],
+   "pausasDetectadas": 6
+  },
+  {
+   "id": "c06-por-que",
+   "texto": "Só que isso não é um port. O jogo foi feito para o hardware do Xbox. Rodar no PC exige traduzir o código do processador, converter os gráficos para DirectX 12 ou Vulkan, e imitar o sistema do console. Um projeto só traduzia o que aquele jogo, naquela versão, precisava. Outro admitia: a inicialização completa não estava verificada.",
+   "frasesTexto": [
+    "Só que isso não é um port.",
+    "O jogo foi feito para o hardware do Xbox.",
+    "Rodar no PC exige traduzir o código do processador, converter os gráficos para DirectX 12 ou Vulkan, e imitar o sistema do console.",
+    "Um projeto só traduzia o que aquele jogo, naquela versão, precisava.",
+    "Outro admitia: a inicialização completa não estava verificada."
+   ],
+   "inicio": 78.8,
+   "duracao": 28.417,
+   "audioEm": 0.25,
+   "arquivo": "c06-por-que.wav",
+   "provisorio": true,
+   "arquivoSegundos": 27.617,
+   "vozInicio": 0.2,
+   "vozFim": 27.417,
+   "frases": [
+    [
+     0.2,
+     3.243
+    ],
+    [
+     3.743,
+     7.657
+    ],
+    [
+     8.157,
+     18.157
+    ],
+    [
+     18.657,
+     23.439
+    ],
+    [
+     23.939,
+     27.417
+    ]
+   ],
+   "pausasDetectadas": null
+  },
+  {
+   "id": "c07-ps5",
+   "texto": "E pelo PlayStation 5? Builds de PS5 também vazaram. Mas os emuladores ainda engatinham, e não há prova de GTA 6 jogável por esse caminho.",
+   "frasesTexto": [
+    "E pelo PlayStation 5?",
+    "Builds de PS5 também vazaram.",
+    "Mas os emuladores ainda engatinham, e não há prova de GTA 6 jogável por esse caminho."
+   ],
+   "inicio": 107.217,
+   "duracao": 12.38,
+   "audioEm": 0.17,
+   "arquivo": "c07-ps5.wav",
+   "provisorio": false,
+   "arquivoSegundos": 11.651,
+   "vozInicio": 0.28,
+   "vozFim": 11.46,
+   "frases": [
+    [
+     0.28,
+     2.08
+    ],
+    [
+     2.56,
+     5.0
+    ],
+    [
+     5.56,
+     11.46
+    ]
+   ],
+   "pausasDetectadas": 3
+  },
+  {
+   "id": "c08-take-two",
+   "texto": "A resposta da Take-Two veio rápido: vinte e dois avisos DMCA ao GitHub em dez dias, e mais de treze mil repositórios removidos. Só o aviso contra o Leonida derrubou três mil e sete de uma vez. Hoje, é isso que aparece.",
+   "frasesTexto": [
+    "A resposta da Take-Two veio rápido: vinte e dois avisos DMCA ao GitHub em dez dias, e mais de treze mil repositórios removidos.",
+    "Só o aviso contra o Leonida derrubou três mil e sete de uma vez.",
+    "Hoje, é isso que aparece."
+   ],
+   "inicio": 119.597,
+   "duracao": 20.461,
+   "audioEm": 0.25,
+   "arquivo": "c08-take-two.wav",
+   "provisorio": true,
+   "arquivoSegundos": 19.661,
+   "vozInicio": 0.2,
+   "vozFim": 19.461,
+   "frases": [
+    [
+     0.2,
+     10.2
+    ],
+    [
+     10.7,
+     16.787
+    ],
+    [
+     17.287,
+     19.461
+    ]
+   ],
+   "pausasDetectadas": null
+  },
+  {
+   "id": "c09-risco",
+   "texto": "Fora do GitHub, as versões circulam sem nenhuma garantia. E os golpistas aproveitam: a Bitdefender achou um falso cliente de GTA 6 para PC, que instalava um programa para roubar senhas, contas e criptomoedas.",
+   "frasesTexto": [
+    "Fora do GitHub, as versões circulam sem nenhuma garantia.",
+    "E os golpistas aproveitam: a Bitdefender achou um falso cliente de GTA 6 para PC, que instalava um programa para roubar senhas, contas e criptomoedas."
+   ],
+   "inicio": 140.058,
+   "duracao": 16.483,
+   "audioEm": 0.25,
+   "arquivo": "c09-risco.wav",
+   "provisorio": true,
+   "arquivoSegundos": 15.683,
+   "vozInicio": 0.2,
+   "vozFim": 15.483,
+   "frases": [
+    [
+     0.2,
+     4.113
+    ],
+    [
+     4.613,
+     15.483
+    ]
+   ],
+   "pausasDetectadas": null
+  },
+  {
+   "id": "c10-fatos",
+   "texto": "Separando os fatos: a build vazou e foi recompilada. Isso é comprovado. Desempenho jogável é só alegação. E a data oficial do PC não existe: a GamesBeat fala no início de 2027, com fontes anônimas, sem confirmação da Rockstar.",
+   "frasesTexto": [
+    "Separando os fatos: a build vazou e foi recompilada.",
+    "Isso é comprovado.",
+    "Desempenho jogável é só alegação.",
+    "E a data oficial do PC não existe: a GamesBeat fala no início de 2027, com fontes anônimas, sem confirmação da Rockstar."
+   ],
+   "inicio": 156.541,
+   "duracao": 19.657,
+   "audioEm": 0.25,
+   "arquivo": "c10-fatos.wav",
+   "provisorio": true,
+   "arquivoSegundos": 18.857,
+   "vozInicio": 0.2,
+   "vozFim": 18.657,
+   "frases": [
+    [
+     0.2,
+     4.113
+    ],
+    [
+     4.613,
+     5.917
+    ],
+    [
+     6.417,
+     8.591
+    ],
+    [
+     9.091,
+     18.657
+    ]
+   ],
+   "pausasDetectadas": null
+  },
+  {
+   "id": "c11-conclusao",
+   "texto": "Resumindo: GTA 6 roda no PC, mas como uma build vazada, instável e ilegal. Não é um port completo. Para jogar no computador com segurança, o caminho ainda é esperar a Rockstar.",
+   "frasesTexto": [
+    "Resumindo: GTA 6 roda no PC, mas como uma build vazada, instável e ilegal.",
+    "Não é um port completo.",
+    "Para jogar no computador com segurança, o caminho ainda é esperar a Rockstar."
+   ],
+   "inicio": 176.198,
+   "duracao": 16.113,
+   "audioEm": 0.25,
+   "arquivo": "c11-conclusao.wav",
+   "provisorio": true,
+   "arquivoSegundos": 15.313,
+   "vozInicio": 0.2,
+   "vozFim": 15.113,
+   "frases": [
+    [
+     0.2,
+     6.287
+    ],
+    [
+     6.787,
+     8.961
+    ],
+    [
+     9.461,
+     15.113
+    ]
+   ],
+   "pausasDetectadas": null
+  }
+ ],
+ "total": 192.311
+}

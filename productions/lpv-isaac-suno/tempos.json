@@ -1,0 +1,1881 @@
+{
+ "motor": "ElevenLabs · voz Victor Pinho (Jovial and Energetic) · arquivo fornecido pelo canal, usado inteiro e sem alteração · texto transcrito do próprio áudio",
+ "transcricao": "parakeet-tdt-0.6b-v3-int8 (sherpa-onnx), alinhamento letra a letra",
+ "idioma": "pt-br",
+ "duracao": 123.7159,
+ "fimDaFala": 123.48,
+ "cenas": [
+  {
+   "id": "abertura",
+   "emocao": "curioso",
+   "frases": [
+    {
+     "id": "a1",
+     "texto": "Uma atualização de The Binding of Isaac tinha tudo pra ser só uma homenagem a GTA VI,",
+     "inicio": 0.0,
+     "fim": 5.44,
+     "palavras": [
+      {
+       "texto": "Uma",
+       "inicio": 0.0,
+       "fim": 0.32
+      },
+      {
+       "texto": "atualização",
+       "inicio": 0.32,
+       "fim": 0.72
+      },
+      {
+       "texto": "de",
+       "inicio": 0.8,
+       "fim": 0.88
+      },
+      {
+       "texto": "The",
+       "inicio": 0.88,
+       "fim": 1.12
+      },
+      {
+       "texto": "Binding",
+       "inicio": 1.12,
+       "fim": 1.6
+      },
+      {
+       "texto": "of",
+       "inicio": 1.6,
+       "fim": 1.76
+      },
+      {
+       "texto": "Isaac",
+       "inicio": 1.76,
+       "fim": 2.16
+      },
+      {
+       "texto": "tinha",
+       "inicio": 2.4,
+       "fim": 2.64
+      },
+      {
+       "texto": "tudo",
+       "inicio": 2.64,
+       "fim": 2.88
+      },
+      {
+       "texto": "pra",
+       "inicio": 2.88,
+       "fim": 3.12
+      },
+      {
+       "texto": "ser",
+       "inicio": 3.12,
+       "fim": 3.28
+      },
+      {
+       "texto": "só",
+       "inicio": 3.28,
+       "fim": 3.52
+      },
+      {
+       "texto": "uma",
+       "inicio": 3.52,
+       "fim": 3.68
+      },
+      {
+       "texto": "homenagem",
+       "inicio": 3.68,
+       "fim": 4.16
+      },
+      {
+       "texto": "a",
+       "inicio": 4.16,
+       "fim": 4.32
+      },
+      {
+       "texto": "GTA",
+       "inicio": 4.32,
+       "fim": 4.88
+      },
+      {
+       "texto": "VI,",
+       "inicio": 4.88,
+       "fim": 5.44
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "texto": "mas acabou virando uma das polêmicas mais inesperadas dos games.",
+     "inicio": 5.48,
+     "fim": 9.55,
+     "palavras": [
+      {
+       "texto": "mas",
+       "inicio": 5.48,
+       "fim": 5.76
+      },
+      {
+       "texto": "acabou",
+       "inicio": 5.76,
+       "fim": 6.16
+      },
+      {
+       "texto": "virando",
+       "inicio": 6.16,
+       "fim": 6.56
+      },
+      {
+       "texto": "uma",
+       "inicio": 6.56,
+       "fim": 6.8
+      },
+      {
+       "texto": "das",
+       "inicio": 6.8,
+       "fim": 6.96
+      },
+      {
+       "texto": "polêmicas",
+       "inicio": 6.96,
+       "fim": 7.6
+      },
+      {
+       "texto": "mais",
+       "inicio": 7.6,
+       "fim": 7.84
+      },
+      {
+       "texto": "inesperadas",
+       "inicio": 7.84,
+       "fim": 8.8
+      },
+      {
+       "texto": "dos",
+       "inicio": 8.8,
+       "fim": 9.04
+      },
+      {
+       "texto": "games.",
+       "inicio": 9.04,
+       "fim": 9.55
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "texto": "E o motivo estava escondido dentro dos arquivos do jogo.",
+     "inicio": 9.78,
+     "fim": 13.68,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 9.78,
+       "fim": 9.84
+      },
+      {
+       "texto": "o",
+       "inicio": 9.84,
+       "fim": 10.0
+      },
+      {
+       "texto": "motivo",
+       "inicio": 10.0,
+       "fim": 10.4
+      },
+      {
+       "texto": "estava",
+       "inicio": 10.64,
+       "fim": 10.8
+      },
+      {
+       "texto": "escondido",
+       "inicio": 10.96,
+       "fim": 11.68
+      },
+      {
+       "texto": "dentro",
+       "inicio": 11.68,
+       "fim": 12.08
+      },
+      {
+       "texto": "dos",
+       "inicio": 12.08,
+       "fim": 12.24
+      },
+      {
+       "texto": "arquivos",
+       "inicio": 12.24,
+       "fim": 12.88
+      },
+      {
+       "texto": "do",
+       "inicio": 12.88,
+       "fim": 13.04
+      },
+      {
+       "texto": "jogo.",
+       "inicio": 13.04,
+       "fim": 13.68
+      }
+     ]
+    }
+   ],
+   "inicio": 0.0,
+   "fim": 13.74
+  },
+  {
+   "id": "atualizacao",
+   "emocao": "animado",
+   "frases": [
+    {
+     "id": "u1",
+     "texto": "Em novembro de 2026, The Binding of Isaac: Repentance+ recebeu uma atualização especial com uma corrida temática de GTA VI.",
+     "inicio": 13.74,
+     "fim": 22.37,
+     "palavras": [
+      {
+       "texto": "Em",
+       "inicio": 13.74,
+       "fim": 13.84
+      },
+      {
+       "texto": "novembro",
+       "inicio": 13.84,
+       "fim": 14.32
+      },
+      {
+       "texto": "de",
+       "inicio": 14.32,
+       "fim": 14.48
+      },
+      {
+       "texto": "2026,",
+       "inicio": 14.48,
+       "fim": 15.36
+      },
+      {
+       "texto": "The",
+       "inicio": 15.52,
+       "fim": 15.76
+      },
+      {
+       "texto": "Binding",
+       "inicio": 15.76,
+       "fim": 16.24
+      },
+      {
+       "texto": "of",
+       "inicio": 16.24,
+       "fim": 16.4
+      },
+      {
+       "texto": "Isaac:",
+       "inicio": 16.4,
+       "fim": 16.8
+      },
+      {
+       "texto": "Repentance+",
+       "inicio": 16.88,
+       "fim": 17.68
+      },
+      {
+       "texto": "recebeu",
+       "inicio": 18.0,
+       "fim": 18.4
+      },
+      {
+       "texto": "uma",
+       "inicio": 18.4,
+       "fim": 18.56
+      },
+      {
+       "texto": "atualização",
+       "inicio": 18.56,
+       "fim": 19.28
+      },
+      {
+       "texto": "especial",
+       "inicio": 19.28,
+       "fim": 19.84
+      },
+      {
+       "texto": "com",
+       "inicio": 19.84,
+       "fim": 20.08
+      },
+      {
+       "texto": "uma",
+       "inicio": 20.08,
+       "fim": 20.24
+      },
+      {
+       "texto": "corrida",
+       "inicio": 20.24,
+       "fim": 20.72
+      },
+      {
+       "texto": "temática",
+       "inicio": 20.72,
+       "fim": 21.28
+      },
+      {
+       "texto": "de",
+       "inicio": 21.28,
+       "fim": 21.44
+      },
+      {
+       "texto": "GTA",
+       "inicio": 21.44,
+       "fim": 22.0
+      },
+      {
+       "texto": "VI.",
+       "inicio": 22.0,
+       "fim": 22.37
+      }
+     ]
+    },
+    {
+     "id": "u2",
+     "texto": "O modo colocava os jogadores em uma espécie de desafio criminal, inspirado no universo de Grand Theft Auto.",
+     "inicio": 22.6,
+     "fim": 28.83,
+     "palavras": [
+      {
+       "texto": "O",
+       "inicio": 22.6,
+       "fim": 22.64
+      },
+      {
+       "texto": "modo",
+       "inicio": 22.64,
+       "fim": 22.88
+      },
+      {
+       "texto": "colocava",
+       "inicio": 23.12,
+       "fim": 23.6
+      },
+      {
+       "texto": "os",
+       "inicio": 23.6,
+       "fim": 23.68
+      },
+      {
+       "texto": "jogadores",
+       "inicio": 23.68,
+       "fim": 24.16
+      },
+      {
+       "texto": "em",
+       "inicio": 24.16,
+       "fim": 24.32
+      },
+      {
+       "texto": "uma",
+       "inicio": 24.32,
+       "fim": 24.48
+      },
+      {
+       "texto": "espécie",
+       "inicio": 24.48,
+       "fim": 24.88
+      },
+      {
+       "texto": "de",
+       "inicio": 24.88,
+       "fim": 25.04
+      },
+      {
+       "texto": "desafio",
+       "inicio": 25.04,
+       "fim": 25.68
+      },
+      {
+       "texto": "criminal,",
+       "inicio": 25.68,
+       "fim": 26.32
+      },
+      {
+       "texto": "inspirado",
+       "inicio": 26.32,
+       "fim": 26.88
+      },
+      {
+       "texto": "no",
+       "inicio": 26.88,
+       "fim": 27.12
+      },
+      {
+       "texto": "universo",
+       "inicio": 27.12,
+       "fim": 27.44
+      },
+      {
+       "texto": "de",
+       "inicio": 27.44,
+       "fim": 27.52
+      },
+      {
+       "texto": "Grand",
+       "inicio": 27.52,
+       "fim": 27.84
+      },
+      {
+       "texto": "Theft",
+       "inicio": 27.84,
+       "fim": 28.16
+      },
+      {
+       "texto": "Auto.",
+       "inicio": 28.275,
+       "fim": 28.83
+      }
+     ]
+    }
+   ],
+   "inicio": 13.74,
+   "fim": 28.83
+  },
+  {
+   "id": "metadados",
+   "emocao": "revelação",
+   "frases": [
+    {
+     "id": "m1",
+     "texto": "Só que alguns jogadores resolveram investigar a música dessa atualização.",
+     "inicio": 28.83,
+     "fim": 32.96,
+     "palavras": [
+      {
+       "texto": "Só",
+       "inicio": 28.83,
+       "fim": 29.04
+      },
+      {
+       "texto": "que",
+       "inicio": 29.04,
+       "fim": 29.2
+      },
+      {
+       "texto": "alguns",
+       "inicio": 29.2,
+       "fim": 29.52
+      },
+      {
+       "texto": "jogadores",
+       "inicio": 29.52,
+       "fim": 30.08
+      },
+      {
+       "texto": "resolveram",
+       "inicio": 30.08,
+       "fim": 30.72
+      },
+      {
+       "texto": "investigar",
+       "inicio": 30.72,
+       "fim": 31.12
+      },
+      {
+       "texto": "a",
+       "inicio": 31.28,
+       "fim": 31.36
+      },
+      {
+       "texto": "música",
+       "inicio": 31.36,
+       "fim": 31.873
+      },
+      {
+       "texto": "dessa",
+       "inicio": 31.873,
+       "fim": 32.08
+      },
+      {
+       "texto": "atualização.",
+       "inicio": 32.08,
+       "fim": 32.96
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "texto": "E foi aí que encontraram algo estranho.",
+     "inicio": 33.02,
+     "fim": 35.76,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 33.02,
+       "fim": 33.12
+      },
+      {
+       "texto": "foi",
+       "inicio": 33.12,
+       "fim": 33.36
+      },
+      {
+       "texto": "aí",
+       "inicio": 33.36,
+       "fim": 33.68
+      },
+      {
+       "texto": "que",
+       "inicio": 33.68,
+       "fim": 34.0
+      },
+      {
+       "texto": "encontraram",
+       "inicio": 34.0,
+       "fim": 34.64
+      },
+      {
+       "texto": "algo",
+       "inicio": 34.64,
+       "fim": 34.96
+      },
+      {
+       "texto": "estranho.",
+       "inicio": 34.96,
+       "fim": 35.76
+      }
+     ]
+    },
+    {
+     "id": "m3",
+     "texto": "Nos arquivos de áudio, havia metadados que apontavam para o Suno, uma ferramenta de inteligência artificial capaz de gerar músicas.",
+     "inicio": 35.87,
+     "fim": 43.47,
+     "palavras": [
+      {
+       "texto": "Nos",
+       "inicio": 35.87,
+       "fim": 36.0
+      },
+      {
+       "texto": "arquivos",
+       "inicio": 36.0,
+       "fim": 36.48
+      },
+      {
+       "texto": "de",
+       "inicio": 36.48,
+       "fim": 36.56
+      },
+      {
+       "texto": "áudio,",
+       "inicio": 36.56,
+       "fim": 37.04
+      },
+      {
+       "texto": "havia",
+       "inicio": 37.04,
+       "fim": 37.44
+      },
+      {
+       "texto": "metadados",
+       "inicio": 37.44,
+       "fim": 38.16
+      },
+      {
+       "texto": "que",
+       "inicio": 38.16,
+       "fim": 38.32
+      },
+      {
+       "texto": "apontavam",
+       "inicio": 38.32,
+       "fim": 38.88
+      },
+      {
+       "texto": "para",
+       "inicio": 38.88,
+       "fim": 38.96
+      },
+      {
+       "texto": "o",
+       "inicio": 38.96,
+       "fim": 39.12
+      },
+      {
+       "texto": "Suno,",
+       "inicio": 39.12,
+       "fim": 39.84
+      },
+      {
+       "texto": "uma",
+       "inicio": 39.84,
+       "fim": 40.0
+      },
+      {
+       "texto": "ferramenta",
+       "inicio": 40.0,
+       "fim": 40.48
+      },
+      {
+       "texto": "de",
+       "inicio": 40.48,
+       "fim": 40.64
+      },
+      {
+       "texto": "inteligência",
+       "inicio": 40.64,
+       "fim": 41.12
+      },
+      {
+       "texto": "artificial",
+       "inicio": 41.28,
+       "fim": 41.92
+      },
+      {
+       "texto": "capaz",
+       "inicio": 41.92,
+       "fim": 42.32
+      },
+      {
+       "texto": "de",
+       "inicio": 42.32,
+       "fim": 42.48
+      },
+      {
+       "texto": "gerar",
+       "inicio": 42.48,
+       "fim": 42.88
+      },
+      {
+       "texto": "músicas.",
+       "inicio": 42.88,
+       "fim": 43.47
+      }
+     ]
+    },
+    {
+     "id": "m4",
+     "texto": "E não era apenas uma suspeita baseada em como as músicas soavam.",
+     "inicio": 43.7,
+     "fim": 47.36,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 43.7,
+       "fim": 43.76
+      },
+      {
+       "texto": "não",
+       "inicio": 43.76,
+       "fim": 43.92
+      },
+      {
+       "texto": "era",
+       "inicio": 43.92,
+       "fim": 44.08
+      },
+      {
+       "texto": "apenas",
+       "inicio": 44.08,
+       "fim": 44.4
+      },
+      {
+       "texto": "uma",
+       "inicio": 44.4,
+       "fim": 44.64
+      },
+      {
+       "texto": "suspeita",
+       "inicio": 44.64,
+       "fim": 45.12
+      },
+      {
+       "texto": "baseada",
+       "inicio": 45.28,
+       "fim": 45.68
+      },
+      {
+       "texto": "em",
+       "inicio": 45.68,
+       "fim": 45.84
+      },
+      {
+       "texto": "como",
+       "inicio": 45.84,
+       "fim": 46.08
+      },
+      {
+       "texto": "as",
+       "inicio": 46.08,
+       "fim": 46.24
+      },
+      {
+       "texto": "músicas",
+       "inicio": 46.24,
+       "fim": 46.64
+      },
+      {
+       "texto": "soavam.",
+       "inicio": 46.64,
+       "fim": 47.36
+      }
+     ]
+    },
+    {
+     "id": "m5",
+     "texto": "Os arquivos continham informações associadas ao próprio serviço.",
+     "inicio": 47.43,
+     "fim": 51.05,
+     "palavras": [
+      {
+       "texto": "Os",
+       "inicio": 47.43,
+       "fim": 47.52
+      },
+      {
+       "texto": "arquivos",
+       "inicio": 47.52,
+       "fim": 48.0
+      },
+      {
+       "texto": "continham",
+       "inicio": 48.0,
+       "fim": 48.56
+      },
+      {
+       "texto": "informações",
+       "inicio": 48.56,
+       "fim": 49.12
+      },
+      {
+       "texto": "associadas",
+       "inicio": 49.12,
+       "fim": 49.92
+      },
+      {
+       "texto": "ao",
+       "inicio": 49.92,
+       "fim": 50.08
+      },
+      {
+       "texto": "próprio",
+       "inicio": 50.08,
+       "fim": 50.48
+      },
+      {
+       "texto": "serviço.",
+       "inicio": 50.48,
+       "fim": 51.05
+      }
+     ]
+    }
+   ],
+   "inicio": 28.83,
+   "fim": 51.3
+  },
+  {
+   "id": "reacao",
+   "emocao": "tenso",
+   "frases": [
+    {
+     "id": "r1",
+     "texto": "A descoberta rapidamente se espalhou pela comunidade.",
+     "inicio": 51.3,
+     "fim": 54.72,
+     "palavras": [
+      {
+       "texto": "A",
+       "inicio": 51.3,
+       "fim": 51.44
+      },
+      {
+       "texto": "descoberta",
+       "inicio": 51.44,
+       "fim": 52.0
+      },
+      {
+       "texto": "rapidamente",
+       "inicio": 52.24,
+       "fim": 52.88
+      },
+      {
+       "texto": "se",
+       "inicio": 52.88,
+       "fim": 53.04
+      },
+      {
+       "texto": "espalhou",
+       "inicio": 53.04,
+       "fim": 53.6
+      },
+      {
+       "texto": "pela",
+       "inicio": 53.6,
+       "fim": 53.84
+      },
+      {
+       "texto": "comunidade.",
+       "inicio": 53.84,
+       "fim": 54.72
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "texto": "A reação foi imediata.",
+     "inicio": 54.74,
+     "fim": 56.64,
+     "palavras": [
+      {
+       "texto": "A",
+       "inicio": 54.74,
+       "fim": 54.88
+      },
+      {
+       "texto": "reação",
+       "inicio": 54.88,
+       "fim": 55.52
+      },
+      {
+       "texto": "foi",
+       "inicio": 55.52,
+       "fim": 55.76
+      },
+      {
+       "texto": "imediata.",
+       "inicio": 55.76,
+       "fim": 56.64
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "texto": "Muitos jogadores criticaram o uso de música gerada por inteligência artificial, principalmente porque isso não tinha sido claramente informado na página do conteúdo na Steam.",
+     "inicio": 56.89,
+     "fim": 66.64,
+     "palavras": [
+      {
+       "texto": "Muitos",
+       "inicio": 56.89,
+       "fim": 57.2
+      },
+      {
+       "texto": "jogadores",
+       "inicio": 57.2,
+       "fim": 57.84
+      },
+      {
+       "texto": "criticaram",
+       "inicio": 57.84,
+       "fim": 58.4
+      },
+      {
+       "texto": "o",
+       "inicio": 58.56,
+       "fim": 58.64
+      },
+      {
+       "texto": "uso",
+       "inicio": 58.64,
+       "fim": 58.88
+      },
+      {
+       "texto": "de",
+       "inicio": 58.88,
+       "fim": 58.96
+      },
+      {
+       "texto": "música",
+       "inicio": 58.96,
+       "fim": 59.36
+      },
+      {
+       "texto": "gerada",
+       "inicio": 59.36,
+       "fim": 59.84
+      },
+      {
+       "texto": "por",
+       "inicio": 59.84,
+       "fim": 60.0
+      },
+      {
+       "texto": "inteligência",
+       "inicio": 60.0,
+       "fim": 60.72
+      },
+      {
+       "texto": "artificial,",
+       "inicio": 60.72,
+       "fim": 61.52
+      },
+      {
+       "texto": "principalmente",
+       "inicio": 61.52,
+       "fim": 62.0
+      },
+      {
+       "texto": "porque",
+       "inicio": 62.16,
+       "fim": 62.48
+      },
+      {
+       "texto": "isso",
+       "inicio": 62.48,
+       "fim": 62.72
+      },
+      {
+       "texto": "não",
+       "inicio": 62.72,
+       "fim": 62.88
+      },
+      {
+       "texto": "tinha",
+       "inicio": 62.88,
+       "fim": 63.2
+      },
+      {
+       "texto": "sido",
+       "inicio": 63.2,
+       "fim": 63.52
+      },
+      {
+       "texto": "claramente",
+       "inicio": 63.52,
+       "fim": 64.16
+      },
+      {
+       "texto": "informado",
+       "inicio": 64.16,
+       "fim": 64.64
+      },
+      {
+       "texto": "na",
+       "inicio": 64.64,
+       "fim": 64.88
+      },
+      {
+       "texto": "página",
+       "inicio": 64.88,
+       "fim": 65.2
+      },
+      {
+       "texto": "do",
+       "inicio": 65.2,
+       "fim": 65.36
+      },
+      {
+       "texto": "conteúdo",
+       "inicio": 65.36,
+       "fim": 65.84
+      },
+      {
+       "texto": "na",
+       "inicio": 65.84,
+       "fim": 66.08
+      },
+      {
+       "texto": "Steam.",
+       "inicio": 66.08,
+       "fim": 66.64
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "texto": "E as avaliações começaram a despencar.",
+     "inicio": 66.65,
+     "fim": 69.52,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 66.65,
+       "fim": 66.72
+      },
+      {
+       "texto": "as",
+       "inicio": 66.72,
+       "fim": 66.88
+      },
+      {
+       "texto": "avaliações",
+       "inicio": 66.88,
+       "fim": 67.68
+      },
+      {
+       "texto": "começaram",
+       "inicio": 67.68,
+       "fim": 68.32
+      },
+      {
+       "texto": "a",
+       "inicio": 68.32,
+       "fim": 68.48
+      },
+      {
+       "texto": "despencar.",
+       "inicio": 68.48,
+       "fim": 69.52
+      }
+     ]
+    }
+   ],
+   "inicio": 51.3,
+   "fim": 69.55
+  },
+  {
+   "id": "criador",
+   "emocao": "surpresa",
+   "frases": [
+    {
+     "id": "e1",
+     "texto": "Mas a situação ficou ainda mais estranha quando o próprio criador de The Binding of Isaac se pronunciou.",
+     "inicio": 69.55,
+     "fim": 75.44,
+     "palavras": [
+      {
+       "texto": "Mas",
+       "inicio": 69.55,
+       "fim": 69.68
+      },
+      {
+       "texto": "a",
+       "inicio": 69.68,
+       "fim": 69.84
+      },
+      {
+       "texto": "situação",
+       "inicio": 69.84,
+       "fim": 70.24
+      },
+      {
+       "texto": "ficou",
+       "inicio": 70.24,
+       "fim": 70.72
+      },
+      {
+       "texto": "ainda",
+       "inicio": 70.72,
+       "fim": 71.04
+      },
+      {
+       "texto": "mais",
+       "inicio": 71.04,
+       "fim": 71.28
+      },
+      {
+       "texto": "estranha",
+       "inicio": 71.28,
+       "fim": 71.84
+      },
+      {
+       "texto": "quando",
+       "inicio": 71.92,
+       "fim": 72.16
+      },
+      {
+       "texto": "o",
+       "inicio": 72.16,
+       "fim": 72.24
+      },
+      {
+       "texto": "próprio",
+       "inicio": 72.32,
+       "fim": 72.64
+      },
+      {
+       "texto": "criador",
+       "inicio": 72.64,
+       "fim": 72.96
+      },
+      {
+       "texto": "de",
+       "inicio": 72.96,
+       "fim": 73.12
+      },
+      {
+       "texto": "The",
+       "inicio": 73.12,
+       "fim": 73.36
+      },
+      {
+       "texto": "Binding",
+       "inicio": 73.36,
+       "fim": 73.84
+      },
+      {
+       "texto": "of",
+       "inicio": 73.84,
+       "fim": 73.92
+      },
+      {
+       "texto": "Isaac",
+       "inicio": 74.0,
+       "fim": 74.32
+      },
+      {
+       "texto": "se",
+       "inicio": 74.56,
+       "fim": 74.64
+      },
+      {
+       "texto": "pronunciou.",
+       "inicio": 74.64,
+       "fim": 75.44
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "texto": "Edmund McMillen afirmou que não fazia ideia de que a corrida diária incluía música gerada por IA.",
+     "inicio": 75.49,
+     "fim": 81.26,
+     "palavras": [
+      {
+       "texto": "Edmund",
+       "inicio": 75.49,
+       "fim": 75.84
+      },
+      {
+       "texto": "McMillen",
+       "inicio": 75.84,
+       "fim": 76.56
+      },
+      {
+       "texto": "afirmou",
+       "inicio": 76.56,
+       "fim": 76.96
+      },
+      {
+       "texto": "que",
+       "inicio": 76.96,
+       "fim": 77.12
+      },
+      {
+       "texto": "não",
+       "inicio": 77.12,
+       "fim": 77.28
+      },
+      {
+       "texto": "fazia",
+       "inicio": 77.28,
+       "fim": 77.68
+      },
+      {
+       "texto": "ideia",
+       "inicio": 77.68,
+       "fim": 78.08
+      },
+      {
+       "texto": "de",
+       "inicio": 78.08,
+       "fim": 78.24
+      },
+      {
+       "texto": "que",
+       "inicio": 78.24,
+       "fim": 78.4
+      },
+      {
+       "texto": "a",
+       "inicio": 78.4,
+       "fim": 78.56
+      },
+      {
+       "texto": "corrida",
+       "inicio": 78.56,
+       "fim": 78.88
+      },
+      {
+       "texto": "diária",
+       "inicio": 78.88,
+       "fim": 79.44
+      },
+      {
+       "texto": "incluía",
+       "inicio": 79.44,
+       "fim": 80.0
+      },
+      {
+       "texto": "música",
+       "inicio": 80.0,
+       "fim": 80.32
+      },
+      {
+       "texto": "gerada",
+       "inicio": 80.32,
+       "fim": 80.72
+      },
+      {
+       "texto": "por",
+       "inicio": 80.72,
+       "fim": 80.96
+      },
+      {
+       "texto": "IA.",
+       "inicio": 80.96,
+       "fim": 81.26
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "texto": "Ele disse que estava investigando como aquilo aconteceu e que as músicas seriam removidas.",
+     "inicio": 81.52,
+     "fim": 86.51,
+     "palavras": [
+      {
+       "texto": "Ele",
+       "inicio": 81.52,
+       "fim": 81.7
+      },
+      {
+       "texto": "disse",
+       "inicio": 81.7,
+       "fim": 82.02
+      },
+      {
+       "texto": "que",
+       "inicio": 82.02,
+       "fim": 82.18
+      },
+      {
+       "texto": "estava",
+       "inicio": 82.18,
+       "fim": 82.5
+      },
+      {
+       "texto": "investigando",
+       "inicio": 82.5,
+       "fim": 83.14
+      },
+      {
+       "texto": "como",
+       "inicio": 83.14,
+       "fim": 83.38
+      },
+      {
+       "texto": "aquilo",
+       "inicio": 83.38,
+       "fim": 83.7
+      },
+      {
+       "texto": "aconteceu",
+       "inicio": 83.7,
+       "fim": 84.26
+      },
+      {
+       "texto": "e",
+       "inicio": 84.34,
+       "fim": 84.5
+      },
+      {
+       "texto": "que",
+       "inicio": 84.5,
+       "fim": 84.66
+      },
+      {
+       "texto": "as",
+       "inicio": 84.66,
+       "fim": 84.82
+      },
+      {
+       "texto": "músicas",
+       "inicio": 84.82,
+       "fim": 85.22
+      },
+      {
+       "texto": "seriam",
+       "inicio": 85.22,
+       "fim": 85.54
+      },
+      {
+       "texto": "removidas.",
+       "inicio": 85.54,
+       "fim": 86.51
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "texto": "Ou seja, até o criador do jogo dizia não saber como aquelas faixas tinham sido incluídas.",
+     "inicio": 86.51,
+     "fim": 92.32,
+     "palavras": [
+      {
+       "texto": "Ou",
+       "inicio": 86.51,
+       "fim": 86.72
+      },
+      {
+       "texto": "seja,",
+       "inicio": 86.72,
+       "fim": 87.28
+      },
+      {
+       "texto": "até",
+       "inicio": 87.28,
+       "fim": 87.6
+      },
+      {
+       "texto": "o",
+       "inicio": 87.68,
+       "fim": 87.84
+      },
+      {
+       "texto": "criador",
+       "inicio": 87.84,
+       "fim": 88.32
+      },
+      {
+       "texto": "do",
+       "inicio": 88.32,
+       "fim": 88.48
+      },
+      {
+       "texto": "jogo",
+       "inicio": 88.48,
+       "fim": 88.8
+      },
+      {
+       "texto": "dizia",
+       "inicio": 88.8,
+       "fim": 89.36
+      },
+      {
+       "texto": "não",
+       "inicio": 89.36,
+       "fim": 89.52
+      },
+      {
+       "texto": "saber",
+       "inicio": 89.52,
+       "fim": 89.84
+      },
+      {
+       "texto": "como",
+       "inicio": 89.84,
+       "fim": 90.08
+      },
+      {
+       "texto": "aquelas",
+       "inicio": 90.08,
+       "fim": 90.4
+      },
+      {
+       "texto": "faixas",
+       "inicio": 90.4,
+       "fim": 90.96
+      },
+      {
+       "texto": "tinham",
+       "inicio": 90.96,
+       "fim": 91.2
+      },
+      {
+       "texto": "sido",
+       "inicio": 91.2,
+       "fim": 91.44
+      },
+      {
+       "texto": "incluídas.",
+       "inicio": 91.44,
+       "fim": 92.32
+      }
+     ]
+    }
+   ],
+   "inicio": 69.55,
+   "fim": 92.37
+  },
+  {
+   "id": "remocao",
+   "emocao": "neutro",
+   "frases": [
+    {
+     "id": "p1",
+     "texto": "Pouco depois, a Nicalis lançou uma atualização para PC que removeu os arquivos de música gerada.",
+     "inicio": 92.37,
+     "fim": 97.95,
+     "palavras": [
+      {
+       "texto": "Pouco",
+       "inicio": 92.37,
+       "fim": 92.56
+      },
+      {
+       "texto": "depois,",
+       "inicio": 92.56,
+       "fim": 93.04
+      },
+      {
+       "texto": "a",
+       "inicio": 93.04,
+       "fim": 93.2
+      },
+      {
+       "texto": "Nicalis",
+       "inicio": 93.2,
+       "fim": 93.68
+      },
+      {
+       "texto": "lançou",
+       "inicio": 93.84,
+       "fim": 94.24
+      },
+      {
+       "texto": "uma",
+       "inicio": 94.24,
+       "fim": 94.32
+      },
+      {
+       "texto": "atualização",
+       "inicio": 94.32,
+       "fim": 94.88
+      },
+      {
+       "texto": "para",
+       "inicio": 94.88,
+       "fim": 95.04
+      },
+      {
+       "texto": "PC",
+       "inicio": 95.12,
+       "fim": 95.6
+      },
+      {
+       "texto": "que",
+       "inicio": 95.68,
+       "fim": 95.84
+      },
+      {
+       "texto": "removeu",
+       "inicio": 95.84,
+       "fim": 96.48
+      },
+      {
+       "texto": "os",
+       "inicio": 96.48,
+       "fim": 96.56
+      },
+      {
+       "texto": "arquivos",
+       "inicio": 96.56,
+       "fim": 97.04
+      },
+      {
+       "texto": "de",
+       "inicio": 97.04,
+       "fim": 97.12
+      },
+      {
+       "texto": "música",
+       "inicio": 97.12,
+       "fim": 97.531
+      },
+      {
+       "texto": "gerada.",
+       "inicio": 97.531,
+       "fim": 97.95
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "texto": "A correção também incluía outros ajustes, mas a polêmica já tinha tomado conta da comunidade.",
+     "inicio": 98.19,
+     "fim": 103.82,
+     "palavras": [
+      {
+       "texto": "A",
+       "inicio": 98.19,
+       "fim": 98.24
+      },
+      {
+       "texto": "correção",
+       "inicio": 98.24,
+       "fim": 98.8
+      },
+      {
+       "texto": "também",
+       "inicio": 98.8,
+       "fim": 99.12
+      },
+      {
+       "texto": "incluía",
+       "inicio": 99.12,
+       "fim": 99.6
+      },
+      {
+       "texto": "outros",
+       "inicio": 99.6,
+       "fim": 100.0
+      },
+      {
+       "texto": "ajustes,",
+       "inicio": 100.0,
+       "fim": 100.72
+      },
+      {
+       "texto": "mas",
+       "inicio": 100.72,
+       "fim": 100.96
+      },
+      {
+       "texto": "a",
+       "inicio": 100.96,
+       "fim": 101.04
+      },
+      {
+       "texto": "polêmica",
+       "inicio": 101.04,
+       "fim": 101.68
+      },
+      {
+       "texto": "já",
+       "inicio": 101.68,
+       "fim": 101.92
+      },
+      {
+       "texto": "tinha",
+       "inicio": 101.92,
+       "fim": 102.08
+      },
+      {
+       "texto": "tomado",
+       "inicio": 102.16,
+       "fim": 102.64
+      },
+      {
+       "texto": "conta",
+       "inicio": 102.64,
+       "fim": 102.96
+      },
+      {
+       "texto": "da",
+       "inicio": 102.96,
+       "fim": 103.2
+      },
+      {
+       "texto": "comunidade.",
+       "inicio": 103.2,
+       "fim": 103.82
+      }
+     ]
+    }
+   ],
+   "inicio": 92.37,
+   "fim": 104.1
+  },
+  {
+   "id": "pergunta",
+   "emocao": "mistério",
+   "frases": [
+    {
+     "id": "q1",
+     "texto": "E até hoje, uma pergunta continua sem resposta.",
+     "inicio": 104.1,
+     "fim": 107.12,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 104.1,
+       "fim": 104.16
+      },
+      {
+       "texto": "até",
+       "inicio": 104.16,
+       "fim": 104.48
+      },
+      {
+       "texto": "hoje,",
+       "inicio": 104.48,
+       "fim": 104.72
+      },
+      {
+       "texto": "uma",
+       "inicio": 104.88,
+       "fim": 105.2
+      },
+      {
+       "texto": "pergunta",
+       "inicio": 105.2,
+       "fim": 105.68
+      },
+      {
+       "texto": "continua",
+       "inicio": 105.68,
+       "fim": 106.32
+      },
+      {
+       "texto": "sem",
+       "inicio": 106.32,
+       "fim": 106.56
+      },
+      {
+       "texto": "resposta.",
+       "inicio": 106.56,
+       "fim": 107.12
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "texto": "Quem colocou aquelas músicas no jogo?",
+     "inicio": 107.39,
+     "fim": 109.6,
+     "palavras": [
+      {
+       "texto": "Quem",
+       "inicio": 107.39,
+       "fim": 107.68
+      },
+      {
+       "texto": "colocou",
+       "inicio": 107.68,
+       "fim": 108.16
+      },
+      {
+       "texto": "aquelas",
+       "inicio": 108.16,
+       "fim": 108.48
+      },
+      {
+       "texto": "músicas",
+       "inicio": 108.48,
+       "fim": 108.96
+      },
+      {
+       "texto": "no",
+       "inicio": 108.96,
+       "fim": 109.12
+      },
+      {
+       "texto": "jogo?",
+       "inicio": 109.12,
+       "fim": 109.6
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "texto": "E como elas chegaram até a versão final?",
+     "inicio": 109.69,
+     "fim": 112.16,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 109.69,
+       "fim": 109.84
+      },
+      {
+       "texto": "como",
+       "inicio": 109.84,
+       "fim": 110.08
+      },
+      {
+       "texto": "elas",
+       "inicio": 110.08,
+       "fim": 110.32
+      },
+      {
+       "texto": "chegaram",
+       "inicio": 110.32,
+       "fim": 110.88
+      },
+      {
+       "texto": "até",
+       "inicio": 110.88,
+       "fim": 111.12
+      },
+      {
+       "texto": "a",
+       "inicio": 111.12,
+       "fim": 111.28
+      },
+      {
+       "texto": "versão",
+       "inicio": 111.28,
+       "fim": 111.6
+      },
+      {
+       "texto": "final?",
+       "inicio": 111.6,
+       "fim": 112.16
+      }
+     ]
+    }
+   ],
+   "inicio": 104.1,
+   "fim": 112.3
+  },
+  {
+   "id": "final",
+   "emocao": "fechamento",
+   "frases": [
+    {
+     "id": "f1",
+     "texto": "Uma homenagem a GTA VI virou uma investigação sobre inteligência artificial.",
+     "inicio": 112.3,
+     "fim": 117.01,
+     "palavras": [
+      {
+       "texto": "Uma",
+       "inicio": 112.3,
+       "fim": 112.4
+      },
+      {
+       "texto": "homenagem",
+       "inicio": 112.4,
+       "fim": 112.96
+      },
+      {
+       "texto": "a",
+       "inicio": 112.96,
+       "fim": 113.12
+      },
+      {
+       "texto": "GTA",
+       "inicio": 113.12,
+       "fim": 113.6
+      },
+      {
+       "texto": "VI",
+       "inicio": 113.6,
+       "fim": 114.0
+      },
+      {
+       "texto": "virou",
+       "inicio": 114.0,
+       "fim": 114.4
+      },
+      {
+       "texto": "uma",
+       "inicio": 114.4,
+       "fim": 114.56
+      },
+      {
+       "texto": "investigação",
+       "inicio": 114.56,
+       "fim": 115.28
+      },
+      {
+       "texto": "sobre",
+       "inicio": 115.28,
+       "fim": 115.6
+      },
+      {
+       "texto": "inteligência",
+       "inicio": 115.6,
+       "fim": 116.4
+      },
+      {
+       "texto": "artificial.",
+       "inicio": 116.4,
+       "fim": 117.01
+      }
+     ]
+    },
+    {
+     "id": "f2",
+     "texto": "E, dessa vez, o segredo não estava escondido no mapa,",
+     "inicio": 117.24,
+     "fim": 120.35,
+     "palavras": [
+      {
+       "texto": "E,",
+       "inicio": 117.24,
+       "fim": 117.36
+      },
+      {
+       "texto": "dessa",
+       "inicio": 117.36,
+       "fim": 117.68
+      },
+      {
+       "texto": "vez,",
+       "inicio": 117.68,
+       "fim": 117.84
+      },
+      {
+       "texto": "o",
+       "inicio": 118.0,
+       "fim": 118.16
+      },
+      {
+       "texto": "segredo",
+       "inicio": 118.16,
+       "fim": 118.8
+      },
+      {
+       "texto": "não",
+       "inicio": 118.8,
+       "fim": 119.04
+      },
+      {
+       "texto": "estava",
+       "inicio": 119.04,
+       "fim": 119.36
+      },
+      {
+       "texto": "escondido",
+       "inicio": 119.36,
+       "fim": 119.92
+      },
+      {
+       "texto": "no",
+       "inicio": 119.92,
+       "fim": 120.0
+      },
+      {
+       "texto": "mapa,",
+       "inicio": 120.0,
+       "fim": 120.35
+      }
+     ]
+    },
+    {
+     "id": "f3",
+     "texto": "estava escondido nos próprios arquivos do jogo.",
+     "inicio": 120.6,
+     "fim": 123.48,
+     "palavras": [
+      {
+       "texto": "estava",
+       "inicio": 120.6,
+       "fim": 120.8
+      },
+      {
+       "texto": "escondido",
+       "inicio": 120.96,
+       "fim": 121.44
+      },
+      {
+       "texto": "nos",
+       "inicio": 121.6,
+       "fim": 121.84
+      },
+      {
+       "texto": "próprios",
+       "inicio": 121.84,
+       "fim": 122.4
+      },
+      {
+       "texto": "arquivos",
+       "inicio": 122.4,
+       "fim": 122.96
+      },
+      {
+       "texto": "do",
+       "inicio": 122.96,
+       "fim": 123.12
+      },
+      {
+       "texto": "jogo.",
+       "inicio": 123.12,
+       "fim": 123.48
+      }
+     ]
+    }
+   ],
+   "inicio": 112.3,
+   "fim": 123.7159
+  }
+ ]
+}

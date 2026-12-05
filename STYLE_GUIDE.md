@@ -7,6 +7,7 @@ curtos de tecnologia), tirado do código dos dois episódios já produzidos:
 |---|---|---|---|
 | GTA 6 no PC: a corrida contra a Rockstar | `LPV-GTA6-PC` | `src/compositions/Gta6Pc/` | `productions/lpv-gta6-pc/` |
 | GTA VI no PC: a corrida do PortWatch VI | `LPV-GTA6-PortWatch` | `src/compositions/Gta6PortWatch/` | `productions/lpv-gta6-portwatch/` |
+| Isaac, GTA VI e as músicas do Suno | `LPV-Isaac-Suno` | `src/compositions/IsaacSuno/` | `productions/lpv-isaac-suno/` |
 
 **Leia este guia antes de começar qualquer novo vídeo do LPV.** Ele complementa
 `docs/DIRECAO_VISUAL.md` (direção geral do estúdio). Os valores (cores, tamanhos,
@@ -292,6 +293,21 @@ Importe de `../Gta6Pc/...`. O PortWatch faz isso; não duplique `kit.tsx`.
 | `GpuCard` | placa de vídeo genérica |
 | `TestLog` | log rolando, genérico |
 | `pct` | número em pt-BR com vírgula |
+
+**Peças do episódio Isaac × Suno (`IsaacSuno/parts.tsx`):**
+
+| Componente | Uso |
+|---|---|
+| `GameRoom` | tela de jogo ilustrada (sala vista de cima, rótulo ILUSTRAÇÃO), com `neon` para tema de corrida |
+| `FileTree` | árvore de arquivos com item destacado (`hot`) e aviso "nomes ilustrativos" |
+| `Waveform` | forma de onda que toca, com `glitch` |
+| `MetaInspector` | metadados ilustrados com valores ocultos e uma linha destacada |
+| `Magnifier`, `Person`, `ThumbDown`, `Bubble` | lupa, pessoa genérica, avaliação negativa, balão de comentário sem texto |
+| `StorePage` | página de loja ilustrada com campo tracejado "faltando" |
+| `DropChart` | curva em queda sem eixos nem números |
+| `SpeakerCard`, `StatusRow` | quem falou (silhueta genérica, nome digitado) e status girando/anunciado |
+| `TrackRow`, `NoteItem`, `PatchBar` | faixa removida, item de notas com check, barra de atualização |
+| `DateTile`, `Stars`, `NeonMap` | data grande, estrelas genéricas, mapa neon genérico |
 
 **Globais por episódio** (`global.tsx` de cada pasta: copie e ajuste):
 

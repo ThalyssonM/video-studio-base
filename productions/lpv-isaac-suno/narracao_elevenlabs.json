@@ -1,0 +1,158 @@
+{
+ "titulo": "LPV · Isaac, GTA VI e as músicas do Suno",
+ "fonte": "ElevenLabs · voz Victor Pinho (Jovial and Energetic) · arquivo fornecido pelo canal, usado inteiro e sem alteração · texto transcrito do próprio áudio",
+ "cenas": [
+  {
+   "id": "abertura",
+   "emocao": "curioso",
+   "frases": [
+    {
+     "id": "a1",
+     "texto": "Uma atualização de The Binding of Isaac tinha tudo pra ser só uma homenagem a GTA VI,"
+    },
+    {
+     "id": "a2",
+     "texto": "mas acabou virando uma das polêmicas mais inesperadas dos games."
+    },
+    {
+     "id": "a3",
+     "texto": "E o motivo estava escondido dentro dos arquivos do jogo."
+    }
+   ]
+  },
+  {
+   "id": "atualizacao",
+   "emocao": "animado",
+   "frases": [
+    {
+     "id": "u1",
+     "texto": "Em novembro de 2026, The Binding of Isaac: Repentance+ recebeu uma atualização especial com uma corrida temática de GTA VI."
+    },
+    {
+     "id": "u2",
+     "texto": "O modo colocava os jogadores em uma espécie de desafio criminal, inspirado no universo de Grand Theft Auto."
+    }
+   ]
+  },
+  {
+   "id": "metadados",
+   "emocao": "revelação",
+   "frases": [
+    {
+     "id": "m1",
+     "texto": "Só que alguns jogadores resolveram investigar a música dessa atualização."
+    },
+    {
+     "id": "m2",
+     "texto": "E foi aí que encontraram algo estranho."
+    },
+    {
+     "id": "m3",
+     "texto": "Nos arquivos de áudio, havia metadados que apontavam para o Suno, uma ferramenta de inteligência artificial capaz de gerar músicas."
+    },
+    {
+     "id": "m4",
+     "texto": "E não era apenas uma suspeita baseada em como as músicas soavam."
+    },
+    {
+     "id": "m5",
+     "texto": "Os arquivos continham informações associadas ao próprio serviço."
+    }
+   ]
+  },
+  {
+   "id": "reacao",
+   "emocao": "tenso",
+   "frases": [
+    {
+     "id": "r1",
+     "texto": "A descoberta rapidamente se espalhou pela comunidade."
+    },
+    {
+     "id": "r2",
+     "texto": "A reação foi imediata."
+    },
+    {
+     "id": "r3",
+     "texto": "Muitos jogadores criticaram o uso de música gerada por inteligência artificial, principalmente porque isso não tinha sido claramente informado na página do conteúdo na Steam."
+    },
+    {
+     "id": "r4",
+     "texto": "E as avaliações começaram a despencar."
+    }
+   ]
+  },
+  {
+   "id": "criador",
+   "emocao": "surpresa",
+   "frases": [
+    {
+     "id": "e1",
+     "texto": "Mas a situação ficou ainda mais estranha quando o próprio criador de The Binding of Isaac se pronunciou."
+    },
+    {
+     "id": "e2",
+     "texto": "Edmund McMillen afirmou que não fazia ideia de que a corrida diária incluía música gerada por IA."
+    },
+    {
+     "id": "e3",
+     "texto": "Ele disse que estava investigando como aquilo aconteceu e que as músicas seriam removidas."
+    },
+    {
+     "id": "e4",
+     "texto": "Ou seja, até o criador do jogo dizia não saber como aquelas faixas tinham sido incluídas."
+    }
+   ]
+  },
+  {
+   "id": "remocao",
+   "emocao": "neutro",
+   "frases": [
+    {
+     "id": "p1",
+     "texto": "Pouco depois, a Nicalis lançou uma atualização para PC que removeu os arquivos de música gerada."
+    },
+    {
+     "id": "p2",
+     "texto": "A correção também incluía outros ajustes, mas a polêmica já tinha tomado conta da comunidade."
+    }
+   ]
+  },
+  {
+   "id": "pergunta",
+   "emocao": "mistério",
+   "frases": [
+    {
+     "id": "q1",
+     "texto": "E até hoje, uma pergunta continua sem resposta."
+    },
+    {
+     "id": "q2",
+     "texto": "Quem colocou aquelas músicas no jogo?"
+    },
+    {
+     "id": "q3",
+     "texto": "E como elas chegaram até a versão final?"
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "emocao": "fechamento",
+   "frases": [
+    {
+     "id": "f1",
+     "texto": "Uma homenagem a GTA VI virou uma investigação sobre inteligência artificial."
+    },
+    {
+     "id": "f2",
+     "texto": "E, dessa vez, o segredo não estava escondido no mapa,"
+    },
+    {
+     "id": "f3",
+     "texto": "estava escondido nos próprios arquivos do jogo."
+    }
+   ]
+  }
+ ]
+}

@@ -43,6 +43,11 @@ export const validateProduction = (p: Production, slug: string): void => {
       throw new Error(`${where}: segmento "${role}" sem "text".`);
     if (!segment.visual?.type)
       throw new Error(`${where}: segmento "${role}" sem "visual.type".`);
+    if (segment.words && segment.words.length !== words(segment.text).length) {
+      throw new Error(
+        `${where}: segmento "${role}" tem ${segment.words.length} tempos em "words" para ${words(segment.text).length} palavras.`,
+      );
+    }
   }
 };
 
@@ -112,6 +117,7 @@ export const buildScript = (
             phrase: segment.text,
             phraseSeconds: Math.min(speech, duration),
             stepTotal,
+            wordStarts: segment.words?.map(([start]) => start),
           }
         : {}),
     } as SceneSpec);
@@ -133,6 +139,13 @@ export const buildScript = (
         volume: 0.6,
       });
     }
+    for (const fx of segment.effects ?? []) {
+      soundEffects.push({
+        src: fx.src,
+        atSeconds: startSeconds + fx.atSeconds,
+        volume: fx.volume ?? 0.6,
+      });
+    }
     startSeconds += duration;
   }
 
@@ -142,11 +155,14 @@ export const buildScript = (
     captions,
     soundEffects,
     music: p.music,
+    narration: p.narration,
     showSafeZones: p.showSafeZones ?? false,
   };
 };
 
 const speechSeconds = (s: Segment, narration: Record<string, number>) =>
-  s.narration && narration[s.narration] !== undefined
-    ? narration[s.narration]
-    : estimateSpeechSeconds(s.text);
+  s.words?.length
+    ? s.words[s.words.length - 1][1]
+    : s.narration && narration[s.narration] !== undefined
+      ? narration[s.narration]
+      : estimateSpeechSeconds(s.text);

@@ -25,6 +25,10 @@ const palette = {
   orange: "#F26A2E", // destaque principal da marca
   orangeSoft: "rgba(242, 106, 46, 0.18)",
   green: "#2BAA5E", // sucesso, checks, números positivos
+  red: "#E5484D", // contraste negativo pontual (erro, nota baixa)
+  gold: "#F2B544", // troféus, envelope de premiação
+  goldDeep: "#A8681C", // sombra do dourado
+  goldLight: "#FFE7A3", // brilho do dourado
 
   // Texto sobre o fundo escuro
   text: "#F5F5F0", // palavra atual / texto principal
@@ -116,6 +120,25 @@ export const THEME = {
   shadows: {
     window: "0 30px 80px rgba(0, 0, 0, 0.55)",
     soft: "0 12px 32px rgba(0, 0, 0, 0.35)",
+  },
+
+  /** Palco (demonstrações cinematográficas dentro da janela). */
+  stage: {
+    background: "#07060A",
+    floor: "#15110D",
+    spotlight: "rgba(255, 236, 200, 0.16)",
+    vignette: "rgba(0, 0, 0, 0.75)",
+    sea: "#0E3B4A",
+    land: "#C9A86A",
+    jungle: "#2F7A4B",
+    /** Tamanho de números de impacto e textos grandes, em px. */
+    bigNumber: 300,
+    bigText: 96,
+    chip: 34,
+    /** Aproximação lenta da câmera ao longo da cena (escala final). */
+    cameraZoom: 1.06,
+    /** Aproximação forte (troféu solitário). */
+    cameraPush: 1.35,
   },
 
   /** Parâmetros de movimento compartilhados. */

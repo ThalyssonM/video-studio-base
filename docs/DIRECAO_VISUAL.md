@@ -29,12 +29,16 @@ Tema **escuro** é a identidade principal e o único implementado.
 | Terminal na janela | `terminal` / `terminalText` | `#110D0A` / `#EDE9E2` |
 | **Destaque da marca** | `orange` | `#F26A2E` |
 | Sucesso / positivo | `green` | `#2BAA5E` |
+| Contraste negativo pontual | `red` | `#E5484D` |
+| Troféus / premiação | `gold`, `goldDeep`, `goldLight` | dourado |
 | Palavra atual | `text` | `#F5F5F0` |
 | Palavras já faladas | `textSpoken` | `#6B6B66` |
 | Séries de gráfico | `chart[]` | laranja primeiro, depois azul, verde, roxo… |
 
-Regras: laranja é o único destaque; verde só para sucesso/resultado; no máximo
-uma cor de destaque por elemento.
+Regras: laranja é o único destaque; verde só para sucesso/resultado; vermelho só para
+contrastes negativos importantes (nota baixa, erro); no máximo uma cor de destaque por elemento.
+Demonstrações de "palco" (`src/components/stage/`) usam fundo escuro dentro da janela, com
+refletor, aproximação lenta da câmera e parallax (tokens em `THEME.stage`).
 
 ## Tipografia
 

@@ -8,33 +8,37 @@ type Props = {
   children: React.ReactNode;
 };
 
-/** Ícone do canal: rosto do robô simplificado. */
-const ChannelIcon: React.FC = () => (
-  <div
-    style={{
-      width: 36,
-      height: 36,
-      borderRadius: 10,
-      backgroundColor: THEME.colors.robotBody,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 6,
-    }}
-  >
-    {[0, 1].map((i) => (
-      <div
-        key={i}
-        style={{
-          width: 7,
-          height: 13,
-          borderRadius: 4,
-          backgroundColor: THEME.colors.robotGlow,
-        }}
-      />
-    ))}
-  </div>
-);
+/** Ícone do canal: rosto do robô simplificado. `size` em px (padrão 36). */
+export const ChannelIcon: React.FC<{ size?: number }> = ({ size = 36 }) => {
+  const k = size / 36;
+  return (
+    <div
+      style={{
+        width: size,
+        height: size,
+        borderRadius: 10 * k,
+        backgroundColor: THEME.colors.robotBody,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 6 * k,
+        flexShrink: 0,
+      }}
+    >
+      {[0, 1].map((i) => (
+        <div
+          key={i}
+          style={{
+            width: 7 * k,
+            height: 13 * k,
+            borderRadius: 4 * k,
+            backgroundColor: THEME.colors.robotGlow,
+          }}
+        />
+      ))}
+    </div>
+  );
+};
 
 /** Janela de demonstração com cabeçalho próprio do canal; entra e "respira". */
 export const AppWindow: React.FC<Props> = ({ title, children }) => {

@@ -43,6 +43,9 @@ export const PresenterExplainer: React.FC<Props> = ({
           text={scene.phrase}
           speechFrames={speechFrames}
           keywords={scene.keywords}
+          wordStartFrames={scene.wordStarts?.map((s) =>
+            secondsToFrames(s, fps),
+          )}
         />
       ) : null}
       {scene.step ? (

@@ -67,6 +67,26 @@ Demonstrações (`demo.kind`): `terminal` (`lines[]` com `ok`/`comment`), `promp
 Cenas `explainer` não geram legenda separada: a frase principal já mostra a fala.
 Exemplo: `productions/whisper-na-pratica/production.json`.
 
+Demonstrações de palco (quadros escuros e cinematográficos dentro da janela; tempos em
+segundos desde o início da cena, para sincronizar com palavras da fala): `trophy`
+(`mode`: `drop` | `alone` | `verdict`), `count` (número gigante), `nominees` (lista com
+destaque e controle lacrado), `mystery` (número escondido), `calendar`, `delays`
+(adiamentos riscados), `envelope`, `map` (mapa genérico + cronômetro), `quote` (declaração
+atribuída), `score` (nota + balança) e `versus` (tela dividida). Tipos em `src/types/script.ts`.
+Exemplo: `productions/gta6-indicacoes-tga/production.json`.
+
+### Narração única com tempos por palavra
+
+Para usar um arquivo de narração inteiro (ex.: ElevenLabs) sem cortes nem aceleração:
+
+- `"narration": { "src": "productions/<slug>/narracao.mp3" }` no nível da produção;
+- em cada segmento, `durationInSeconds` (somados, cobrem a narração inteira; o render falha se
+  o vídeo for mais curto que o áudio) e `words`: `[início, fim]` de cada palavra de `text`, em
+  segundos desde o início da cena (de uma transcrição). A frase cinética e o robô seguem esses
+  tempos;
+- `effects`: `[{ "src": "sfx/impact.wav", "atSeconds": 2.0, "volume": 0.3 }]` toca efeitos em
+  instantes da cena (sfx disponíveis: `pop`, `whoosh`, `impact`).
+
 Cada **segmento** vira uma cena:
 
 ```jsonc

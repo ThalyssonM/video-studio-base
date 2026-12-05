@@ -89,6 +89,107 @@ export type DemoContent =
       /** Destaque exibido no canto (ex.: "+40%"). */
       highlight?: string;
       unit?: string;
+    }
+  | StageDemo;
+
+/** Tom de destaque dos elementos de palco (laranja = marca). */
+export type StageTone = "orange" | "green" | "red" | "neutral";
+
+/** Texto curto que entra em um instante da cena (segundos desde o início da cena). */
+export type TimedChip = { text: string; at: number; tone?: StageTone };
+
+/**
+ * Demonstrações "de palco": quadros escuros e cinematográficos dentro da janela.
+ * Todos os tempos (`at`, `...At`) são em segundos desde o início da cena,
+ * para sincronizar com palavras da narração.
+ */
+export type StageDemo =
+  | {
+      kind: "trophy";
+      /** drop: cai com impacto · alone: pequeno e solitário · verdict: gira dividido. */
+      mode: "drop" | "alone" | "verdict";
+      /** Momento do impacto (drop). */
+      impactAt?: number;
+      /** Texto grande sobre o palco. */
+      text?: string;
+      textAt?: number;
+      /** Número grande com impacto (alone). */
+      number?: string;
+      numberAt?: number;
+      chips?: TimedChip[];
+      /** verdict: rótulos dos dois lados (positivo e negativo). */
+      yes?: { text: string; at: number };
+      no?: { text: string; at: number };
+      /** Cartão de encerramento com a marca do canal. */
+      endCardAt?: number;
+    }
+  | {
+      kind: "count";
+      value: string;
+      at: number;
+      label?: string;
+      chips?: TimedChip[];
+    }
+  | {
+      kind: "nominees";
+      category: string;
+      items: string[];
+      /** Índice do item destacado. */
+      highlight: number;
+      highlightNote?: string;
+      date?: { text: string; at: number };
+      /** Controle lacrado entra neste instante. */
+      sealed?: { text: string; at: number };
+    }
+  | { kind: "mystery"; label: string; at: number }
+  | {
+      kind: "calendar";
+      month: string;
+      daysInMonth: number;
+      /** Dia da semana do dia 1 (0 = domingo). */
+      firstWeekday: number;
+      marks: { day: number; label: string; tone: StageTone; at: number }[];
+      /** Destaque entre duas datas (ex.: "1 dia de folga"). */
+      gap?: { text: string; at: number };
+      clock?: { text: string; at: number };
+    }
+  | {
+      kind: "delays";
+      steps: { label: string; ok: boolean; at: number }[];
+      /** Possibilidade descartada, em tracejado. */
+      ghost?: { label: string; at: number };
+    }
+  | {
+      kind: "envelope";
+      label: string;
+      grabAt: number;
+      stamp?: { text: string; at: number };
+    }
+  | { kind: "map"; timerAt: number; label?: string }
+  | {
+      kind: "quote";
+      author: string;
+      role: string;
+      quote: string;
+      source: string;
+      stamp?: { text: string; at: number };
+    }
+  | {
+      kind: "score";
+      value: number;
+      at: number;
+      label: string;
+      chips?: TimedChip[];
+      /** Balança que pende para o lado indicado. */
+      scale: { yes: string; no: string; at: number };
+    }
+  | {
+      kind: "versus";
+      left: { value: string; label: string };
+      right: { value: string; label: string };
+      /** "?" se desfaz e o valor da direita cai. */
+      revealAt: number;
+      chips?: TimedChip[];
     };
 
 /**
@@ -112,6 +213,11 @@ export type ExplainerSceneSpec = SceneBase & {
   phraseSeconds?: number;
   /** Total de etapas do vídeo (preenchido automaticamente). */
   stepTotal?: number;
+  /**
+   * Início de cada palavra da frase, em segundos desde o início da cena
+   * (sincronismo exato com a narração). Sem isso, o tempo é proporcional.
+   */
+  wordStarts?: number[];
 };
 
 export type SceneSpec =

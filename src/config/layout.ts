@@ -39,6 +39,11 @@ export const LAYOUT = {
     headerHeight: 64,
     padding: 40,
   },
+  /** Área interna da janela (abaixo da barra de título), usada pelo palco. */
+  stage: {
+    width: 840,
+    height: 1150 - 580 - 64,
+  },
   floating: { top: 1150, bottom: 1360 },
   presenter: { top: 1360, bottom: VIDEO.height, width: 620 },
 } as const;

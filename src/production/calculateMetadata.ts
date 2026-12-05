@@ -38,8 +38,18 @@ export const calculateProductionMetadata: CalculateMetadataFunction<
   }
   const script = buildScript(props.production, narrationSeconds);
   validateScript(script);
+  const durationInFrames = buildTimeline(script, VIDEO.fps).durationInFrames;
+  // A narração única nunca pode ser cortada pelo fim do vídeo.
+  if (props.production.narration) {
+    const total = await getAudioSeconds(props.production.narration.src);
+    if (durationInFrames / VIDEO.fps < total) {
+      throw new Error(
+        `A narração dura ${total.toFixed(2)}s, mas as cenas somam ${(durationInFrames / VIDEO.fps).toFixed(2)}s.`,
+      );
+    }
+  }
   return {
-    durationInFrames: buildTimeline(script, VIDEO.fps).durationInFrames,
+    durationInFrames,
     props: { ...props, script },
   };
 };

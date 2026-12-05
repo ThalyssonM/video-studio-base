@@ -43,6 +43,14 @@ export const validateProduction = (p: Production, slug: string): void => {
       throw new Error(`${where}: segmento "${role}" sem "text".`);
     if (!segment.visual?.type)
       throw new Error(`${where}: segmento "${role}" sem "visual.type".`);
+    if (
+      segment.wordTimings &&
+      segment.wordTimings.length !== words(segment.text).length
+    ) {
+      throw new Error(
+        `${where}: segmento "${role}" tem ${segment.wordTimings.length} tempos em "wordTimings" para ${words(segment.text).length} palavras.`,
+      );
+    }
   }
 };
 
@@ -111,6 +119,7 @@ export const buildScript = (
         ? {
             phrase: segment.text,
             phraseSeconds: Math.min(speech, duration),
+            phraseWordStarts: segment.wordTimings,
             stepTotal,
           }
         : {}),
@@ -140,7 +149,7 @@ export const buildScript = (
     title: p.title,
     scenes,
     captions,
-    soundEffects,
+    soundEffects: [...soundEffects, ...(p.soundEffects ?? [])],
     music: p.music,
     showSafeZones: p.showSafeZones ?? false,
   };

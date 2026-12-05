@@ -89,6 +89,196 @@ export type DemoContent =
       /** Destaque exibido no canto (ex.: "+40%"). */
       highlight?: string;
       unit?: string;
+    }
+  | RivalryDemo;
+
+/** Lado de uma rivalidade: "a" usa `rivalA` (verde), "b" usa `rivalB` (vermelho). */
+export type RivalSide = "a" | "b";
+
+/**
+ * Demonstrações de rivalidade e avaliações (placares, notas, perfis,
+ * ilustrações). Todos os campos `...At` são instantes em segundos desde o
+ * início da cena, usados para sincronizar o conteúdo com a narração.
+ */
+export type RivalryDemo =
+  | {
+      kind: "versus";
+      left: string;
+      leftAt: number;
+      right: string;
+      rightAt: number;
+      title: string;
+      titleAt: number;
+      /** Medidor que enche dos dois lados (ex.: "vergonha"). */
+      meterLabel?: string;
+      meterAt?: number;
+    }
+  | {
+      kind: "scoreboard";
+      label: string;
+      rows: {
+        name: string;
+        detail?: string;
+        score: number;
+        side: RivalSide;
+        at: number;
+      }[];
+      /** Pulso nas notas (ex.: quando a nota é repetida na fala). */
+      pulseAt?: number;
+      tieLabel?: string;
+      tieAt?: number;
+      note?: string;
+      noteAt?: number;
+    }
+  | {
+      kind: "scoreDrop";
+      label: string;
+      game: string;
+      value: number;
+      max: number;
+      dropAt: number;
+      punchAt?: number;
+      caption?: string;
+      captionAt?: number;
+    }
+  | {
+      kind: "profile";
+      /** Rótulo genérico do perfil (nunca um nome de usuário real). */
+      user: string;
+      countAt: number;
+      reviews: { game: string; score: number; at: number }[];
+      emptyLabel: string;
+      emptyAt: number;
+      flagLabel: string;
+      flagAt: number;
+    }
+  | {
+      kind: "mission";
+      question: string;
+      verdict: string;
+      verdictAt: number;
+      /** O caso é descartado (cartão sai de cena). */
+      ignoreAt: number;
+      waitLabel: string;
+      /** Contador da espera (ex.: 13) e unidade (ex.: "anos"). */
+      waitCount: number;
+      waitUnit: string;
+      waitAt: number;
+      waitEndAt: number;
+      title: string;
+      titleAt: number;
+      steps: { text: string; at: number }[];
+    }
+  | {
+      kind: "collateral";
+      label: string;
+      rows: {
+        name: string;
+        detail?: string;
+        at: number;
+        /** Momento em que a barra da nota despenca. */
+        hitAt: number;
+        tag?: string;
+        tagAt?: number;
+        /** Reação de confusão (vítima sem relação com a briga). */
+        confused?: boolean;
+      }[];
+      /** Intervalo da "chuva" de notas zero. */
+      rainFrom: number;
+      rainTo: number;
+    }
+  | {
+      kind: "flute";
+      waitLabel: string;
+      /** Valor em destaque da espera (ex.: "10+ anos"). */
+      waitValue: string;
+      waitAt: number;
+      enemyAt: number;
+      fluteAt: number;
+      label: string;
+      labelAt: number;
+    }
+  | {
+      kind: "masterpiece";
+      subject: string;
+      subjectSide: RivalSide;
+      subjectAt: number;
+      /** Momento do "não sai rindo": o rótulo treme. */
+      warnAt: number;
+      title: string;
+      starsAt: number;
+      counterLabel: string;
+      counterTo: number;
+      counterAt: number;
+      counterEndAt: number;
+    }
+  | {
+      kind: "remaster";
+      leftLabel: string;
+      rightLabel: string;
+      templeLabel: string;
+      at: number;
+      shadowLabel: string;
+      shadowAt: number;
+      reviews: number[];
+      reviewsAt: number;
+      stamp: string;
+      stampAt: number;
+    }
+  | {
+      kind: "fps";
+      title: string;
+      at: number;
+      tag: string;
+      tagAt: number;
+      fps: number;
+      fpsAt: number;
+      caption: string;
+    }
+  | {
+      kind: "flowers";
+      review: string;
+      reviewAt: number;
+      bouquetAt: number;
+      /** Buquê em destaque, ampliado. */
+      zoomAt: number;
+      heistLabel: string;
+      heistAt: number;
+      punchLabel: string;
+      punchAt: number;
+    }
+  | {
+      kind: "warboard";
+      label: string;
+      sides: {
+        name: string;
+        line: string;
+        score: number;
+        side: RivalSide;
+        at: number;
+      }[];
+      middle: { name: string; line: string; at: number };
+    }
+  | {
+      kind: "verdict";
+      label: string;
+      critics: { name: string; score: number; side: RivalSide }[];
+      criticAt: number;
+      dropAt: number;
+      title: string;
+      titleAt: number;
+      answer: string;
+      answerAt: number;
+    }
+  | {
+      kind: "poll";
+      question: string;
+      questionAt: number;
+      choice: string;
+      choiceAt: number;
+      options: { label: string; side: RivalSide; at: number }[];
+      brand: string;
+      brandAt: number;
     };
 
 /**
@@ -110,6 +300,12 @@ export type ExplainerSceneSpec = SceneBase & {
   phrase?: string;
   /** Duração da fala, em segundos (preenchida automaticamente). */
   phraseSeconds?: number;
+  /**
+   * Início de cada palavra da frase, em segundos desde o início da cena
+   * (preenchido a partir de `wordTimings` do segmento). Sem ele, as palavras
+   * avançam proporcionalmente ao tamanho.
+   */
+  phraseWordStarts?: number[];
   /** Total de etapas do vídeo (preenchido automaticamente). */
   stepTotal?: number;
 };

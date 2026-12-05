@@ -25,6 +25,16 @@ const palette = {
   orange: "#F26A2E", // destaque principal da marca
   orangeSoft: "rgba(242, 106, 46, 0.18)",
   green: "#2BAA5E", // sucesso, checks, números positivos
+  red: "#E5484D", // queda, alerta, números negativos
+  amber: "#EAB308", // notas medianas
+  redSoft: "rgba(229, 72, 77, 0.18)",
+  greenSoft: "rgba(43, 170, 94, 0.18)",
+  // Rivalidade (vídeos "lado A vs lado B"): lado A verde, lado B vermelho
+  rivalA: "#2BAA5E",
+  rivalB: "#E5484D",
+  // Painel escuro dentro da janela (placares, interfaces de jogo)
+  stage: "#100D0A",
+  stageLine: "rgba(245, 245, 240, 0.07)",
 
   // Texto sobre o fundo escuro
   text: "#F5F5F0", // palavra atual / texto principal
@@ -36,6 +46,29 @@ const palette = {
   robotBodyLight: "#3D4048", // realce das formas arredondadas
   robotVisor: "#07090C", // tela do rosto
   robotGlow: "#FF8A4C", // olhos e antena (luz laranja)
+
+  // Ilustrações (personagens e objetos genéricos desenhados em SVG)
+  illustration: {
+    skin: "#F1C6A0",
+    hair: "#5A3A22",
+    wood: "#C98B4E",
+    woodDark: "#A86E37",
+    woodHole: "#7A4D22",
+    capDark: "#23854A",
+    vaultInner: "#2A2E34",
+    sky: "#1B2A44",
+    skyLight: "#2E4B73",
+    skyFlat: "#22324A",
+    metal: "#9AA0A8",
+    metalDark: "#5D636B",
+    water: "#3B82F6",
+    waterLight: "#7DB7FF",
+    stone: "#B9AE98",
+    stoneDark: "#7E745F",
+    petals: ["#F26A2E", "#E5484D", "#F7B7C5", "#EAB308"],
+    leaf: "#2BAA5E",
+    money: "#5BBF6A",
+  },
 
   // Gráficos: sequência para séries/cartões; laranja sempre primeiro
   chart: [
@@ -79,6 +112,9 @@ export const THEME = {
     windowBody: 40, // texto dentro da janela
     mono: 34, // código, listas de tarefas
     caption: 68,
+    impact: 76, // texto de impacto dentro da janela ("GUERRA DOS FÃS")
+    score: 128, // notas em destaque (99, 5,6)
+    label: 30, // rótulos de interface (cards, placares)
   },
 
   fontWeights: {
@@ -132,6 +168,13 @@ export const THEME = {
     floatPeriodSeconds: 3,
     /** Atraso entre itens em sequência, em frames. */
     staggerFrames: 6,
+    /** Aproximação lenta da câmera dentro do painel (escala final). */
+    stagePush: 1.05,
+    /** Deslocamento do grid de fundo (parallax), em px por segundo. */
+    parallaxSpeed: 18,
+    /** Tremor de impacto: amplitude (px) e duração (frames). */
+    shakeAmplitude: 10,
+    shakeFrames: 10,
   },
 } as const;
 

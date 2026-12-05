@@ -3,6 +3,7 @@ import { BarChart } from "./BarChart";
 import { Checklist } from "./Checklist";
 import { LineChart } from "./LineChart";
 import { PromptBubble } from "./PromptBubble";
+import { RivalryRenderer } from "./rivalry";
 import { Terminal } from "./Terminal";
 
 /** Seleciona o componente de demonstração pelo tipo de conteúdo. */
@@ -24,5 +25,7 @@ export const DemoRenderer: React.FC<{ demo: DemoContent }> = ({ demo }) => {
           unit={demo.unit}
         />
       );
+    default:
+      return <RivalryRenderer demo={demo} />;
   }
 };

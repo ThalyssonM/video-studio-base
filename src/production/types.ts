@@ -1,5 +1,6 @@
 import type {
   BulletsSceneSpec,
+  SoundEffect,
   ExplainerSceneSpec,
   MediaSceneSpec,
   MusicTrack,
@@ -11,7 +12,7 @@ type VisualOf<T> = Omit<T, "id" | "durationInSeconds" | "narration">;
 /** Campos do template explainer preenchidos automaticamente pelo roteiro. */
 type ExplainerVisual = Omit<
   VisualOf<ExplainerSceneSpec>,
-  "phrase" | "phraseSeconds" | "stepTotal"
+  "phrase" | "phraseSeconds" | "stepTotal" | "phraseWordStarts"
 >;
 
 /** Recurso visual de um segmento: um dos tipos de cena existentes. */
@@ -32,6 +33,11 @@ export type Segment = {
   narration?: string;
   /** Efeito sonoro tocado no início da cena (relativo a `public/`). */
   sfx?: string;
+  /**
+   * Início de cada palavra de `text`, em segundos desde o início do segmento
+   * (ex.: obtido de uma transcrição da narração). Sincroniza a frase karaokê.
+   */
+  wordTimings?: number[];
 };
 
 /** Conteúdo de `productions/<slug>/production.json`. */
@@ -45,6 +51,8 @@ export type Production = {
   body: Segment[];
   outro: Segment;
   music?: MusicTrack;
+  /** Efeitos sonoros em instantes exatos do vídeo (segundos desde o início). */
+  soundEffects?: SoundEffect[];
   /** Gerar legendas a partir do texto dos segmentos. Padrão: true. */
   captions?: boolean;
   /** Mostrar guias de zona segura (revisão). Padrão: false. */

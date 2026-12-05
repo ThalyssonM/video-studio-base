@@ -67,6 +67,19 @@ Demonstrações (`demo.kind`): `terminal` (`lines[]` com `ok`/`comment`), `promp
 Cenas `explainer` não geram legenda separada: a frase principal já mostra a fala.
 Exemplo: `productions/whisper-na-pratica/production.json`.
 
+Demonstrações de rivalidade/avaliações (`src/components/demo/rivalry/`, painel escuro com
+parallax, aproximação de câmera e tremor nos impactos): `versus`, `scoreboard`, `scoreDrop`,
+`profile`, `mission`, `collateral`, `flute`, `masterpiece`, `remaster`, `fps`, `flowers`,
+`warboard`, `verdict`, `poll`. Campos `...At` são segundos desde o início da cena, para
+sincronizar com a fala (tipos em `src/types/script.ts`, `RivalryDemo`). Lado `"a"` usa
+`rivalA` (verde) e lado `"b"` usa `rivalB` (vermelho). Exemplo: `productions/gta-vs-zelda/`.
+
+Sincronismo fino com uma narração única: fatie o áudio em pausas, um arquivo por segmento,
+com `durationInSeconds` igual à duração da fatia (em frames exatos) e `wordTimings` (início
+de cada palavra do `text`, em segundos desde o início do segmento) para a frase karaokê.
+Efeitos em instantes exatos: `"soundEffects": [{ "src", "atSeconds", "volume" }]` no nível
+da produção.
+
 Cada **segmento** vira uma cena:
 
 ```jsonc

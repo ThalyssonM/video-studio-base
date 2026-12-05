@@ -1,0 +1,683 @@
+{
+  "title": "Fãs de GTA × fãs de Zelda: a guerra das notas",
+  "topic": "Guerra de avaliações de usuários entre fãs de GTA 6 e de Zelda no Metacritic (narração ElevenLabs fornecida, intacta; tempos por palavra alinhados à narração)",
+  "hook": {
+    "text": "Os fãs de GTA declararam guerra ao Zelda. E sinceramente, os dois lados estão passando vergonha.",
+    "visual": {
+      "type": "explainer",
+      "windowTitle": "Rivalidade",
+      "keywords": ["guerra", "vergonha."],
+      "expression": "surprised",
+      "gesture": "point",
+      "demo": {
+        "kind": "versus",
+        "left": "GTA",
+        "leftAt": 0.05,
+        "right": "ZELDA",
+        "rightAt": 2.56,
+        "title": "GUERRA DOS FÃS",
+        "titleAt": 1.83,
+        "meterLabel": "vergonha",
+        "meterAt": 6.38
+      }
+    },
+    "narration": "productions/gta-vs-zelda/narracao/01.wav",
+    "durationInSeconds": 7.0,
+    "wordTimings": [
+      0.0, 0.243, 0.548, 0.791, 1.095, 1.826, 2.312, 2.556, 3.59, 3.743, 4.815,
+      4.999, 5.276, 5.598, 5.921, 6.381
+    ]
+  },
+  "body": [
+    {
+      "text": "Olha só, GTA 6 saiu com nota 99 da crítica. 99! Empatado com Ocarina of Time, que segurava o topo do Metacritic há 28 anos.",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Placar da crítica",
+        "keywords": ["99", "topo"],
+        "expression": "happy",
+        "gesture": "point",
+        "demo": {
+          "kind": "scoreboard",
+          "label": "Nota da crítica",
+          "rows": [
+            {
+              "name": "GTA 6",
+              "detail": "2026",
+              "score": 99,
+              "side": "a",
+              "at": 0.94
+            },
+            {
+              "name": "Ocarina of Time",
+              "detail": "1998",
+              "score": 99,
+              "side": "b",
+              "at": 6.63
+            }
+          ],
+          "pulseAt": 4.44,
+          "tieLabel": "EMPATE NO TOPO",
+          "tieAt": 6.15,
+          "note": "28 anos no topo",
+          "noteAt": 9.96
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/02.wav",
+      "durationInSeconds": 11.2,
+      "wordTimings": [
+        0.25, 0.491, 0.936, 1.32, 1.551, 2.012, 2.396, 2.858, 3.165, 3.473,
+        4.44, 6.003, 6.422, 6.632, 7.009, 7.177, 7.63, 7.895, 8.424, 8.582, 8.9,
+        9.111, 9.746, 9.958, 10.17
+      ]
+    },
+    {
+      "text": "Aí o público entrou, e a nota dos usuários despencou para 5,6. 5,6! Para o jogo mais esperado da história.",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Notas dos usuários",
+        "keywords": ["despencou", "5,6!"],
+        "expression": "surprised",
+        "gesture": "idle",
+        "demo": {
+          "kind": "scoreDrop",
+          "label": "Nota dos usuários",
+          "game": "GTA 6",
+          "value": 5.6,
+          "max": 10,
+          "dropAt": 3.52,
+          "punchAt": 5.34,
+          "caption": "o mais esperado da história",
+          "captionAt": 7.19
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/03.wav",
+      "durationInSeconds": 9.4667,
+      "wordTimings": [
+        0.147, 0.326, 0.46, 0.863, 1.6, 1.814, 2.027, 2.454, 2.81, 3.522, 4.306,
+        4.733, 5.34, 7.194, 7.474, 7.614, 7.894, 8.175, 8.642, 8.828
+      ]
+    },
+    {
+      "text": "E aí alguém achou umas contas curiosas, com exatamente duas avaliações: 0 para o GTA, 10 para o Zelda. Mais nada, nenhum outro jogo. Coincidência, né?",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Perfil de usuário",
+        "keywords": ["curiosas,", "coincidência,"],
+        "expression": "thinking",
+        "gesture": "idle",
+        "demo": {
+          "kind": "profile",
+          "user": "usuário anônimo",
+          "countAt": 3.87,
+          "reviews": [
+            {
+              "game": "GTA 6",
+              "score": 0,
+              "at": 5.39
+            },
+            {
+              "game": "Zelda",
+              "score": 10,
+              "at": 6.83
+            }
+          ],
+          "emptyLabel": "nenhum outro jogo",
+          "emptyAt": 7.94,
+          "flagLabel": "COINCIDÊNCIA?",
+          "flagAt": 10.05
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/04.wav",
+      "durationInSeconds": 11.1333,
+      "wordTimings": [
+        0.135, 0.285, 0.486, 0.888, 1.24, 1.541, 1.943, 2.71, 3.051, 3.87, 4.28,
+        5.386, 5.57, 5.936, 6.12, 6.829, 6.997, 7.248, 7.374, 7.943, 8.215,
+        8.717, 9.113, 9.459, 10.053, 10.673
+      ]
+    },
+    {
+      "text": "Agora, calma. Ninguém provou quem começou isso. Mas os fãs de GTA não quiseram saber. Esperaram 13 anos pelo jogo, e a primeira missão que fizeram foi entrar no Metacritic para dar zero no Zelda.",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Investigação",
+        "keywords": ["provou", "missão"],
+        "expression": "thinking",
+        "gesture": "point",
+        "demo": {
+          "kind": "mission",
+          "question": "Quem começou?",
+          "verdict": "SEM PROVAS",
+          "verdictAt": 1.68,
+          "ignoreAt": 4.86,
+          "waitLabel": "esperando o jogo",
+          "waitCount": 13,
+          "waitUnit": "anos",
+          "waitAt": 5.96,
+          "waitEndAt": 7.86,
+          "title": "MISSÃO 1",
+          "titleAt": 8.84,
+          "steps": [
+            {
+              "text": "Entrar no Metacritic",
+              "at": 10.04
+            },
+            {
+              "text": "Dar 0 no Zelda",
+              "at": 11.59
+            }
+          ]
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/05.wav",
+      "durationInSeconds": 12.5,
+      "wordTimings": [
+        0.149, 0.645, 1.207, 1.677, 2.094, 2.407, 2.876, 3.481, 3.728, 3.925,
+        4.172, 4.369, 4.616, 4.863, 5.357, 5.96, 6.614, 6.851, 7.208, 7.564,
+        8.127, 8.26, 8.393, 8.838, 9.193, 9.415, 9.815, 10.037, 10.393, 10.57,
+        11.104, 11.37, 11.592, 11.859, 12.037
+      ]
+    },
+    {
+      "text": "O remake, que tinha a maior nota de usuários da história do site, despencou. Os zeros foram parar até no Ocarina original, de 1998. E no SoulCalibur! SoulCalibur! Que nem estava na briga.",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Notas dos usuários",
+        "keywords": ["despencou.", "soulcalibur!"],
+        "expression": "surprised",
+        "gesture": "idle",
+        "demo": {
+          "kind": "collateral",
+          "label": "Nota dos usuários",
+          "rows": [
+            {
+              "name": "Ocarina of Time",
+              "detail": "remake",
+              "at": 0.1,
+              "hitAt": 3.66,
+              "tag": "maior nota do site",
+              "tagAt": 1.37
+            },
+            {
+              "name": "Ocarina of Time",
+              "detail": "original · 1998",
+              "at": 6.29,
+              "hitAt": 7.95
+            },
+            {
+              "name": "SoulCalibur",
+              "detail": "nem estava na briga",
+              "at": 9.69,
+              "hitAt": 10.6,
+              "tag": "???",
+              "tagAt": 12.75,
+              "confused": true
+            }
+          ],
+          "rainFrom": 4.82,
+          "rainTo": 12.75
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/06.wav",
+      "durationInSeconds": 13.2333,
+      "wordTimings": [
+        0.14, 0.28, 0.75, 0.957, 1.248, 1.372, 1.663, 1.912, 2.078, 2.493,
+        2.659, 3.074, 3.24, 3.66, 4.626, 4.822, 5.164, 5.507, 5.85, 6.095,
+        6.291, 6.731, 7.27, 7.949, 9.322, 9.479, 9.689, 10.599, 11.778, 11.998,
+        12.219, 12.572, 12.748
+      ]
+    },
+    {
+      "text": "Fã de GTA, sério, você esperou mais de uma década, e está gastando o seu tempo brigando com um menino de gorro verde tocando flauta?",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Prioridades",
+        "keywords": ["década,", "flauta?"],
+        "expression": "happy",
+        "gesture": "idle",
+        "demo": {
+          "kind": "flute",
+          "waitLabel": "esperando",
+          "waitValue": "10+ anos",
+          "waitAt": 1.69,
+          "enemyAt": 5.8,
+          "fluteAt": 6.86,
+          "label": "INIMIGO Nº 1?",
+          "labelAt": 7.62
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/07.wav",
+      "durationInSeconds": 7.7333,
+      "wordTimings": [
+        0.137, 0.338, 0.54, 1.013, 1.688, 1.969, 2.39, 2.67, 2.857, 3.091,
+        3.642, 3.764, 4.008, 4.415, 4.537, 4.741, 5.026, 5.433, 5.636, 5.799,
+        6.124, 6.287, 6.572, 6.857, 7.223
+      ]
+    },
+    {
+      "text": "Mas fã de Zelda, não sai rindo não. Vocês estão chamando de obra-prima um jogo que vocês já zeraram 10 vezes.",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Fã de Zelda",
+        "keywords": ["obra-prima", "10"],
+        "expression": "neutral",
+        "gesture": "point",
+        "demo": {
+          "kind": "masterpiece",
+          "subject": "fã de ZELDA",
+          "subjectSide": "b",
+          "subjectAt": 0.77,
+          "warnAt": 1.63,
+          "title": "obra-prima",
+          "starsAt": 3.86,
+          "counterLabel": "zerado",
+          "counterTo": 10,
+          "counterAt": 5.24,
+          "counterEndAt": 6.18
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/08.wav",
+      "durationInSeconds": 6.8667,
+      "wordTimings": [
+        0.173, 0.402, 0.584, 0.767, 1.183, 1.407, 1.631, 1.944, 2.473, 2.819,
+        3.165, 3.659, 3.857, 4.45, 4.648, 4.944, 5.191, 5.537, 5.735, 6.18,
+        6.378
+      ]
+    },
+    {
+      "text": "É o mesmo Templo da Água, só que agora com sombra bonita. E se aquelas contas com 0 e 10 forem de vocês, a vergonha é dobrada.",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Clássico × remake",
+        "keywords": ["templo", "dobrada."],
+        "expression": "happy",
+        "gesture": "idle",
+        "demo": {
+          "kind": "remaster",
+          "leftLabel": "clássico",
+          "rightLabel": "remake",
+          "templeLabel": "Templo da Água",
+          "at": 0.05,
+          "shadowLabel": "+ sombra bonita",
+          "shadowAt": 2.52,
+          "reviews": [0, 10],
+          "reviewsAt": 5.0,
+          "stamp": "VERGONHA x2",
+          "stampAt": 6.83
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/09.wav",
+      "durationInSeconds": 8.1667,
+      "wordTimings": [
+        0.087, 0.219, 0.351, 0.659, 1.011, 1.187, 1.555, 1.739, 1.97, 2.292,
+        2.523, 2.892, 3.537, 3.689, 3.891, 4.345, 4.749, 5.002, 5.154, 5.305,
+        5.507, 5.861, 6.063, 6.677, 6.833, 7.352, 7.508
+      ]
+    },
+    {
+      "text": "E as reclamações do GTA? Tem coisa séria, tipo 30 quadros por segundo no console.",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Reclamações",
+        "keywords": ["30"],
+        "expression": "thinking",
+        "gesture": "idle",
+        "demo": {
+          "kind": "fps",
+          "title": "Reclamações · GTA 6",
+          "at": 0.1,
+          "tag": "coisa séria",
+          "tagAt": 2.43,
+          "fps": 30,
+          "fpsAt": 3.12,
+          "caption": "no console"
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/10.wav",
+      "durationInSeconds": 5.1667,
+      "wordTimings": [
+        0.14, 0.275, 0.455, 1.04, 1.22, 1.71, 2.01, 2.43, 3.07, 3.321, 3.489,
+        3.866, 4.076, 4.453, 4.621
+      ]
+    },
+    {
+      "text": "Mas tem gente dando zero porque o jogo pede para você comprar flores para a namorada. Flores! No jogo em que você assalta banco! O problema foram as flores.",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Avaliação",
+        "keywords": ["flores!", "banco!"],
+        "expression": "surprised",
+        "gesture": "point",
+        "demo": {
+          "kind": "flowers",
+          "review": "Nota 0: o jogo pede para comprar flores para a namorada.",
+          "reviewAt": 0.94,
+          "bouquetAt": 3.24,
+          "zoomAt": 4.7,
+          "heistLabel": "assalto a banco",
+          "heistAt": 5.46,
+          "punchLabel": "O PROBLEMA",
+          "punchAt": 7.64
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/11.wav",
+      "durationInSeconds": 9.4,
+      "wordTimings": [
+        0.133, 0.343, 0.553, 0.846, 1.14, 1.392, 1.728, 1.853, 2.105, 2.357,
+        2.609, 2.86, 3.238, 3.574, 3.826, 3.951, 4.703, 5.463, 5.635, 5.894,
+        6.066, 6.282, 6.54, 6.928, 7.473, 7.638, 8.19, 8.576, 8.797
+      ]
+    },
+    {
+      "text": "Então, resumindo: de um lado, gente que dá zero num jogo de 80 dólares por causa de um buquê. Do outro, gente que defende um remake como se fosse a segunda vinda. E no meio, o SoulCalibur, que não fez nada para ninguém.",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Placar da guerra",
+        "keywords": ["buquê.", "soulcalibur,"],
+        "expression": "neutral",
+        "gesture": "point",
+        "demo": {
+          "kind": "warboard",
+          "label": "resumo da guerra",
+          "sides": [
+            {
+              "name": "GTA",
+              "line": "0 por causa de um buquê",
+              "score": 0,
+              "side": "a",
+              "at": 1.78
+            },
+            {
+              "name": "ZELDA",
+              "line": "remake = segunda vinda",
+              "score": 10,
+              "side": "b",
+              "at": 6.12
+            }
+          ],
+          "middle": {
+            "name": "SoulCalibur",
+            "line": "não fez nada para ninguém",
+            "at": 10.12
+          }
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/12.wav",
+      "durationInSeconds": 13.2,
+      "wordTimings": [
+        0.103, 0.549, 1.453, 1.617, 1.78, 2.127, 2.455, 2.689, 2.877, 3.158,
+        3.392, 3.674, 3.861, 4.049, 4.47, 4.705, 5.033, 5.22, 5.408, 5.963,
+        6.117, 6.485, 6.798, 7.023, 7.426, 7.605, 7.964, 8.233, 8.412, 8.726,
+        8.861, 9.264, 9.833, 9.957, 10.123, 10.643, 10.774, 11.443, 11.662,
+        11.881, 12.1, 12.362, 12.625
+      ]
+    },
+    {
+      "text": "E a verdade que ninguém quer ouvir é essa: a crítica deu 99 para os dois. Quem está destruindo a nota não são os jogos, são vocês.",
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "A verdade",
+        "keywords": ["99", "vocês."],
+        "expression": "thinking",
+        "gesture": "point",
+        "demo": {
+          "kind": "verdict",
+          "label": "Nota da crítica",
+          "critics": [
+            {
+              "name": "GTA 6",
+              "score": 99,
+              "side": "a"
+            },
+            {
+              "name": "Ocarina of Time",
+              "score": 99,
+              "side": "b"
+            }
+          ],
+          "criticAt": 2.83,
+          "dropAt": 5.34,
+          "title": "QUEM ESTÁ DESTRUINDO A NOTA?",
+          "titleAt": 5.92,
+          "answer": "VOCÊS.",
+          "answerAt": 8.58
+        }
+      },
+      "narration": "productions/gta-vs-zelda/narracao/13.wav",
+      "durationInSeconds": 9.3,
+      "wordTimings": [
+        0.113, 0.246, 0.378, 0.776, 0.998, 1.396, 1.661, 1.971, 2.103, 2.633,
+        2.83, 3.419, 3.747, 4.009, 4.402, 4.664, 5.343, 5.633, 5.923, 6.504,
+        6.649, 6.939, 7.181, 7.423, 7.616, 8.203, 8.58
+      ]
+    }
+  ],
+  "outro": {
+    "text": "Agora eu quero ver: qual fandom é mais tóxico? Comenta GTA ou comenta Zelda. Os comentários decidem quem perdeu essa guerra.",
+    "visual": {
+      "type": "explainer",
+      "windowTitle": "Comenta aí",
+      "keywords": ["tóxico?", "guerra."],
+      "expression": "happy",
+      "gesture": "celebrate",
+      "demo": {
+        "kind": "poll",
+        "question": "QUAL FANDOM É MAIS TÓXICO?",
+        "questionAt": 1.45,
+        "choice": "GTA OU ZELDA?",
+        "choiceAt": 3.33,
+        "options": [
+          {
+            "label": "COMENTA GTA",
+            "side": "a",
+            "at": 3.98
+          },
+          {
+            "label": "COMENTA ZELDA",
+            "side": "b",
+            "at": 5.28
+          }
+        ],
+        "brand": "LPV",
+        "brandAt": 9.22
+      }
+    },
+    "narration": "productions/gta-vs-zelda/narracao/14.wav",
+    "durationInSeconds": 10.6333,
+    "wordTimings": [
+      0.123, 0.438, 0.618, 0.933, 1.453, 1.757, 2.162, 2.314, 2.617, 3.333,
+      3.981, 4.341, 4.629, 5.277, 6.083, 6.278, 6.911, 7.35, 7.642, 8.032, 8.324
+    ]
+  },
+  "music": {
+    "src": "productions/gta-vs-zelda/trilha.mp3",
+    "volume": 0.276,
+    "duckedVolume": 0.276,
+    "fadeSeconds": 0.1,
+    "loop": false
+  },
+  "soundEffects": [
+    {
+      "src": "productions/gta-vs-zelda/sfx/impact.wav",
+      "atSeconds": 1.93,
+      "volume": 0.193
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 6.85,
+      "volume": 0.141
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/notify.wav",
+      "atSeconds": 11.44,
+      "volume": 0.193
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/stamp.wav",
+      "atSeconds": 13.15,
+      "volume": 0.221
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 18.05,
+      "volume": 0.123
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/drop.wav",
+      "atSeconds": 21.72,
+      "volume": 0.176
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/impact.wav",
+      "atSeconds": 21.99,
+      "volume": 0.158
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 27.52,
+      "volume": 0.123
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/notify.wav",
+      "atSeconds": 33.06,
+      "volume": 0.193
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/notify.wav",
+      "atSeconds": 34.5,
+      "volume": 0.193
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/stamp.wav",
+      "atSeconds": 37.72,
+      "volume": 0.221
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/stamp.wav",
+      "atSeconds": 40.48,
+      "volume": 0.221
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 43.66,
+      "volume": 0.123
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 48.84,
+      "volume": 0.166
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 50.39,
+      "volume": 0.166
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/drop.wav",
+      "atSeconds": 54.96,
+      "volume": 0.158
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/impact.wav",
+      "atSeconds": 59.25,
+      "volume": 0.123
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/impact.wav",
+      "atSeconds": 61.9,
+      "volume": 0.123
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 64.38,
+      "volume": 0.123
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/flute.wav",
+      "atSeconds": 71.39,
+      "volume": 0.304
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 72.12,
+      "volume": 0.123
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/notify.wav",
+      "atSeconds": 76.13,
+      "volume": 0.166
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 78.98,
+      "volume": 0.123
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/stamp.wav",
+      "atSeconds": 85.96,
+      "volume": 0.193
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 87.15,
+      "volume": 0.123
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 95.71,
+      "volume": 0.166
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 97.83,
+      "volume": 0.105
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/buzz.wav",
+      "atSeconds": 100.11,
+      "volume": 0.166
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 101.72,
+      "volume": 0.123
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 111.99,
+      "volume": 0.166
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 114.92,
+      "volume": 0.123
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/drop.wav",
+      "atSeconds": 120.41,
+      "volume": 0.123
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/stamp.wav",
+      "atSeconds": 120.99,
+      "volume": 0.166
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/stamp.wav",
+      "atSeconds": 125.82,
+      "volume": 0.166
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/whoosh.wav",
+      "atSeconds": 133.49,
+      "volume": 0.123
+    },
+    {
+      "src": "productions/gta-vs-zelda/sfx/notify.wav",
+      "atSeconds": 133.64,
+      "volume": 0.166
+    }
+  ],
+  "captions": false,
+  "showSafeZones": false
+}

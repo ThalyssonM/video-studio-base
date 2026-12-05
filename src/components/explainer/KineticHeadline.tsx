@@ -10,6 +10,8 @@ type Props = {
   speechFrames: number;
   keywords?: string[];
   maxWordsPerGroup?: number;
+  /** Frame de início de cada palavra (transcrição); substitui a estimativa. */
+  wordStartFrames?: number[];
 };
 
 const normalize = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
@@ -100,6 +102,7 @@ export const KineticHeadline: React.FC<Props> = ({
   speechFrames,
   keywords = [],
   maxWordsPerGroup = 3,
+  wordStartFrames,
 }) => {
   const frame = useCurrentFrame();
   const words = text.trim().split(/\s+/).filter(Boolean);
@@ -108,11 +111,13 @@ export const KineticHeadline: React.FC<Props> = ({
   // Início de cada palavra proporcional ao número de caracteres.
   const totalChars = words.reduce((n, w) => n + w.length + 1, 0);
   let acc = 0;
-  const starts = words.map((w) => {
+  const estimated = words.map((w) => {
     const s = Math.round((acc / totalChars) * speechFrames);
     acc += w.length + 1;
     return s;
   });
+  const starts =
+    wordStartFrames?.length === words.length ? wordStartFrames : estimated;
 
   const currentWord = Math.max(0, starts.filter((s) => s <= frame).length - 1);
   const groups = groupWords(words, maxWordsPerGroup);

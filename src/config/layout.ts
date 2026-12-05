@@ -39,6 +39,11 @@ export const LAYOUT = {
     headerHeight: 64,
     padding: 40,
   },
+  /** Área útil dentro da janela (descontados cabeçalho e margens). */
+  windowBody: {
+    width: 840 - 2 * 40, // 760
+    height: 1150 - 580 - 64 - 2 * 40, // 426
+  },
   floating: { top: 1150, bottom: 1360 },
   presenter: { top: 1360, bottom: VIDEO.height, width: 620 },
 } as const;

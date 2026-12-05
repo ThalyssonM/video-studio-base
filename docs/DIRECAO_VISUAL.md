@@ -36,6 +36,12 @@ Tema **escuro** é a identidade principal e o único implementado.
 Regras: laranja é o único destaque; verde só para sucesso/resultado; no máximo
 uma cor de destaque por elemento.
 
+Exceção — vídeos de rivalidade (lado A × lado B): `rivalA` (verde) e `rivalB`
+(vermelho) identificam os lados; `red` marca quedas e notas baixas. O laranja continua
+sendo o destaque da marca (títulos de impacto, palavras-chave). Conteúdo de jogos e marcas
+de terceiros aparece só como texto e ilustrações genéricas próprias (nada de logos ou
+personagens reais).
+
 ## Tipografia
 
 - **Inter** (títulos, frases, selos) e **JetBrains Mono** (código, listas de

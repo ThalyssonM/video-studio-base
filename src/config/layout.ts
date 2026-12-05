@@ -41,4 +41,21 @@ export const LAYOUT = {
   },
   floating: { top: 1150, bottom: 1360 },
   presenter: { top: 1360, bottom: VIDEO.height, width: 620 },
+
+  /**
+   * Documentários de tecnologia do LPV (ex.: GTA 6 no PC): mesmas faixas,
+   * com palco maior no lugar da janela, linha de fonte e apresentador menor.
+   */
+  doc: {
+    stage: {
+      top: 560,
+      bottom: 1240,
+      left: SAFE_ZONE.left,
+      width: contentWidth,
+      centerX: contentCenterX,
+      perspective: 1600,
+    },
+    source: { top: 1252, height: 40 },
+    presenter: { top: 1390, width: 540 },
+  },
 } as const;

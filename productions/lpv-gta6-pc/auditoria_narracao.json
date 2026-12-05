@@ -1,0 +1,270 @@
+{
+ "modelo": "parakeet-tdt-0.6b-v3-int8",
+ "erroMedio": 0.038,
+ "frases": [
+  {
+   "id": "g1",
+   "esperado": "GTA 6 rodando no PC...",
+   "ouvido": "GTA VI rodando no PC.",
+   "erro": 0.2
+  },
+  {
+   "id": "g2",
+   "esperado": "sem a Rockstar.",
+   "ouvido": "Sem a Rockstar.",
+   "erro": 0.0
+  },
+  {
+   "id": "g3",
+   "esperado": "Em menos de duas semanas, programadores da comunidade fizeram a versão de Xbox ligar no computador.",
+   "ouvido": "Em menos de duas semanas, programadores da comunidade fizeram a versão de Xbox ligar no computador.",
+   "erro": 0.0
+  },
+  {
+   "id": "g4",
+   "esperado": "E a resposta da Take-Two? Uma onda de remoções.",
+   "ouvido": "E a resposta da Take to uma onda de remoções.",
+   "erro": 0.1
+  },
+  {
+   "id": "e1",
+   "esperado": "GTA 6 leva a gente a Leonida, o estado fictício inspirado na Flórida, com Vice City de volta.",
+   "ouvido": "GTA 6 leva a gente à Leonida, o estado fictício inspirado na Flórida, com Vice City de volta.",
+   "erro": 0.0
+  },
+  {
+   "id": "e2",
+   "esperado": "Depois de dois adiamentos, saiu em 19 de novembro, só para PlayStation 5, e Xbox Series.",
+   "ouvido": "Depois de dois adiamentos, saiu em 19 de novembro, só para a PlayStation 5 e Xbox Series.",
+   "erro": 0.062
+  },
+  {
+   "id": "e3",
+   "esperado": "E o PC? Sem data.",
+   "ouvido": "E o PC sem data.",
+   "erro": 0.0
+  },
+  {
+   "id": "h1",
+   "esperado": "E não era o primeiro vazamento.",
+   "ouvido": "E não era o primeiro vazamento.",
+   "erro": 0.0
+  },
+  {
+   "id": "h2",
+   "esperado": "Em setembro de 2022, uma invasão aos sistemas da Rockstar expôs cerca de 90 vídeos de uma versão inicial do jogo.",
+   "ouvido": "Em setembro de 2022, uma invasão aos sistemas da Rockstar expôs cerca de 9 vídeos de uma versão inicial do jogo.",
+   "erro": 0.048
+  },
+  {
+   "id": "h3",
+   "esperado": "A Rockstar confirmou o ataque, e o hacker, ligado ao grupo Lapsus$, foi parar na justiça britânica.",
+   "ouvido": "A Rockstar confirmou o ataque, e o hacker, ligado ao grupo Lapsus, foi parar na justiça britânica.",
+   "erro": 0.0
+  },
+  {
+   "id": "v1",
+   "esperado": "Mas 2026 foi outro nível.",
+   "ouvido": "Mas 2026 foi outro nível.",
+   "erro": 0.0
+  },
+  {
+   "id": "v2",
+   "esperado": "Um dia depois do lançamento, arquivos de uma versão de Xbox Series do jogo foram distribuídos ilegalmente.",
+   "ouvido": "Um dia depois do lançamento, arquivos de uma versão de Xbox Series do jogo foram distribuídalmente.",
+   "erro": 0.118
+  },
+  {
+   "id": "v3",
+   "esperado": "Não eram vídeos.",
+   "ouvido": "Não eram vídeos.",
+   "erro": 0.0
+  },
+  {
+   "id": "v4",
+   "esperado": "Era o próprio jogo!",
+   "ouvido": "Era o próprio jogo.",
+   "erro": 0.0
+  },
+  {
+   "id": "v5",
+   "esperado": "Reportagens apontam um grupo chamado Cyberleek, sem confirmação oficial.",
+   "ouvido": "Reportagens apontam um grupo chamado Cyber Leak, sem confirmação oficial.",
+   "erro": 0.2
+  },
+  {
+   "id": "c1",
+   "esperado": "E aí começou a corrida!",
+   "ouvido": "E aí começou a corrida.",
+   "erro": 0.0
+  },
+  {
+   "id": "c2",
+   "esperado": "No dia seguinte, já existia o Leonida, que se apresentava como uma recompilação nativa para PC.",
+   "ouvido": "No dia seguinte, já existia o Leonida, que se apresentava como uma recompilação nativa para PC.",
+   "erro": 0.0
+  },
+  {
+   "id": "c3",
+   "esperado": "O VIctory, se descrevia como uma tentativa de rodar GTA 6 no PC.",
+   "ouvido": "Victory se descrevia como uma tentativa de rodar GTA 6 no PC.",
+   "erro": 0.077
+  },
+  {
+   "id": "c4",
+   "esperado": "E a ideia se multiplicou: versões para NVIDIA, AMD, Linux... e até para Mac!",
+   "ouvido": "E a ideia se multiplicou, versões para Nvidia, AMD, Linux e até para Mac.",
+   "erro": 0.0
+  },
+  {
+   "id": "t1",
+   "esperado": "Só que isso é engenharia pesada.",
+   "ouvido": "Só que isso é engenharia pesada.",
+   "erro": 0.0
+  },
+  {
+   "id": "t2",
+   "esperado": "O jogo foi compilado para conversar direto com o sistema e com a placa de vídeo do Xbox.",
+   "ouvido": "O jogo foi compilado para conversar direto com o sistema e com a placa de vídeo do Xbox.",
+   "erro": 0.0
+  },
+  {
+   "id": "t3",
+   "esperado": "Para rodar no PC, era preciso recompilar o executável para Windows, recriar os serviços do console, e traduzir os shaders, os programas que desenham cada quadro, para DirectX 12.",
+   "ouvido": "Para rodar no PC, era preciso recompilar o executável para Windows, recriar os serviços do console e traduzir os shaders, os programas que desenham cada quadro para a Direct X12.",
+   "erro": 0.103
+  },
+  {
+   "id": "r1",
+   "esperado": "E funcionou?",
+   "ouvido": "E funcionou.",
+   "erro": 0.0
+  },
+  {
+   "id": "r2",
+   "esperado": "Em parte, e isso já impressiona.",
+   "ouvido": "Em parte, e isso já impressiona.",
+   "erro": 0.0
+  },
+  {
+   "id": "r3",
+   "esperado": "Num aviso ao GitHub, a própria Take-Two fala em uma versão de PC funcional.",
+   "ouvido": "Um aviso ao GitHub, a própria Take to fala em uma versão de PC funcional.",
+   "erro": 0.133
+  },
+  {
+   "id": "r4",
+   "esperado": "Um fork para Mac descrevia: mundo, luz do sol, sombras e saves funcionando, a 2 a 5 quadros por segundo.",
+   "ouvido": "Fork para Mac descrevia, mundo, luz do sol, sombras e saves funcionando, a 2 a 5 quadros por segundo.",
+   "erro": 0.05
+  },
+  {
+   "id": "r5",
+   "esperado": "Mas longe do ideal: relatos da comunidade falam em texturas faltando e áudio quebrado.",
+   "ouvido": "Mas longe do ideal, relatos da comunidade falam em texturas faltando e áudio quebrado.",
+   "erro": 0.0
+  },
+  {
+   "id": "r6",
+   "esperado": "E um projeto admitia que a inicialização do jogo completo não estava verificada.",
+   "ouvido": "Um projeto admitia que a inicialização do jogo completo não estava verificada.",
+   "erro": 0.077
+  },
+  {
+   "id": "d1",
+   "esperado": "Enquanto o código avançava, a Take-Two agia.",
+   "ouvido": "Enquanto o código avançava, a Take 2 agia.",
+   "erro": 0.125
+  },
+  {
+   "id": "d2",
+   "esperado": "Em 24 de novembro, o primeiro aviso DMCA derrubou o Leonida e toda a sua rede: 3.007 repositórios.",
+   "ouvido": "Em 24 de novembro, o primeiro avis DMCA derrubou o Leonida e toda a sua rede, 3.007 repositórios.",
+   "erro": 0.048
+  },
+  {
+   "id": "d3",
+   "esperado": "Uma semana depois, mais 11 avisos num único dia.",
+   "ouvido": "A semana depois, mais onze avisos num único dia.",
+   "erro": 0.111
+  },
+  {
+   "id": "d4",
+   "esperado": "Dois dias depois, mais 10.",
+   "ouvido": "Dois dias depois, mais 10.",
+   "erro": 0.0
+  },
+  {
+   "id": "d5",
+   "esperado": "No total, 22 avisos, e mais de 13 mil repositórios tirados do ar.",
+   "ouvido": "No total, 22 avisos e mais de 13 mil repositórios tirados do ar.",
+   "erro": 0.0
+  },
+  {
+   "id": "d6",
+   "esperado": "Hoje, quem procura esses projetos encontra isto.",
+   "ouvido": "Hoje, quem procura esses projetos encontra isto.",
+   "erro": 0.0
+  },
+  {
+   "id": "n1",
+   "esperado": "Mas o desafio não morreu ali.",
+   "ouvido": "Mas o desafio não morreu ali.",
+   "erro": 0.0
+  },
+  {
+   "id": "n2",
+   "esperado": "Um projeto se apresentava como uma continuação do Leonida.",
+   "ouvido": "O projeto se apresentava como uma continuação do Leonida.",
+   "erro": 0.111
+  },
+  {
+   "id": "n3",
+   "esperado": "Outro creditava o próprio motor ao VIctory, que já tinha sido removido.",
+   "ouvido": "Outro creditava o próprio motor ao Victory, que já tinha sido removido.",
+   "erro": 0.0
+  },
+  {
+   "id": "n4",
+   "esperado": "O desafio foi passando de mão em mão.",
+   "ouvido": "O desafio foi passando de mão em mão.",
+   "erro": 0.0
+  },
+  {
+   "id": "f1",
+   "esperado": "E o GTA 6 oficial no PC?",
+   "ouvido": "E o GTA 6 oficial no PC.",
+   "erro": 0.0
+  },
+  {
+   "id": "f2",
+   "esperado": "Ainda sem anúncio.",
+   "ouvido": "Ainda sem anúncio.",
+   "erro": 0.0
+  },
+  {
+   "id": "f3",
+   "esperado": "Uma reportagem, com fontes anônimas, fala no começo de 2027, sem confirmação da Rockstar.",
+   "ouvido": "Uma reportagem com fontes anônimas fala no começo de 2027, sem confirmação da Rockstar.",
+   "erro": 0.0
+  },
+  {
+   "id": "f4",
+   "esperado": "Mas, se a comunidade fez o jogo ligar no PC em menos de duas semanas...",
+   "ouvido": "Mas se a comunidade fez o jogo ligar no PC em menos de duas semanas.",
+   "erro": 0.0
+  },
+  {
+   "id": "f5",
+   "esperado": "imagina o que vem por aí.",
+   "ouvido": "Imagina o que vem por aí.",
+   "erro": 0.0
+  },
+  {
+   "id": "f6",
+   "esperado": "Segue o LPV pra acompanhar o próximo capítulo!",
+   "ouvido": "Segue o LPV para acompanhar o próximo capítulo.",
+   "erro": 0.125
+  }
+ ]
+}

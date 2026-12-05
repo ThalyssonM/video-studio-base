@@ -14,6 +14,13 @@ type Props = {
    */
   frameOffset?: number;
   width?: number;
+  /**
+   * Nível da voz (0–1) no quadro atual, medido na narração real.
+   * Quando informado, substitui a animação sintética de fala.
+   */
+  voiceLevel?: number;
+  /** Ângulos dos braços [esquerdo, direito] em graus; substitui o gesto. */
+  arms?: readonly [number, number];
 };
 
 const C = THEME.colors;
@@ -22,7 +29,7 @@ const H = 560;
 const CX = W / 2;
 
 /** Ângulos dos braços (graus, 0 = para baixo) por gesto: [esquerdo, direito]. */
-const ARM_ANGLES: Record<RobotGesture, [number, number]> = {
+export const ARM_ANGLES: Record<RobotGesture, [number, number]> = {
   idle: [12, -12],
   point: [12, -150], // braço direito aponta para a janela, acima
   celebrate: [150, -150],
@@ -76,6 +83,8 @@ export const Robot: React.FC<Props> = ({
   talkingUntilFrame = 0,
   frameOffset = 0,
   width = W,
+  voiceLevel,
+  arms,
 }) => {
   const local = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -108,17 +117,25 @@ export const Robot: React.FC<Props> = ({
   const lookY = expression === "thinking" ? -12 : oscillate(f, fps, 7.3, 1) * 3;
 
   // Fala
-  const talking = local < talkingUntilFrame;
-  const talkLevel = talking
-    ? Math.abs(Math.sin(f * 0.9) * 0.6 + Math.sin(f * 0.37) * 0.4)
-    : 0;
+  const talking =
+    voiceLevel !== undefined ? voiceLevel > 0.08 : local < talkingUntilFrame;
+  const talkLevel =
+    voiceLevel !== undefined
+      ? voiceLevel
+      : talking
+        ? Math.abs(Math.sin(f * 0.9) * 0.6 + Math.sin(f * 0.37) * 0.4)
+        : 0;
   const lightPulse = talking ? 0.6 + 0.4 * Math.abs(Math.sin(f * 0.45)) : 0.55;
 
   // Gesto: transição por mola a partir da pose neutra
   const g = useSpringIn(4, THEME.motion.springPop);
   const [targetL, targetR] = ARM_ANGLES[gesture];
-  const armL = interpolate(g, [0, 1], [ARM_ANGLES.idle[0], targetL]);
-  const armR = interpolate(g, [0, 1], [ARM_ANGLES.idle[1], targetR]);
+  const armL = arms
+    ? arms[0]
+    : interpolate(g, [0, 1], [ARM_ANGLES.idle[0], targetL]);
+  const armR = arms
+    ? arms[1]
+    : interpolate(g, [0, 1], [ARM_ANGLES.idle[1], targetR]);
   const wave = gesture === "celebrate" ? oscillate(local, fps, 0.6) * 8 : 0;
 
   const arm = (shoulderX: number, angle: number) => (

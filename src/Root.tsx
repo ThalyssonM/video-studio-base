@@ -1,10 +1,12 @@
 import { Folder } from "remotion";
 import { DemoVertical } from "./compositions/DemoVertical";
+import { Gta6Pc } from "./compositions/Gta6Pc";
 import { Productions } from "./compositions/Productions";
 
 /**
  * Registro de composições.
  * - "Shorts": composições escritas em TypeScript (ex.: DemoVertical).
+ * - "LPV": documentários com cenas próprias (ex.: GTA 6 no PC).
  * - "Producoes": geradas automaticamente a partir de productions/<slug>/production.json.
  */
 export const RemotionRoot: React.FC = () => {
@@ -12,6 +14,9 @@ export const RemotionRoot: React.FC = () => {
     <>
       <Folder name="Shorts">
         <DemoVertical />
+      </Folder>
+      <Folder name="LPV">
+        <Gta6Pc />
       </Folder>
       <Productions />
     </>

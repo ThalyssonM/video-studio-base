@@ -37,6 +37,18 @@ const palette = {
   robotVisor: "#07090C", // tela do rosto
   robotGlow: "#FF8A4C", // olhos e antena (luz laranja)
 
+  // Camadas cinematográficas (documentários de tecnologia do LPV)
+  orangeDeep: "#B84A1C", // laranja escuro para sombras e gradientes
+  orangeGlow: "rgba(242, 106, 46, 0.45)", // brilho forte (impactos, números)
+  marker: "rgba(242, 106, 46, 0.34)", // marca-texto sobre documentos
+  gridLine: "rgba(242, 106, 46, 0.10)", // grade de fundo / mapas
+  glass: "rgba(22, 19, 16, 0.86)", // painéis escuros sobre o fundo
+  glassBorder: "rgba(245, 245, 240, 0.10)",
+  dim: "rgba(10, 9, 7, 0.72)", // escurecimento de elementos removidos
+  shadowDeep: "rgba(0, 0, 0, 0.6)",
+  greenSoft: "rgba(43, 170, 94, 0.18)",
+  missingTexture: "#C832C8", // textura ausente (padrão universal dos motores)
+
   // Gráficos: sequência para séries/cartões; laranja sempre primeiro
   chart: [
     "#F26A2E",
@@ -79,6 +91,14 @@ export const THEME = {
     windowBody: 40, // texto dentro da janela
     mono: 34, // código, listas de tarefas
     caption: 68,
+    // Documentários de tecnologia (LPV)
+    hero: 200, // números e palavras de impacto no palco
+    stageTitle: 64, // rótulos grandes dentro do palco
+    card: 36, // texto de cartões
+    chip: 30, // etiquetas
+    doc: 29, // texto de documentos (avisos DMCA)
+    small: 24, // metadados
+    source: 22, // linha de fonte
   },
 
   fontWeights: {

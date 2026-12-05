@@ -1,0 +1,337 @@
+{
+  "titulo": "LPV · GTA 6 no PC: a corrida da comunidade e a resposta da Take-Two",
+  "formato": "1080x1920 · 30 fps · vertical (Shorts, TikTok, Reels)",
+  "notacao": "{texto exibido|pronúncia para a voz}. Fora das chaves, o texto é exibido e falado igual. 'pausa' (s) vem depois da frase. 'velocidade' e 'tom' (semitons) da cena valem para todas as frases, salvo quando a frase define os seus.",
+  "voz": {
+    "motor": "Kokoro v1.0 (ONNX, local, Apache-2.0)",
+    "voz": "pm_alex",
+    "idioma": "pt-br"
+  },
+  "cenas": [
+    {
+      "id": "gancho",
+      "emocao": "curioso e impactante",
+      "velocidade": 1.18,
+      "tom": 0.4,
+      "frases": [
+        {
+          "id": "g1",
+          "texto": "{GTA|gê tê á} {6|seis} rodando no {PC...|pê cê...}",
+          "pausa": 0.1,
+          "velocidade": 1.08
+        },
+        {
+          "id": "g2",
+          "texto": "sem a {Rockstar.|Róquistar.}",
+          "pausa": 0.32,
+          "velocidade": 1.06
+        },
+        {
+          "id": "g3",
+          "texto": "Em menos de duas semanas, programadores da comunidade fizeram a versão de {Xbox|Équis bóx} ligar no computador.",
+          "pausa": 0.2
+        },
+        {
+          "id": "g4",
+          "texto": "E a resposta da {Take-Two?|Têik Tú?} Uma onda de remoções.",
+          "pausa": 0.42,
+          "velocidade": 1.12
+        }
+      ]
+    },
+    {
+      "id": "expectativa",
+      "emocao": "curioso, crescendo",
+      "velocidade": 1.24,
+      "tom": 0.3,
+      "frases": [
+        {
+          "id": "e1",
+          "texto": "{GTA|gê tê á} {6|seis} leva a gente a Leonida, o estado fictício inspirado na Flórida, com {Vice City|Váice Cíti} de volta.",
+          "pausa": 0.22
+        },
+        {
+          "id": "e2",
+          "texto": "Depois de dois adiamentos, saiu em {19|dezenove} de novembro, só para {PlayStation 5,|Plêistêichon cinco,} e {Xbox Series.|Équis bóx Síries.}",
+          "pausa": 0.22,
+          "velocidade": 1.14
+        },
+        {
+          "id": "e3",
+          "texto": "E o {PC?|pê cê?} Sem data.",
+          "pausa": 0.42,
+          "velocidade": 1.05
+        }
+      ]
+    },
+    {
+      "id": "vazamento2022",
+      "emocao": "suspense",
+      "velocidade": 1.15,
+      "tom": -0.5,
+      "frases": [
+        {
+          "id": "h1",
+          "texto": "E não era o primeiro vazamento.",
+          "pausa": 0.24,
+          "velocidade": 1.07
+        },
+        {
+          "id": "h2",
+          "texto": "Em setembro de {2022,|dois mil e vinte e dois,} uma invasão aos sistemas da {Rockstar|Róquistar} expôs cerca de {90|noventa} vídeos de uma versão inicial do jogo.",
+          "pausa": 0.24
+        },
+        {
+          "id": "h3",
+          "texto": "A {Rockstar|Róquistar} confirmou o ataque, e o {hacker,|ráquer,} ligado ao grupo {Lapsus$,|Lápsus,} foi parar na justiça britânica.",
+          "pausa": 0.42
+        }
+      ]
+    },
+    {
+      "id": "vazamento2026",
+      "emocao": "revelação, intenso",
+      "velocidade": 1.24,
+      "tom": 0.6,
+      "frases": [
+        {
+          "id": "v1",
+          "texto": "Mas {2026|dois mil e vinte e seis} foi outro nível.",
+          "pausa": 0.2,
+          "velocidade": 1.13
+        },
+        {
+          "id": "v2",
+          "texto": "Um dia depois do lançamento, arquivos de uma versão de {Xbox Series|Équis bóx Síries} do jogo foram distribuídos ilegalmente.",
+          "pausa": 0.24
+        },
+        {
+          "id": "v3",
+          "texto": "Não eram vídeos.",
+          "pausa": 0.08,
+          "velocidade": 1.11
+        },
+        {
+          "id": "v4",
+          "texto": "Era o próprio jogo!",
+          "pausa": 0.31,
+          "velocidade": 1.09
+        },
+        {
+          "id": "v5",
+          "texto": "Reportagens apontam um grupo chamado {Cyberleek,|Sáiber Líik,} sem confirmação oficial.",
+          "pausa": 0.42
+        }
+      ]
+    },
+    {
+      "id": "corrida",
+      "emocao": "empolgado",
+      "velocidade": 1.28,
+      "tom": 0.8,
+      "frases": [
+        {
+          "id": "c1",
+          "texto": "E aí começou a corrida!",
+          "pausa": 0.19,
+          "velocidade": 1.15
+        },
+        {
+          "id": "c2",
+          "texto": "No dia seguinte, já existia o Leonida, que se apresentava como uma recompilação nativa para {PC.|pê cê.}",
+          "pausa": 0.2
+        },
+        {
+          "id": "c3",
+          "texto": "O {VIctory,|Víctori,} se descrevia como uma tentativa de rodar {GTA|gê tê á} {6|seis} no {PC.|pê cê.}",
+          "pausa": 0.2
+        },
+        {
+          "id": "c4",
+          "texto": "E a ideia se multiplicou: versões para {NVIDIA,|Envídia,} {AMD,|á éme dê,} {Linux...|Línucs...} e até para {Mac!|Méque!}",
+          "pausa": 0.42
+        }
+      ]
+    },
+    {
+      "id": "engenharia",
+      "emocao": "claro e explicativo",
+      "velocidade": 1.18,
+      "tom": 0.0,
+      "frases": [
+        {
+          "id": "t1",
+          "texto": "Só que isso é engenharia pesada.",
+          "pausa": 0.22,
+          "velocidade": 1.1
+        },
+        {
+          "id": "t2",
+          "texto": "O jogo foi compilado para conversar direto com o sistema e com a placa de vídeo do {Xbox.|Équis bóx.}",
+          "pausa": 0.22
+        },
+        {
+          "id": "t3",
+          "texto": "Para rodar no {PC,|pê cê,} era preciso recompilar o executável para {Windows,|Uíndous,} recriar os serviços do console, e traduzir os {shaders,|chêiders,} os programas que desenham cada quadro, para {DirectX 12.|Dairéqui Écs doze.}",
+          "pausa": 0.42
+        }
+      ]
+    },
+    {
+      "id": "resultados",
+      "emocao": "empolgado, depois cuidadoso",
+      "velocidade": 1.22,
+      "tom": 0.4,
+      "frases": [
+        {
+          "id": "r1",
+          "texto": "E funcionou?",
+          "pausa": 0.18,
+          "velocidade": 1.09
+        },
+        {
+          "id": "r2",
+          "texto": "Em parte, e isso já impressiona.",
+          "pausa": 0.2
+        },
+        {
+          "id": "r3",
+          "texto": "Num aviso ao {GitHub,|Guitirrábi,} a própria {Take-Two|Têik Tú} fala em uma versão de {PC|pê cê} funcional.",
+          "pausa": 0.24
+        },
+        {
+          "id": "r4",
+          "texto": "Um {fork|fórque} para {Mac|Méque} descrevia: mundo, luz do sol, sombras e {saves|sêives} funcionando, a {2|dois} a {5|cinco} quadros por segundo.",
+          "pausa": 0.27
+        },
+        {
+          "id": "r5",
+          "texto": "Mas longe do ideal: relatos da comunidade falam em texturas faltando e áudio quebrado.",
+          "pausa": 0.2,
+          "velocidade": 1.15,
+          "tom": 0.0
+        },
+        {
+          "id": "r6",
+          "texto": "E um projeto admitia que a inicialização do jogo completo não estava verificada.",
+          "pausa": 0.42,
+          "velocidade": 1.15,
+          "tom": 0.0
+        }
+      ]
+    },
+    {
+      "id": "dmca",
+      "emocao": "suspense e tensão",
+      "velocidade": 1.15,
+      "tom": -0.6,
+      "frases": [
+        {
+          "id": "d1",
+          "texto": "Enquanto o código avançava, a {Take-Two|Têik Tú} agia.",
+          "pausa": 0.27,
+          "velocidade": 1.08
+        },
+        {
+          "id": "d2",
+          "texto": "Em {24|vinte e quatro} de novembro, o primeiro aviso {DMCA|dê éme cê á} derrubou o Leonida e toda a sua rede: {3.007|três mil e sete} repositórios.",
+          "pausa": 0.27
+        },
+        {
+          "id": "d3",
+          "texto": "Uma semana depois, mais {11|onze} avisos num único dia.",
+          "pausa": 0.18
+        },
+        {
+          "id": "d4",
+          "texto": "Dois dias depois, mais {10.|dez.}",
+          "pausa": 0.24
+        },
+        {
+          "id": "d5",
+          "texto": "No total, {22|vinte e dois} avisos, e mais de {13|treze} mil repositórios tirados do ar.",
+          "pausa": 0.26
+        },
+        {
+          "id": "d6",
+          "texto": "Hoje, quem procura esses projetos encontra isto.",
+          "pausa": 0.59,
+          "velocidade": 1.06
+        }
+      ]
+    },
+    {
+      "id": "continuacao",
+      "emocao": "virada, inspirador",
+      "velocidade": 1.2,
+      "tom": 0.3,
+      "frases": [
+        {
+          "id": "n1",
+          "texto": "Mas o desafio não morreu ali.",
+          "pausa": 0.24,
+          "velocidade": 1.11
+        },
+        {
+          "id": "n2",
+          "texto": "Um projeto se apresentava como uma continuação do Leonida.",
+          "pausa": 0.2
+        },
+        {
+          "id": "n3",
+          "texto": "Outro creditava o próprio motor ao {VIctory,|Víctori,} que já tinha sido removido.",
+          "pausa": 0.24
+        },
+        {
+          "id": "n4",
+          "texto": "O desafio foi passando de mão em mão.",
+          "pausa": 0.42,
+          "velocidade": 1.11
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "emocao": "inspirador e cheio de expectativa",
+      "velocidade": 1.18,
+      "tom": 0.6,
+      "frases": [
+        {
+          "id": "f1",
+          "texto": "E o {GTA|gê tê á} {6|seis} oficial no {PC?|pê cê?}",
+          "pausa": 0.14,
+          "velocidade": 1.1
+        },
+        {
+          "id": "f2",
+          "texto": "Ainda sem anúncio.",
+          "pausa": 0.24,
+          "velocidade": 1.08,
+          "tom": 0.0
+        },
+        {
+          "id": "f3",
+          "texto": "Uma reportagem, com fontes anônimas, fala no começo de {2027,|dois mil e vinte e sete,} sem confirmação da {Rockstar.|Róquistar.}",
+          "pausa": 0.31,
+          "tom": 0.0
+        },
+        {
+          "id": "f4",
+          "texto": "Mas, se a comunidade fez o jogo ligar no {PC|pê cê} em menos de duas semanas...",
+          "pausa": 0.18
+        },
+        {
+          "id": "f5",
+          "texto": "imagina o que vem por aí.",
+          "pausa": 0.36,
+          "velocidade": 1.08
+        },
+        {
+          "id": "f6",
+          "texto": "Segue o {LPV|éle pê vê} pra acompanhar o próximo capítulo!",
+          "pausa": 0.17
+        }
+      ]
+    }
+  ]
+}

@@ -92,8 +92,11 @@ cp productions/lpv-gta6-pc/tempos.json src/compositions/Gta6Pc/tempos.json
 # 2. trilha, efeitos e mixagem (numpy, scipy, soundfile, ffmpeg)
 python -I productions/lpv-gta6-pc/ferramentas/gerar_trilha.py productions/lpv-gta6-pc/tempos.json public/productions/lpv-gta6-pc/narracao.wav public/productions/lpv-gta6-pc/mixagem.wav
 
-# 3. vídeo
-npx remotion render LPV-GTA6-PC productions/lpv-gta6-pc/render/lpv-gta6-pc.mp4 --codec=h264 --crf=18 --audio-codec=aac --audio-bitrate=256k
+# 3. vídeo (render do Remotion)
+npx remotion render LPV-GTA6-PC out/lpv-gta6-pc.mp4 --codec=h264 --crf=18 --jpeg-quality=92 --audio-codec=aac --audio-bitrate=256k --pixel-format=yuv420p
+
+# 4. cor BT.709 em faixa de TV (o render sai em yuvj420p BT.601 faixa cheia; o áudio é copiado)
+ffmpeg -i out/lpv-gta6-pc.mp4 -vf "zscale=matrixin=470bg:rangein=full:matrix=709:range=limited,format=yuv420p" -c:v libx264 -preset slow -crf 18 -profile:v high -level 4.2 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart productions/lpv-gta6-pc/render/lpv-gta6-pc.mp4
 ```
 
 `src/compositions/Gta6Pc/voz.json` (nível da voz por quadro, usado na boca do

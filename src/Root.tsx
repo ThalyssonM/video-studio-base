@@ -1,6 +1,7 @@
 import { Folder } from "remotion";
 import { DemoVertical } from "./compositions/DemoVertical";
 import { Gta6Pc } from "./compositions/Gta6Pc";
+import { Gta6PortWatch } from "./compositions/Gta6PortWatch";
 import { Productions } from "./compositions/Productions";
 
 /**
@@ -17,6 +18,7 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
       <Folder name="LPV">
         <Gta6Pc />
+        <Gta6PortWatch />
       </Folder>
       <Productions />
     </>

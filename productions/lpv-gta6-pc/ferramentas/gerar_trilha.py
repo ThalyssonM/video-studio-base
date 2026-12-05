@@ -747,6 +747,7 @@ def main() -> None:
     ap.add_argument("--stem")
     ap.add_argument("--cauda", type=float, default=0.0)
     ap.add_argument("--alvo", type=float, default=-15.5, help="LUFS antes do limitador (resultado ≈ -16)")
+    ap.add_argument("--plano", help="arquivo .py com plan(dx, D) de outro episódio (padrão: o deste arquivo)")
     a = ap.parse_args()
 
     tempos = json.load(open(a.tempos, encoding="utf-8"))
@@ -761,7 +762,15 @@ def main() -> None:
     voz = voz * 10 ** (g_voz / 20)
     print(f"narração: {len(voz) / SR:.4f} s · ganho aplicado {g_voz:+.1f} dB")
 
-    segs, fx = plan(dx, D)
+    plano = plan
+    if a.plano:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("plano_episodio", a.plano)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        plano = mod.plan
+    segs, fx = plano(dx, D)
     print("seções:", len(segs), "efeitos:", len(fx))
     m_dry, m_send = render_music(D, dx, segs)
     f_dry, f_send = render_fx(D, fx)

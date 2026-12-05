@@ -1,0 +1,2690 @@
+{
+ "motor": "ElevenLabs · voz Victor Pinho (Jovial and Energetic) · arquivo fornecido pelo canal, usado inteiro e sem alteração de velocidade",
+ "transcricao": "parakeet-tdt-0.6b-v3-int8 (sherpa-onnx), alinhamento letra a letra",
+ "idioma": "pt-br",
+ "duracao": 190.5894,
+ "fimDaFala": 190.38,
+ "cenas": [
+  {
+   "id": "abertura",
+   "emocao": "curioso",
+   "frases": [
+    {
+     "id": "a1",
+     "texto": "GTA VI ainda não tem uma versão oficial para PC,",
+     "inicio": 0.08,
+     "fim": 3.31,
+     "palavras": [
+      {
+       "texto": "GTA",
+       "inicio": 0.08,
+       "fim": 0.64
+      },
+      {
+       "texto": "VI",
+       "inicio": 0.64,
+       "fim": 0.96
+      },
+      {
+       "texto": "ainda",
+       "inicio": 0.96,
+       "fim": 1.2
+      },
+      {
+       "texto": "não",
+       "inicio": 1.2,
+       "fim": 1.36
+      },
+      {
+       "texto": "tem",
+       "inicio": 1.36,
+       "fim": 1.68
+      },
+      {
+       "texto": "uma",
+       "inicio": 1.68,
+       "fim": 1.84
+      },
+      {
+       "texto": "versão",
+       "inicio": 1.84,
+       "fim": 2.16
+      },
+      {
+       "texto": "oficial",
+       "inicio": 2.16,
+       "fim": 2.56
+      },
+      {
+       "texto": "para",
+       "inicio": 2.56,
+       "fim": 2.8
+      },
+      {
+       "texto": "PC,",
+       "inicio": 2.8,
+       "fim": 3.31
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "texto": "mas a comunidade já está tentando fazer o jogo rodar no Windows.",
+     "inicio": 3.65,
+     "fim": 7.49,
+     "palavras": [
+      {
+       "texto": "mas",
+       "inicio": 3.65,
+       "fim": 4.0
+      },
+      {
+       "texto": "a",
+       "inicio": 4.0,
+       "fim": 4.16
+      },
+      {
+       "texto": "comunidade",
+       "inicio": 4.16,
+       "fim": 4.8
+      },
+      {
+       "texto": "já",
+       "inicio": 4.96,
+       "fim": 5.2
+      },
+      {
+       "texto": "está",
+       "inicio": 5.2,
+       "fim": 5.44
+      },
+      {
+       "texto": "tentando",
+       "inicio": 5.44,
+       "fim": 5.84
+      },
+      {
+       "texto": "fazer",
+       "inicio": 5.84,
+       "fim": 6.08
+      },
+      {
+       "texto": "o",
+       "inicio": 6.08,
+       "fim": 6.24
+      },
+      {
+       "texto": "jogo",
+       "inicio": 6.24,
+       "fim": 6.48
+      },
+      {
+       "texto": "rodar",
+       "inicio": 6.48,
+       "fim": 6.88
+      },
+      {
+       "texto": "no",
+       "inicio": 6.88,
+       "fim": 7.04
+      },
+      {
+       "texto": "Windows.",
+       "inicio": 7.04,
+       "fim": 7.49
+      }
+     ]
+    }
+   ],
+   "inicio": 0.08,
+   "fim": 7.71
+  },
+  {
+   "id": "gancho",
+   "emocao": "revelação",
+   "frases": [
+    {
+     "id": "b1",
+     "texto": "E um dos projetos chegou a aparecer com uma pontuação de 78,3% em um ranking comunitário.",
+     "inicio": 7.71,
+     "fim": 14.39,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 7.71,
+       "fim": 7.84
+      },
+      {
+       "texto": "um",
+       "inicio": 7.84,
+       "fim": 8.0
+      },
+      {
+       "texto": "dos",
+       "inicio": 8.0,
+       "fim": 8.16
+      },
+      {
+       "texto": "projetos",
+       "inicio": 8.16,
+       "fim": 8.64
+      },
+      {
+       "texto": "chegou",
+       "inicio": 8.64,
+       "fim": 8.96
+      },
+      {
+       "texto": "a",
+       "inicio": 8.96,
+       "fim": 9.04
+      },
+      {
+       "texto": "aparecer",
+       "inicio": 9.04,
+       "fim": 9.52
+      },
+      {
+       "texto": "com",
+       "inicio": 9.52,
+       "fim": 9.68
+      },
+      {
+       "texto": "uma",
+       "inicio": 9.68,
+       "fim": 9.84
+      },
+      {
+       "texto": "pontuação",
+       "inicio": 9.84,
+       "fim": 10.48
+      },
+      {
+       "texto": "de",
+       "inicio": 10.48,
+       "fim": 10.72
+      },
+      {
+       "texto": "78,3%",
+       "inicio": 10.72,
+       "fim": 12.72
+      },
+      {
+       "texto": "em",
+       "inicio": 12.8,
+       "fim": 12.96
+      },
+      {
+       "texto": "um",
+       "inicio": 12.96,
+       "fim": 13.12
+      },
+      {
+       "texto": "ranking",
+       "inicio": 13.12,
+       "fim": 13.52
+      },
+      {
+       "texto": "comunitário.",
+       "inicio": 13.52,
+       "fim": 14.39
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "texto": "Sim, quase 80%!",
+     "inicio": 14.39,
+     "fim": 16.57,
+     "palavras": [
+      {
+       "texto": "Sim,",
+       "inicio": 14.39,
+       "fim": 14.96
+      },
+      {
+       "texto": "quase",
+       "inicio": 14.96,
+       "fim": 15.36
+      },
+      {
+       "texto": "80%!",
+       "inicio": 15.36,
+       "fim": 16.57
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "texto": "Mas calma, porque essa porcentagem não significa que GTA VI está 80% pronto para PC.",
+     "inicio": 16.84,
+     "fim": 23.04,
+     "palavras": [
+      {
+       "texto": "Mas",
+       "inicio": 16.84,
+       "fim": 17.04
+      },
+      {
+       "texto": "calma,",
+       "inicio": 17.04,
+       "fim": 17.52
+      },
+      {
+       "texto": "porque",
+       "inicio": 17.52,
+       "fim": 17.84
+      },
+      {
+       "texto": "essa",
+       "inicio": 17.84,
+       "fim": 18.08
+      },
+      {
+       "texto": "porcentagem",
+       "inicio": 18.08,
+       "fim": 18.8
+      },
+      {
+       "texto": "não",
+       "inicio": 18.8,
+       "fim": 19.04
+      },
+      {
+       "texto": "significa",
+       "inicio": 19.04,
+       "fim": 19.6
+      },
+      {
+       "texto": "que",
+       "inicio": 19.6,
+       "fim": 19.76
+      },
+      {
+       "texto": "GTA",
+       "inicio": 19.76,
+       "fim": 20.32
+      },
+      {
+       "texto": "VI",
+       "inicio": 20.32,
+       "fim": 20.64
+      },
+      {
+       "texto": "está",
+       "inicio": 20.64,
+       "fim": 20.88
+      },
+      {
+       "texto": "80%",
+       "inicio": 20.88,
+       "fim": 21.68
+      },
+      {
+       "texto": "pronto",
+       "inicio": 21.84,
+       "fim": 22.24
+      },
+      {
+       "texto": "para",
+       "inicio": 22.24,
+       "fim": 22.48
+      },
+      {
+       "texto": "PC.",
+       "inicio": 22.48,
+       "fim": 23.04
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "texto": "E a história por trás desses números é muito mais interessante.",
+     "inicio": 23.11,
+     "fim": 26.8,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 23.11,
+       "fim": 23.2
+      },
+      {
+       "texto": "a",
+       "inicio": 23.2,
+       "fim": 23.36
+      },
+      {
+       "texto": "história",
+       "inicio": 23.36,
+       "fim": 23.68
+      },
+      {
+       "texto": "por",
+       "inicio": 23.68,
+       "fim": 23.84
+      },
+      {
+       "texto": "trás",
+       "inicio": 23.84,
+       "fim": 24.16
+      },
+      {
+       "texto": "desses",
+       "inicio": 24.16,
+       "fim": 24.48
+      },
+      {
+       "texto": "números",
+       "inicio": 24.48,
+       "fim": 25.04
+      },
+      {
+       "texto": "é",
+       "inicio": 25.04,
+       "fim": 25.36
+      },
+      {
+       "texto": "muito",
+       "inicio": 25.36,
+       "fim": 25.6
+      },
+      {
+       "texto": "mais",
+       "inicio": 25.6,
+       "fim": 25.92
+      },
+      {
+       "texto": "interessante.",
+       "inicio": 25.92,
+       "fim": 26.8
+      }
+     ]
+    }
+   ],
+   "inicio": 7.71,
+   "fim": 26.91
+  },
+  {
+   "id": "origem",
+   "emocao": "suspense",
+   "frases": [
+    {
+     "id": "o1",
+     "texto": "Tudo começou com uma build de GTA VI feita para Xbox Series, que acabou vazando.",
+     "inicio": 26.91,
+     "fim": 32.0,
+     "palavras": [
+      {
+       "texto": "Tudo",
+       "inicio": 26.91,
+       "fim": 27.12
+      },
+      {
+       "texto": "começou",
+       "inicio": 27.12,
+       "fim": 27.52
+      },
+      {
+       "texto": "com",
+       "inicio": 27.52,
+       "fim": 27.68
+      },
+      {
+       "texto": "uma",
+       "inicio": 27.68,
+       "fim": 27.92
+      },
+      {
+       "texto": "build",
+       "inicio": 27.92,
+       "fim": 28.16
+      },
+      {
+       "texto": "de",
+       "inicio": 28.24,
+       "fim": 28.32
+      },
+      {
+       "texto": "GTA",
+       "inicio": 28.32,
+       "fim": 28.88
+      },
+      {
+       "texto": "VI",
+       "inicio": 28.88,
+       "fim": 29.04
+      },
+      {
+       "texto": "feita",
+       "inicio": 29.2,
+       "fim": 29.52
+      },
+      {
+       "texto": "para",
+       "inicio": 29.52,
+       "fim": 29.6
+      },
+      {
+       "texto": "Xbox",
+       "inicio": 29.76,
+       "fim": 30.32
+      },
+      {
+       "texto": "Series,",
+       "inicio": 30.32,
+       "fim": 30.72
+      },
+      {
+       "texto": "que",
+       "inicio": 30.72,
+       "fim": 30.88
+      },
+      {
+       "texto": "acabou",
+       "inicio": 30.88,
+       "fim": 31.28
+      },
+      {
+       "texto": "vazando.",
+       "inicio": 31.28,
+       "fim": 32.0
+      }
+     ]
+    },
+    {
+     "id": "o2",
+     "texto": "Em vez de esperar por uma versão oficial, desenvolvedores começaram a tentar executar essa versão no computador.",
+     "inicio": 32.03,
+     "fim": 37.94,
+     "palavras": [
+      {
+       "texto": "Em",
+       "inicio": 32.03,
+       "fim": 32.08
+      },
+      {
+       "texto": "vez",
+       "inicio": 32.08,
+       "fim": 32.16
+      },
+      {
+       "texto": "de",
+       "inicio": 32.32,
+       "fim": 32.48
+      },
+      {
+       "texto": "esperar",
+       "inicio": 32.48,
+       "fim": 32.88
+      },
+      {
+       "texto": "por",
+       "inicio": 32.88,
+       "fim": 33.04
+      },
+      {
+       "texto": "uma",
+       "inicio": 33.04,
+       "fim": 33.2
+      },
+      {
+       "texto": "versão",
+       "inicio": 33.2,
+       "fim": 33.52
+      },
+      {
+       "texto": "oficial,",
+       "inicio": 33.52,
+       "fim": 34.16
+      },
+      {
+       "texto": "desenvolvedores",
+       "inicio": 34.16,
+       "fim": 35.04
+      },
+      {
+       "texto": "começaram",
+       "inicio": 35.04,
+       "fim": 35.52
+      },
+      {
+       "texto": "a",
+       "inicio": 35.52,
+       "fim": 35.68
+      },
+      {
+       "texto": "tentar",
+       "inicio": 35.68,
+       "fim": 36.08
+      },
+      {
+       "texto": "executar",
+       "inicio": 36.08,
+       "fim": 36.72
+      },
+      {
+       "texto": "essa",
+       "inicio": 36.72,
+       "fim": 36.88
+      },
+      {
+       "texto": "versão",
+       "inicio": 36.88,
+       "fim": 37.28
+      },
+      {
+       "texto": "no",
+       "inicio": 37.28,
+       "fim": 37.44
+      },
+      {
+       "texto": "computador.",
+       "inicio": 37.44,
+       "fim": 37.94
+      }
+     ]
+    }
+   ],
+   "inicio": 26.91,
+   "fim": 38.18
+  },
+  {
+   "id": "desafio",
+   "emocao": "explicativo",
+   "frases": [
+    {
+     "id": "x1",
+     "texto": "Só que não é simplesmente instalar o jogo e apertar Play.",
+     "inicio": 38.18,
+     "fim": 41.36,
+     "palavras": [
+      {
+       "texto": "Só",
+       "inicio": 38.18,
+       "fim": 38.32
+      },
+      {
+       "texto": "que",
+       "inicio": 38.32,
+       "fim": 38.48
+      },
+      {
+       "texto": "não",
+       "inicio": 38.48,
+       "fim": 38.64
+      },
+      {
+       "texto": "é",
+       "inicio": 38.64,
+       "fim": 38.8
+      },
+      {
+       "texto": "simplesmente",
+       "inicio": 38.8,
+       "fim": 39.44
+      },
+      {
+       "texto": "instalar",
+       "inicio": 39.44,
+       "fim": 40.0
+      },
+      {
+       "texto": "o",
+       "inicio": 40.0,
+       "fim": 40.08
+      },
+      {
+       "texto": "jogo",
+       "inicio": 40.08,
+       "fim": 40.32
+      },
+      {
+       "texto": "e",
+       "inicio": 40.32,
+       "fim": 40.48
+      },
+      {
+       "texto": "apertar",
+       "inicio": 40.48,
+       "fim": 40.88
+      },
+      {
+       "texto": "Play.",
+       "inicio": 40.88,
+       "fim": 41.36
+      }
+     ]
+    },
+    {
+     "id": "x2",
+     "texto": "O Xbox e o PC usam sistemas diferentes.",
+     "inicio": 41.38,
+     "fim": 44.4,
+     "palavras": [
+      {
+       "texto": "O",
+       "inicio": 41.38,
+       "fim": 41.52
+      },
+      {
+       "texto": "Xbox",
+       "inicio": 41.52,
+       "fim": 42.0
+      },
+      {
+       "texto": "e",
+       "inicio": 42.0,
+       "fim": 42.08
+      },
+      {
+       "texto": "o",
+       "inicio": 42.08,
+       "fim": 42.16
+      },
+      {
+       "texto": "PC",
+       "inicio": 42.24,
+       "fim": 42.64
+      },
+      {
+       "texto": "usam",
+       "inicio": 42.64,
+       "fim": 43.04
+      },
+      {
+       "texto": "sistemas",
+       "inicio": 43.04,
+       "fim": 43.52
+      },
+      {
+       "texto": "diferentes.",
+       "inicio": 43.68,
+       "fim": 44.4
+      }
+     ]
+    },
+    {
+     "id": "x3",
+     "texto": "Então, esses projetos precisam criar formas de traduzir ou reproduzir funções do console para que o jogo consiga funcionar no Windows.",
+     "inicio": 44.56,
+     "fim": 52.34,
+     "palavras": [
+      {
+       "texto": "Então,",
+       "inicio": 44.56,
+       "fim": 44.88
+      },
+      {
+       "texto": "esses",
+       "inicio": 44.88,
+       "fim": 45.2
+      },
+      {
+       "texto": "projetos",
+       "inicio": 45.2,
+       "fim": 45.84
+      },
+      {
+       "texto": "precisam",
+       "inicio": 45.84,
+       "fim": 46.24
+      },
+      {
+       "texto": "criar",
+       "inicio": 46.24,
+       "fim": 46.56
+      },
+      {
+       "texto": "formas",
+       "inicio": 46.56,
+       "fim": 46.96
+      },
+      {
+       "texto": "de",
+       "inicio": 46.96,
+       "fim": 47.12
+      },
+      {
+       "texto": "traduzir",
+       "inicio": 47.12,
+       "fim": 47.76
+      },
+      {
+       "texto": "ou",
+       "inicio": 47.76,
+       "fim": 48.0
+      },
+      {
+       "texto": "reproduzir",
+       "inicio": 48.0,
+       "fim": 48.8
+      },
+      {
+       "texto": "funções",
+       "inicio": 48.8,
+       "fim": 49.2
+      },
+      {
+       "texto": "do",
+       "inicio": 49.2,
+       "fim": 49.28
+      },
+      {
+       "texto": "console",
+       "inicio": 49.28,
+       "fim": 49.68
+      },
+      {
+       "texto": "para",
+       "inicio": 49.92,
+       "fim": 50.16
+      },
+      {
+       "texto": "que",
+       "inicio": 50.16,
+       "fim": 50.32
+      },
+      {
+       "texto": "o",
+       "inicio": 50.32,
+       "fim": 50.4
+      },
+      {
+       "texto": "jogo",
+       "inicio": 50.4,
+       "fim": 50.72
+      },
+      {
+       "texto": "consiga",
+       "inicio": 50.72,
+       "fim": 51.2
+      },
+      {
+       "texto": "funcionar",
+       "inicio": 51.2,
+       "fim": 51.68
+      },
+      {
+       "texto": "no",
+       "inicio": 51.68,
+       "fim": 51.84
+      },
+      {
+       "texto": "Windows.",
+       "inicio": 51.84,
+       "fim": 52.34
+      }
+     ]
+    }
+   ],
+   "inicio": 38.18,
+   "fim": 52.54
+  },
+  {
+   "id": "ranking",
+   "emocao": "empolgado",
+   "frases": [
+    {
+     "id": "r1",
+     "texto": "E foi aí que começou uma verdadeira corrida.",
+     "inicio": 52.54,
+     "fim": 55.84,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 52.54,
+       "fim": 52.72
+      },
+      {
+       "texto": "foi",
+       "inicio": 52.72,
+       "fim": 52.96
+      },
+      {
+       "texto": "aí",
+       "inicio": 52.96,
+       "fim": 53.28
+      },
+      {
+       "texto": "que",
+       "inicio": 53.28,
+       "fim": 53.44
+      },
+      {
+       "texto": "começou",
+       "inicio": 53.44,
+       "fim": 54.08
+      },
+      {
+       "texto": "uma",
+       "inicio": 54.08,
+       "fim": 54.32
+      },
+      {
+       "texto": "verdadeira",
+       "inicio": 54.32,
+       "fim": 55.04
+      },
+      {
+       "texto": "corrida.",
+       "inicio": 55.04,
+       "fim": 55.84
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "texto": "No ranking do PortWatch VI, o Victory-xmem apareceu na primeira posição, com 78,3%.",
+     "inicio": 55.9,
+     "fim": 63.13,
+     "palavras": [
+      {
+       "texto": "No",
+       "inicio": 55.9,
+       "fim": 55.94
+      },
+      {
+       "texto": "ranking",
+       "inicio": 55.94,
+       "fim": 56.26
+      },
+      {
+       "texto": "do",
+       "inicio": 56.34,
+       "fim": 56.5
+      },
+      {
+       "texto": "PortWatch",
+       "inicio": 56.5,
+       "fim": 57.3
+      },
+      {
+       "texto": "VI,",
+       "inicio": 57.38,
+       "fim": 57.6
+      },
+      {
+       "texto": "o",
+       "inicio": 57.7,
+       "fim": 57.78
+      },
+      {
+       "texto": "Victory-xmem",
+       "inicio": 57.78,
+       "fim": 58.94
+      },
+      {
+       "texto": "apareceu",
+       "inicio": 59.06,
+       "fim": 59.54
+      },
+      {
+       "texto": "na",
+       "inicio": 59.54,
+       "fim": 59.7
+      },
+      {
+       "texto": "primeira",
+       "inicio": 59.7,
+       "fim": 60.1
+      },
+      {
+       "texto": "posição,",
+       "inicio": 60.1,
+       "fim": 60.74
+      },
+      {
+       "texto": "com",
+       "inicio": 60.74,
+       "fim": 60.98
+      },
+      {
+       "texto": "78,3%.",
+       "inicio": 60.98,
+       "fim": 63.13
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "texto": "Logo atrás, estavam projetos como Darner, com 75,2%, ReVIctory, com 75%, e Arbor-mix, com 72,4%.",
+     "inicio": 63.35,
+     "fim": 74.18,
+     "palavras": [
+      {
+       "texto": "Logo",
+       "inicio": 63.35,
+       "fim": 63.6
+      },
+      {
+       "texto": "atrás,",
+       "inicio": 63.6,
+       "fim": 64.0
+      },
+      {
+       "texto": "estavam",
+       "inicio": 64.0,
+       "fim": 64.4
+      },
+      {
+       "texto": "projetos",
+       "inicio": 64.4,
+       "fim": 64.88
+      },
+      {
+       "texto": "como",
+       "inicio": 64.88,
+       "fim": 65.04
+      },
+      {
+       "texto": "Darner,",
+       "inicio": 65.12,
+       "fim": 65.84
+      },
+      {
+       "texto": "com",
+       "inicio": 65.84,
+       "fim": 66.08
+      },
+      {
+       "texto": "75,2%,",
+       "inicio": 66.08,
+       "fim": 68.16
+      },
+      {
+       "texto": "ReVIctory,",
+       "inicio": 68.16,
+       "fim": 69.04
+      },
+      {
+       "texto": "com",
+       "inicio": 69.04,
+       "fim": 69.28
+      },
+      {
+       "texto": "75%,",
+       "inicio": 69.28,
+       "fim": 70.56
+      },
+      {
+       "texto": "e",
+       "inicio": 70.56,
+       "fim": 70.8
+      },
+      {
+       "texto": "Arbor-mix,",
+       "inicio": 70.8,
+       "fim": 71.84
+      },
+      {
+       "texto": "com",
+       "inicio": 71.84,
+       "fim": 72.08
+      },
+      {
+       "texto": "72,4%.",
+       "inicio": 72.08,
+       "fim": 74.18
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "texto": "O ranking também mostrava dezenas de versões em desenvolvimento e milhares de testes realizados pela comunidade.",
+     "inicio": 74.41,
+     "fim": 81.21,
+     "palavras": [
+      {
+       "texto": "O",
+       "inicio": 74.41,
+       "fim": 74.48
+      },
+      {
+       "texto": "ranking",
+       "inicio": 74.48,
+       "fim": 74.96
+      },
+      {
+       "texto": "também",
+       "inicio": 75.04,
+       "fim": 75.28
+      },
+      {
+       "texto": "mostrava",
+       "inicio": 75.28,
+       "fim": 75.84
+      },
+      {
+       "texto": "dezenas",
+       "inicio": 75.84,
+       "fim": 76.32
+      },
+      {
+       "texto": "de",
+       "inicio": 76.32,
+       "fim": 76.48
+      },
+      {
+       "texto": "versões",
+       "inicio": 76.48,
+       "fim": 76.96
+      },
+      {
+       "texto": "em",
+       "inicio": 76.96,
+       "fim": 77.12
+      },
+      {
+       "texto": "desenvolvimento",
+       "inicio": 77.12,
+       "fim": 78.0
+      },
+      {
+       "texto": "e",
+       "inicio": 78.0,
+       "fim": 78.24
+      },
+      {
+       "texto": "milhares",
+       "inicio": 78.24,
+       "fim": 78.8
+      },
+      {
+       "texto": "de",
+       "inicio": 78.8,
+       "fim": 78.96
+      },
+      {
+       "texto": "testes",
+       "inicio": 78.96,
+       "fim": 79.44
+      },
+      {
+       "texto": "realizados",
+       "inicio": 79.44,
+       "fim": 80.08
+      },
+      {
+       "texto": "pela",
+       "inicio": 80.08,
+       "fim": 80.32
+      },
+      {
+       "texto": "comunidade.",
+       "inicio": 80.32,
+       "fim": 81.21
+      }
+     ]
+    }
+   ],
+   "inicio": 52.54,
+   "fim": 81.21
+  },
+  {
+   "id": "significado",
+   "emocao": "claro",
+   "frases": [
+    {
+     "id": "s1",
+     "texto": "Mas o que significa esse progresso?",
+     "inicio": 81.21,
+     "fim": 83.52,
+     "palavras": [
+      {
+       "texto": "Mas",
+       "inicio": 81.21,
+       "fim": 81.6
+      },
+      {
+       "texto": "o",
+       "inicio": 81.6,
+       "fim": 81.84
+      },
+      {
+       "texto": "que",
+       "inicio": 81.84,
+       "fim": 82.08
+      },
+      {
+       "texto": "significa",
+       "inicio": 82.08,
+       "fim": 82.64
+      },
+      {
+       "texto": "esse",
+       "inicio": 82.64,
+       "fim": 82.88
+      },
+      {
+       "texto": "progresso?",
+       "inicio": 82.88,
+       "fim": 83.52
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "texto": "O PortWatch não mede apenas se o jogo abre.",
+     "inicio": 83.61,
+     "fim": 86.32,
+     "palavras": [
+      {
+       "texto": "O",
+       "inicio": 83.61,
+       "fim": 83.68
+      },
+      {
+       "texto": "PortWatch",
+       "inicio": 83.68,
+       "fim": 84.48
+      },
+      {
+       "texto": "não",
+       "inicio": 84.48,
+       "fim": 84.64
+      },
+      {
+       "texto": "mede",
+       "inicio": 84.64,
+       "fim": 85.04
+      },
+      {
+       "texto": "apenas",
+       "inicio": 85.04,
+       "fim": 85.12
+      },
+      {
+       "texto": "se",
+       "inicio": 85.36,
+       "fim": 85.52
+      },
+      {
+       "texto": "o",
+       "inicio": 85.52,
+       "fim": 85.6
+      },
+      {
+       "texto": "jogo",
+       "inicio": 85.6,
+       "fim": 85.84
+      },
+      {
+       "texto": "abre.",
+       "inicio": 85.84,
+       "fim": 86.32
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "texto": "A pontuação considera etapas como conseguir executar o programa, chegar ao menu, entrar no mundo e alcançar o estado considerado jogável.",
+     "inicio": 86.35,
+     "fim": 94.99,
+     "palavras": [
+      {
+       "texto": "A",
+       "inicio": 86.35,
+       "fim": 86.48
+      },
+      {
+       "texto": "pontuação",
+       "inicio": 86.48,
+       "fim": 87.12
+      },
+      {
+       "texto": "considera",
+       "inicio": 87.12,
+       "fim": 87.6
+      },
+      {
+       "texto": "etapas",
+       "inicio": 87.6,
+       "fim": 88.08
+      },
+      {
+       "texto": "como",
+       "inicio": 88.08,
+       "fim": 88.4
+      },
+      {
+       "texto": "conseguir",
+       "inicio": 88.4,
+       "fim": 88.8
+      },
+      {
+       "texto": "executar",
+       "inicio": 88.8,
+       "fim": 89.44
+      },
+      {
+       "texto": "o",
+       "inicio": 89.44,
+       "fim": 89.6
+      },
+      {
+       "texto": "programa,",
+       "inicio": 89.6,
+       "fim": 90.16
+      },
+      {
+       "texto": "chegar",
+       "inicio": 90.16,
+       "fim": 90.56
+      },
+      {
+       "texto": "ao",
+       "inicio": 90.56,
+       "fim": 90.72
+      },
+      {
+       "texto": "menu,",
+       "inicio": 90.72,
+       "fim": 91.28
+      },
+      {
+       "texto": "entrar",
+       "inicio": 91.28,
+       "fim": 91.68
+      },
+      {
+       "texto": "no",
+       "inicio": 91.68,
+       "fim": 91.84
+      },
+      {
+       "texto": "mundo",
+       "inicio": 91.84,
+       "fim": 92.08
+      },
+      {
+       "texto": "e",
+       "inicio": 92.16,
+       "fim": 92.32
+      },
+      {
+       "texto": "alcançar",
+       "inicio": 92.32,
+       "fim": 92.88
+      },
+      {
+       "texto": "o",
+       "inicio": 92.88,
+       "fim": 93.12
+      },
+      {
+       "texto": "estado",
+       "inicio": 93.12,
+       "fim": 93.52
+      },
+      {
+       "texto": "considerado",
+       "inicio": 93.52,
+       "fim": 94.16
+      },
+      {
+       "texto": "jogável.",
+       "inicio": 94.16,
+       "fim": 94.99
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "texto": "Depois disso, entram outros fatores: até onde o jogador consegue avançar, a fidelidade gráfica, a velocidade e a estabilidade.",
+     "inicio": 94.99,
+     "fim": 103.2,
+     "palavras": [
+      {
+       "texto": "Depois",
+       "inicio": 94.99,
+       "fim": 95.36
+      },
+      {
+       "texto": "disso,",
+       "inicio": 95.36,
+       "fim": 95.76
+      },
+      {
+       "texto": "entram",
+       "inicio": 95.76,
+       "fim": 96.24
+      },
+      {
+       "texto": "outros",
+       "inicio": 96.24,
+       "fim": 96.56
+      },
+      {
+       "texto": "fatores:",
+       "inicio": 96.56,
+       "fim": 97.28
+      },
+      {
+       "texto": "até",
+       "inicio": 97.28,
+       "fim": 97.6
+      },
+      {
+       "texto": "onde",
+       "inicio": 97.6,
+       "fim": 97.84
+      },
+      {
+       "texto": "o",
+       "inicio": 97.84,
+       "fim": 97.92
+      },
+      {
+       "texto": "jogador",
+       "inicio": 97.92,
+       "fim": 98.32
+      },
+      {
+       "texto": "consegue",
+       "inicio": 98.32,
+       "fim": 98.8
+      },
+      {
+       "texto": "avançar,",
+       "inicio": 98.8,
+       "fim": 99.36
+      },
+      {
+       "texto": "a",
+       "inicio": 99.36,
+       "fim": 99.44
+      },
+      {
+       "texto": "fidelidade",
+       "inicio": 99.44,
+       "fim": 100.24
+      },
+      {
+       "texto": "gráfica,",
+       "inicio": 100.24,
+       "fim": 100.96
+      },
+      {
+       "texto": "a",
+       "inicio": 100.96,
+       "fim": 101.04
+      },
+      {
+       "texto": "velocidade",
+       "inicio": 101.04,
+       "fim": 101.76
+      },
+      {
+       "texto": "e",
+       "inicio": 101.76,
+       "fim": 102.0
+      },
+      {
+       "texto": "a",
+       "inicio": 102.0,
+       "fim": 102.24
+      },
+      {
+       "texto": "estabilidade.",
+       "inicio": 102.24,
+       "fim": 103.2
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "texto": "Ou seja, um projeto pode conseguir abrir GTA VI, mas ainda está muito longe de oferecer uma experiência completa.",
+     "inicio": 103.24,
+     "fim": 110.32,
+     "palavras": [
+      {
+       "texto": "Ou",
+       "inicio": 103.24,
+       "fim": 103.44
+      },
+      {
+       "texto": "seja,",
+       "inicio": 103.44,
+       "fim": 103.92
+      },
+      {
+       "texto": "um",
+       "inicio": 103.92,
+       "fim": 104.08
+      },
+      {
+       "texto": "projeto",
+       "inicio": 104.08,
+       "fim": 104.56
+      },
+      {
+       "texto": "pode",
+       "inicio": 104.56,
+       "fim": 104.8
+      },
+      {
+       "texto": "conseguir",
+       "inicio": 104.8,
+       "fim": 105.2
+      },
+      {
+       "texto": "abrir",
+       "inicio": 105.2,
+       "fim": 105.6
+      },
+      {
+       "texto": "GTA",
+       "inicio": 105.6,
+       "fim": 106.16
+      },
+      {
+       "texto": "VI,",
+       "inicio": 106.16,
+       "fim": 106.56
+      },
+      {
+       "texto": "mas",
+       "inicio": 106.56,
+       "fim": 106.8
+      },
+      {
+       "texto": "ainda",
+       "inicio": 106.8,
+       "fim": 107.2
+      },
+      {
+       "texto": "está",
+       "inicio": 107.2,
+       "fim": 107.52
+      },
+      {
+       "texto": "muito",
+       "inicio": 107.52,
+       "fim": 107.76
+      },
+      {
+       "texto": "longe",
+       "inicio": 107.76,
+       "fim": 108.16
+      },
+      {
+       "texto": "de",
+       "inicio": 108.16,
+       "fim": 108.32
+      },
+      {
+       "texto": "oferecer",
+       "inicio": 108.32,
+       "fim": 108.88
+      },
+      {
+       "texto": "uma",
+       "inicio": 108.88,
+       "fim": 109.04
+      },
+      {
+       "texto": "experiência",
+       "inicio": 109.04,
+       "fim": 109.68
+      },
+      {
+       "texto": "completa.",
+       "inicio": 109.68,
+       "fim": 110.32
+      }
+     ]
+    }
+   ],
+   "inicio": 81.21,
+   "fim": 110.41
+  },
+  {
+   "id": "remocoes",
+   "emocao": "tensão",
+   "frases": [
+    {
+     "id": "d1",
+     "texto": "E tem outro problema nessa corrida.",
+     "inicio": 110.41,
+     "fim": 112.51,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 110.41,
+       "fim": 110.56
+      },
+      {
+       "texto": "tem",
+       "inicio": 110.56,
+       "fim": 110.8
+      },
+      {
+       "texto": "outro",
+       "inicio": 110.8,
+       "fim": 111.12
+      },
+      {
+       "texto": "problema",
+       "inicio": 111.12,
+       "fim": 111.44
+      },
+      {
+       "texto": "nessa",
+       "inicio": 111.52,
+       "fim": 111.84
+      },
+      {
+       "texto": "corrida.",
+       "inicio": 111.84,
+       "fim": 112.51
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "texto": "Vários projetos começaram a desaparecer depois de notificações relacionadas a direitos autorais.",
+     "inicio": 112.51,
+     "fim": 118.48,
+     "palavras": [
+      {
+       "texto": "Vários",
+       "inicio": 112.51,
+       "fim": 112.96
+      },
+      {
+       "texto": "projetos",
+       "inicio": 112.96,
+       "fim": 113.52
+      },
+      {
+       "texto": "começaram",
+       "inicio": 113.52,
+       "fim": 114.08
+      },
+      {
+       "texto": "a",
+       "inicio": 114.08,
+       "fim": 114.24
+      },
+      {
+       "texto": "desaparecer",
+       "inicio": 114.24,
+       "fim": 115.04
+      },
+      {
+       "texto": "depois",
+       "inicio": 115.04,
+       "fim": 115.36
+      },
+      {
+       "texto": "de",
+       "inicio": 115.36,
+       "fim": 115.52
+      },
+      {
+       "texto": "notificações",
+       "inicio": 115.52,
+       "fim": 116.32
+      },
+      {
+       "texto": "relacionadas",
+       "inicio": 116.32,
+       "fim": 116.96
+      },
+      {
+       "texto": "a",
+       "inicio": 116.96,
+       "fim": 117.12
+      },
+      {
+       "texto": "direitos",
+       "inicio": 117.12,
+       "fim": 117.68
+      },
+      {
+       "texto": "autorais.",
+       "inicio": 117.68,
+       "fim": 118.48
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "texto": "Na própria página do PortWatch, alguns aparecem na seção de projetos derrubados.",
+     "inicio": 118.48,
+     "fim": 123.36,
+     "palavras": [
+      {
+       "texto": "Na",
+       "inicio": 118.48,
+       "fim": 118.72
+      },
+      {
+       "texto": "própria",
+       "inicio": 118.72,
+       "fim": 119.04
+      },
+      {
+       "texto": "página",
+       "inicio": 119.04,
+       "fim": 119.36
+      },
+      {
+       "texto": "do",
+       "inicio": 119.36,
+       "fim": 119.52
+      },
+      {
+       "texto": "PortWatch,",
+       "inicio": 119.52,
+       "fim": 120.48
+      },
+      {
+       "texto": "alguns",
+       "inicio": 120.48,
+       "fim": 120.8
+      },
+      {
+       "texto": "aparecem",
+       "inicio": 120.8,
+       "fim": 121.2
+      },
+      {
+       "texto": "na",
+       "inicio": 121.28,
+       "fim": 121.44
+      },
+      {
+       "texto": "seção",
+       "inicio": 121.44,
+       "fim": 121.84
+      },
+      {
+       "texto": "de",
+       "inicio": 121.84,
+       "fim": 122.0
+      },
+      {
+       "texto": "projetos",
+       "inicio": 122.0,
+       "fim": 122.56
+      },
+      {
+       "texto": "derrubados.",
+       "inicio": 122.56,
+       "fim": 123.36
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "texto": "Entre eles estão versões que chegaram a ser testadas por centenas de pessoas.",
+     "inicio": 123.52,
+     "fim": 128.0,
+     "palavras": [
+      {
+       "texto": "Entre",
+       "inicio": 123.52,
+       "fim": 123.84
+      },
+      {
+       "texto": "eles",
+       "inicio": 123.84,
+       "fim": 124.0
+      },
+      {
+       "texto": "estão",
+       "inicio": 124.16,
+       "fim": 124.4
+      },
+      {
+       "texto": "versões",
+       "inicio": 124.4,
+       "fim": 124.88
+      },
+      {
+       "texto": "que",
+       "inicio": 124.88,
+       "fim": 125.04
+      },
+      {
+       "texto": "chegaram",
+       "inicio": 125.04,
+       "fim": 125.44
+      },
+      {
+       "texto": "a",
+       "inicio": 125.44,
+       "fim": 125.52
+      },
+      {
+       "texto": "ser",
+       "inicio": 125.52,
+       "fim": 125.76
+      },
+      {
+       "texto": "testadas",
+       "inicio": 125.76,
+       "fim": 126.32
+      },
+      {
+       "texto": "por",
+       "inicio": 126.32,
+       "fim": 126.56
+      },
+      {
+       "texto": "centenas",
+       "inicio": 126.56,
+       "fim": 127.12
+      },
+      {
+       "texto": "de",
+       "inicio": 127.12,
+       "fim": 127.36
+      },
+      {
+       "texto": "pessoas.",
+       "inicio": 127.36,
+       "fim": 128.0
+      }
+     ]
+    },
+    {
+     "id": "d5",
+     "texto": "Mas mesmo com essas remoções, a corrida não parou.",
+     "inicio": 128.0,
+     "fim": 131.44,
+     "palavras": [
+      {
+       "texto": "Mas",
+       "inicio": 128.0,
+       "fim": 128.32
+      },
+      {
+       "texto": "mesmo",
+       "inicio": 128.32,
+       "fim": 128.64
+      },
+      {
+       "texto": "com",
+       "inicio": 128.64,
+       "fim": 128.8
+      },
+      {
+       "texto": "essas",
+       "inicio": 128.8,
+       "fim": 129.04
+      },
+      {
+       "texto": "remoções,",
+       "inicio": 129.04,
+       "fim": 129.92
+      },
+      {
+       "texto": "a",
+       "inicio": 129.92,
+       "fim": 130.0
+      },
+      {
+       "texto": "corrida",
+       "inicio": 130.0,
+       "fim": 130.56
+      },
+      {
+       "texto": "não",
+       "inicio": 130.56,
+       "fim": 130.8
+      },
+      {
+       "texto": "parou.",
+       "inicio": 130.8,
+       "fim": 131.44
+      }
+     ]
+    }
+   ],
+   "inicio": 110.41,
+   "fim": 131.46
+  },
+  {
+   "id": "caminhos",
+   "emocao": "virada",
+   "frases": [
+    {
+     "id": "c1",
+     "texto": "Novos projetos continuam tentando encontrar maneiras diferentes de executar o jogo.",
+     "inicio": 131.46,
+     "fim": 136.24,
+     "palavras": [
+      {
+       "texto": "Novos",
+       "inicio": 131.46,
+       "fim": 131.92
+      },
+      {
+       "texto": "projetos",
+       "inicio": 131.92,
+       "fim": 132.56
+      },
+      {
+       "texto": "continuam",
+       "inicio": 132.56,
+       "fim": 133.12
+      },
+      {
+       "texto": "tentando",
+       "inicio": 133.12,
+       "fim": 133.6
+      },
+      {
+       "texto": "encontrar",
+       "inicio": 133.6,
+       "fim": 134.0
+      },
+      {
+       "texto": "maneiras",
+       "inicio": 134.0,
+       "fim": 134.48
+      },
+      {
+       "texto": "diferentes",
+       "inicio": 134.48,
+       "fim": 135.04
+      },
+      {
+       "texto": "de",
+       "inicio": 135.04,
+       "fim": 135.2
+      },
+      {
+       "texto": "executar",
+       "inicio": 135.2,
+       "fim": 135.68
+      },
+      {
+       "texto": "o",
+       "inicio": 135.68,
+       "fim": 135.76
+      },
+      {
+       "texto": "jogo.",
+       "inicio": 135.76,
+       "fim": 136.24
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "texto": "Alguns focam em placas NVIDIA, outros em AMD.",
+     "inicio": 136.24,
+     "fim": 139.36,
+     "palavras": [
+      {
+       "texto": "Alguns",
+       "inicio": 136.24,
+       "fim": 136.56
+      },
+      {
+       "texto": "focam",
+       "inicio": 136.56,
+       "fim": 136.96
+      },
+      {
+       "texto": "em",
+       "inicio": 136.96,
+       "fim": 137.12
+      },
+      {
+       "texto": "placas",
+       "inicio": 137.12,
+       "fim": 137.36
+      },
+      {
+       "texto": "NVIDIA,",
+       "inicio": 137.52,
+       "fim": 138.24
+      },
+      {
+       "texto": "outros",
+       "inicio": 138.24,
+       "fim": 138.56
+      },
+      {
+       "texto": "em",
+       "inicio": 138.56,
+       "fim": 138.72
+      },
+      {
+       "texto": "AMD.",
+       "inicio": 138.72,
+       "fim": 139.36
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "texto": "E há iniciativas que tentam melhorar compatibilidade, desempenho e uso de memória.",
+     "inicio": 139.36,
+     "fim": 144.64,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 139.36,
+       "fim": 139.6
+      },
+      {
+       "texto": "há",
+       "inicio": 139.6,
+       "fim": 139.76
+      },
+      {
+       "texto": "iniciativas",
+       "inicio": 139.76,
+       "fim": 140.4
+      },
+      {
+       "texto": "que",
+       "inicio": 140.4,
+       "fim": 140.56
+      },
+      {
+       "texto": "tentam",
+       "inicio": 140.56,
+       "fim": 140.96
+      },
+      {
+       "texto": "melhorar",
+       "inicio": 140.96,
+       "fim": 141.44
+      },
+      {
+       "texto": "compatibilidade,",
+       "inicio": 141.44,
+       "fim": 142.64
+      },
+      {
+       "texto": "desempenho",
+       "inicio": 142.64,
+       "fim": 143.36
+      },
+      {
+       "texto": "e",
+       "inicio": 143.36,
+       "fim": 143.52
+      },
+      {
+       "texto": "uso",
+       "inicio": 143.52,
+       "fim": 143.84
+      },
+      {
+       "texto": "de",
+       "inicio": 143.84,
+       "fim": 143.92
+      },
+      {
+       "texto": "memória.",
+       "inicio": 143.92,
+       "fim": 144.64
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "texto": "E isso mostra como a comunidade está trabalhando em caminhos diferentes para chegar ao mesmo objetivo.",
+     "inicio": 144.64,
+     "fim": 150.64,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 144.64,
+       "fim": 144.8
+      },
+      {
+       "texto": "isso",
+       "inicio": 144.8,
+       "fim": 145.12
+      },
+      {
+       "texto": "mostra",
+       "inicio": 145.12,
+       "fim": 145.6
+      },
+      {
+       "texto": "como",
+       "inicio": 145.6,
+       "fim": 145.84
+      },
+      {
+       "texto": "a",
+       "inicio": 145.84,
+       "fim": 145.92
+      },
+      {
+       "texto": "comunidade",
+       "inicio": 145.92,
+       "fim": 146.56
+      },
+      {
+       "texto": "está",
+       "inicio": 146.56,
+       "fim": 146.8
+      },
+      {
+       "texto": "trabalhando",
+       "inicio": 146.8,
+       "fim": 147.28
+      },
+      {
+       "texto": "em",
+       "inicio": 147.28,
+       "fim": 147.44
+      },
+      {
+       "texto": "caminhos",
+       "inicio": 147.44,
+       "fim": 147.92
+      },
+      {
+       "texto": "diferentes",
+       "inicio": 147.92,
+       "fim": 148.56
+      },
+      {
+       "texto": "para",
+       "inicio": 148.56,
+       "fim": 148.8
+      },
+      {
+       "texto": "chegar",
+       "inicio": 148.8,
+       "fim": 149.28
+      },
+      {
+       "texto": "ao",
+       "inicio": 149.28,
+       "fim": 149.44
+      },
+      {
+       "texto": "mesmo",
+       "inicio": 149.44,
+       "fim": 149.76
+      },
+      {
+       "texto": "objetivo.",
+       "inicio": 149.76,
+       "fim": 150.64
+      }
+     ]
+    }
+   ],
+   "inicio": 131.46,
+   "fim": 150.67
+  },
+  {
+   "id": "diferenca",
+   "emocao": "claro e firme",
+   "frases": [
+    {
+     "id": "p1",
+     "texto": "Só que existe uma diferença enorme entre conseguir executar uma parte de GTA VI e ter um port completo para PC.",
+     "inicio": 150.67,
+     "fim": 158.19,
+     "palavras": [
+      {
+       "texto": "Só",
+       "inicio": 150.67,
+       "fim": 150.88
+      },
+      {
+       "texto": "que",
+       "inicio": 150.88,
+       "fim": 151.04
+      },
+      {
+       "texto": "existe",
+       "inicio": 151.04,
+       "fim": 151.44
+      },
+      {
+       "texto": "uma",
+       "inicio": 151.44,
+       "fim": 151.6
+      },
+      {
+       "texto": "diferença",
+       "inicio": 151.6,
+       "fim": 152.16
+      },
+      {
+       "texto": "enorme",
+       "inicio": 152.16,
+       "fim": 152.72
+      },
+      {
+       "texto": "entre",
+       "inicio": 152.72,
+       "fim": 153.04
+      },
+      {
+       "texto": "conseguir",
+       "inicio": 153.04,
+       "fim": 153.52
+      },
+      {
+       "texto": "executar",
+       "inicio": 153.52,
+       "fim": 154.16
+      },
+      {
+       "texto": "uma",
+       "inicio": 154.16,
+       "fim": 154.32
+      },
+      {
+       "texto": "parte",
+       "inicio": 154.32,
+       "fim": 154.56
+      },
+      {
+       "texto": "de",
+       "inicio": 154.56,
+       "fim": 154.8
+      },
+      {
+       "texto": "GTA",
+       "inicio": 154.8,
+       "fim": 155.36
+      },
+      {
+       "texto": "VI",
+       "inicio": 155.36,
+       "fim": 155.76
+      },
+      {
+       "texto": "e",
+       "inicio": 155.76,
+       "fim": 155.92
+      },
+      {
+       "texto": "ter",
+       "inicio": 155.92,
+       "fim": 156.08
+      },
+      {
+       "texto": "um",
+       "inicio": 156.08,
+       "fim": 156.24
+      },
+      {
+       "texto": "port",
+       "inicio": 156.24,
+       "fim": 156.56
+      },
+      {
+       "texto": "completo",
+       "inicio": 156.72,
+       "fim": 157.2
+      },
+      {
+       "texto": "para",
+       "inicio": 157.2,
+       "fim": 157.52
+      },
+      {
+       "texto": "PC.",
+       "inicio": 157.52,
+       "fim": 158.19
+      }
+     ]
+    },
+    {
+     "id": "p2",
+     "texto": "Os próprios números do PortWatch deixam isso claro.",
+     "inicio": 158.19,
+     "fim": 161.36,
+     "palavras": [
+      {
+       "texto": "Os",
+       "inicio": 158.19,
+       "fim": 158.4
+      },
+      {
+       "texto": "próprios",
+       "inicio": 158.4,
+       "fim": 158.8
+      },
+      {
+       "texto": "números",
+       "inicio": 158.8,
+       "fim": 159.12
+      },
+      {
+       "texto": "do",
+       "inicio": 159.12,
+       "fim": 159.28
+      },
+      {
+       "texto": "PortWatch",
+       "inicio": 159.28,
+       "fim": 160.24
+      },
+      {
+       "texto": "deixam",
+       "inicio": 160.24,
+       "fim": 160.64
+      },
+      {
+       "texto": "isso",
+       "inicio": 160.64,
+       "fim": 160.88
+      },
+      {
+       "texto": "claro.",
+       "inicio": 160.88,
+       "fim": 161.36
+      }
+     ]
+    },
+    {
+     "id": "p3",
+     "texto": "A pontuação máxima representa o jogo inteiro, concluído, funcionando e com desempenho adequado.",
+     "inicio": 161.43,
+     "fim": 167.61,
+     "palavras": [
+      {
+       "texto": "A",
+       "inicio": 161.43,
+       "fim": 161.52
+      },
+      {
+       "texto": "pontuação",
+       "inicio": 161.52,
+       "fim": 162.16
+      },
+      {
+       "texto": "máxima",
+       "inicio": 162.16,
+       "fim": 162.64
+      },
+      {
+       "texto": "representa",
+       "inicio": 162.64,
+       "fim": 163.2
+      },
+      {
+       "texto": "o",
+       "inicio": 163.2,
+       "fim": 163.28
+      },
+      {
+       "texto": "jogo",
+       "inicio": 163.28,
+       "fim": 163.6
+      },
+      {
+       "texto": "inteiro,",
+       "inicio": 163.6,
+       "fim": 164.08
+      },
+      {
+       "texto": "concluído,",
+       "inicio": 164.24,
+       "fim": 165.12
+      },
+      {
+       "texto": "funcionando",
+       "inicio": 165.12,
+       "fim": 165.76
+      },
+      {
+       "texto": "e",
+       "inicio": 165.76,
+       "fim": 165.92
+      },
+      {
+       "texto": "com",
+       "inicio": 165.92,
+       "fim": 166.08
+      },
+      {
+       "texto": "desempenho",
+       "inicio": 166.16,
+       "fim": 166.8
+      },
+      {
+       "texto": "adequado.",
+       "inicio": 166.8,
+       "fim": 167.61
+      }
+     ]
+    }
+   ],
+   "inicio": 150.67,
+   "fim": 167.61
+  },
+  {
+   "id": "final",
+   "emocao": "expectativa",
+   "frases": [
+    {
+     "id": "f1",
+     "texto": "Então, apesar dos números impressionantes, GTA VI ainda não está oficialmente disponível para PC.",
+     "inicio": 167.61,
+     "fim": 174.48,
+     "palavras": [
+      {
+       "texto": "Então,",
+       "inicio": 167.61,
+       "fim": 168.16
+      },
+      {
+       "texto": "apesar",
+       "inicio": 168.16,
+       "fim": 168.48
+      },
+      {
+       "texto": "dos",
+       "inicio": 168.64,
+       "fim": 168.8
+      },
+      {
+       "texto": "números",
+       "inicio": 168.8,
+       "fim": 169.36
+      },
+      {
+       "texto": "impressionantes,",
+       "inicio": 169.36,
+       "fim": 170.4
+      },
+      {
+       "texto": "GTA",
+       "inicio": 170.4,
+       "fim": 170.96
+      },
+      {
+       "texto": "VI",
+       "inicio": 170.96,
+       "fim": 171.36
+      },
+      {
+       "texto": "ainda",
+       "inicio": 171.36,
+       "fim": 171.68
+      },
+      {
+       "texto": "não",
+       "inicio": 171.68,
+       "fim": 172.0
+      },
+      {
+       "texto": "está",
+       "inicio": 172.0,
+       "fim": 172.24
+      },
+      {
+       "texto": "oficialmente",
+       "inicio": 172.24,
+       "fim": 172.96
+      },
+      {
+       "texto": "disponível",
+       "inicio": 172.96,
+       "fim": 173.6
+      },
+      {
+       "texto": "para",
+       "inicio": 173.6,
+       "fim": 173.84
+      },
+      {
+       "texto": "PC.",
+       "inicio": 173.84,
+       "fim": 174.48
+      }
+     ]
+    },
+    {
+     "id": "f2",
+     "texto": "Mas agora fica a pergunta:",
+     "inicio": 174.53,
+     "fim": 176.24,
+     "palavras": [
+      {
+       "texto": "Mas",
+       "inicio": 174.53,
+       "fim": 174.8
+      },
+      {
+       "texto": "agora",
+       "inicio": 174.8,
+       "fim": 175.04
+      },
+      {
+       "texto": "fica",
+       "inicio": 175.04,
+       "fim": 175.44
+      },
+      {
+       "texto": "a",
+       "inicio": 175.44,
+       "fim": 175.52
+      },
+      {
+       "texto": "pergunta:",
+       "inicio": 175.52,
+       "fim": 176.24
+      }
+     ]
+    },
+    {
+     "id": "f3",
+     "texto": "será que algum desses projetos vai conseguir chegar a uma versão realmente jogável antes da Rockstar lançar o jogo oficialmente no computador?",
+     "inicio": 176.34,
+     "fim": 184.32,
+     "palavras": [
+      {
+       "texto": "será",
+       "inicio": 176.34,
+       "fim": 176.56
+      },
+      {
+       "texto": "que",
+       "inicio": 176.56,
+       "fim": 176.8
+      },
+      {
+       "texto": "algum",
+       "inicio": 176.8,
+       "fim": 177.04
+      },
+      {
+       "texto": "desses",
+       "inicio": 177.04,
+       "fim": 177.44
+      },
+      {
+       "texto": "projetos",
+       "inicio": 177.44,
+       "fim": 178.0
+      },
+      {
+       "texto": "vai",
+       "inicio": 178.0,
+       "fim": 178.24
+      },
+      {
+       "texto": "conseguir",
+       "inicio": 178.24,
+       "fim": 178.72
+      },
+      {
+       "texto": "chegar",
+       "inicio": 178.72,
+       "fim": 179.04
+      },
+      {
+       "texto": "a",
+       "inicio": 179.04,
+       "fim": 179.12
+      },
+      {
+       "texto": "uma",
+       "inicio": 179.12,
+       "fim": 179.28
+      },
+      {
+       "texto": "versão",
+       "inicio": 179.28,
+       "fim": 179.76
+      },
+      {
+       "texto": "realmente",
+       "inicio": 179.76,
+       "fim": 180.08
+      },
+      {
+       "texto": "jogável",
+       "inicio": 180.16,
+       "fim": 180.8
+      },
+      {
+       "texto": "antes",
+       "inicio": 180.8,
+       "fim": 181.12
+      },
+      {
+       "texto": "da",
+       "inicio": 181.12,
+       "fim": 181.28
+      },
+      {
+       "texto": "Rockstar",
+       "inicio": 181.28,
+       "fim": 181.76
+      },
+      {
+       "texto": "lançar",
+       "inicio": 181.92,
+       "fim": 182.32
+      },
+      {
+       "texto": "o",
+       "inicio": 182.32,
+       "fim": 182.4
+      },
+      {
+       "texto": "jogo",
+       "inicio": 182.4,
+       "fim": 182.72
+      },
+      {
+       "texto": "oficialmente",
+       "inicio": 182.72,
+       "fim": 183.44
+      },
+      {
+       "texto": "no",
+       "inicio": 183.44,
+       "fim": 183.6
+      },
+      {
+       "texto": "computador?",
+       "inicio": 183.6,
+       "fim": 184.32
+      }
+     ]
+    },
+    {
+     "id": "f4",
+     "texto": "Porque essa corrida já está acontecendo.",
+     "inicio": 184.36,
+     "fim": 186.88,
+     "palavras": [
+      {
+       "texto": "Porque",
+       "inicio": 184.36,
+       "fim": 184.64
+      },
+      {
+       "texto": "essa",
+       "inicio": 184.64,
+       "fim": 184.88
+      },
+      {
+       "texto": "corrida",
+       "inicio": 184.88,
+       "fim": 185.44
+      },
+      {
+       "texto": "já",
+       "inicio": 185.44,
+       "fim": 185.76
+      },
+      {
+       "texto": "está",
+       "inicio": 185.76,
+       "fim": 186.0
+      },
+      {
+       "texto": "acontecendo.",
+       "inicio": 186.0,
+       "fim": 186.88
+      }
+     ]
+    },
+    {
+     "id": "f5",
+     "texto": "E cada atualização pode mudar completamente o ranking.",
+     "inicio": 186.89,
+     "fim": 190.38,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 186.89,
+       "fim": 187.12
+      },
+      {
+       "texto": "cada",
+       "inicio": 187.12,
+       "fim": 187.44
+      },
+      {
+       "texto": "atualização",
+       "inicio": 187.44,
+       "fim": 188.24
+      },
+      {
+       "texto": "pode",
+       "inicio": 188.24,
+       "fim": 188.56
+      },
+      {
+       "texto": "mudar",
+       "inicio": 188.56,
+       "fim": 189.04
+      },
+      {
+       "texto": "completamente",
+       "inicio": 189.04,
+       "fim": 189.76
+      },
+      {
+       "texto": "o",
+       "inicio": 189.76,
+       "fim": 189.92
+      },
+      {
+       "texto": "ranking.",
+       "inicio": 189.92,
+       "fim": 190.38
+      }
+     ]
+    }
+   ],
+   "inicio": 167.61,
+   "fim": 190.5894
+  }
+ ]
+}

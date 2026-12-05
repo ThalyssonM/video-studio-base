@@ -1,0 +1,214 @@
+{
+ "titulo": "LPV · GTA VI no PC: a corrida do PortWatch VI",
+ "fonte": "ElevenLabs · voz Victor Pinho (Jovial and Energetic) · arquivo fornecido pelo canal, usado inteiro e sem alteração de velocidade",
+ "cenas": [
+  {
+   "id": "abertura",
+   "emocao": "curioso",
+   "frases": [
+    {
+     "id": "a1",
+     "texto": "GTA VI ainda não tem uma versão oficial para PC,"
+    },
+    {
+     "id": "a2",
+     "texto": "mas a comunidade já está tentando fazer o jogo rodar no Windows."
+    }
+   ]
+  },
+  {
+   "id": "gancho",
+   "emocao": "revelação",
+   "frases": [
+    {
+     "id": "b1",
+     "texto": "E um dos projetos chegou a aparecer com uma pontuação de 78,3% em um ranking comunitário."
+    },
+    {
+     "id": "b2",
+     "texto": "Sim, quase 80%!"
+    },
+    {
+     "id": "b3",
+     "texto": "Mas calma, porque essa porcentagem não significa que GTA VI está 80% pronto para PC."
+    },
+    {
+     "id": "b4",
+     "texto": "E a história por trás desses números é muito mais interessante."
+    }
+   ]
+  },
+  {
+   "id": "origem",
+   "emocao": "suspense",
+   "frases": [
+    {
+     "id": "o1",
+     "texto": "Tudo começou com uma build de GTA VI feita para Xbox Series, que acabou vazando."
+    },
+    {
+     "id": "o2",
+     "texto": "Em vez de esperar por uma versão oficial, desenvolvedores começaram a tentar executar essa versão no computador."
+    }
+   ]
+  },
+  {
+   "id": "desafio",
+   "emocao": "explicativo",
+   "frases": [
+    {
+     "id": "x1",
+     "texto": "Só que não é simplesmente instalar o jogo e apertar Play."
+    },
+    {
+     "id": "x2",
+     "texto": "O Xbox e o PC usam sistemas diferentes."
+    },
+    {
+     "id": "x3",
+     "texto": "Então, esses projetos precisam criar formas de traduzir ou reproduzir funções do console para que o jogo consiga funcionar no Windows."
+    }
+   ]
+  },
+  {
+   "id": "ranking",
+   "emocao": "empolgado",
+   "frases": [
+    {
+     "id": "r1",
+     "texto": "E foi aí que começou uma verdadeira corrida."
+    },
+    {
+     "id": "r2",
+     "texto": "No ranking do PortWatch VI, o Victory-xmem apareceu na primeira posição, com 78,3%."
+    },
+    {
+     "id": "r3",
+     "texto": "Logo atrás, estavam projetos como Darner, com 75,2%, ReVIctory, com 75%, e Arbor-mix, com 72,4%."
+    },
+    {
+     "id": "r4",
+     "texto": "O ranking também mostrava dezenas de versões em desenvolvimento e milhares de testes realizados pela comunidade."
+    }
+   ]
+  },
+  {
+   "id": "significado",
+   "emocao": "claro",
+   "frases": [
+    {
+     "id": "s1",
+     "texto": "Mas o que significa esse progresso?"
+    },
+    {
+     "id": "s2",
+     "texto": "O PortWatch não mede apenas se o jogo abre."
+    },
+    {
+     "id": "s3",
+     "texto": "A pontuação considera etapas como conseguir executar o programa, chegar ao menu, entrar no mundo e alcançar o estado considerado jogável."
+    },
+    {
+     "id": "s4",
+     "texto": "Depois disso, entram outros fatores: até onde o jogador consegue avançar, a fidelidade gráfica, a velocidade e a estabilidade."
+    },
+    {
+     "id": "s5",
+     "texto": "Ou seja, um projeto pode conseguir abrir GTA VI, mas ainda está muito longe de oferecer uma experiência completa."
+    }
+   ]
+  },
+  {
+   "id": "remocoes",
+   "emocao": "tensão",
+   "frases": [
+    {
+     "id": "d1",
+     "texto": "E tem outro problema nessa corrida."
+    },
+    {
+     "id": "d2",
+     "texto": "Vários projetos começaram a desaparecer depois de notificações relacionadas a direitos autorais."
+    },
+    {
+     "id": "d3",
+     "texto": "Na própria página do PortWatch, alguns aparecem na seção de projetos derrubados."
+    },
+    {
+     "id": "d4",
+     "texto": "Entre eles estão versões que chegaram a ser testadas por centenas de pessoas."
+    },
+    {
+     "id": "d5",
+     "texto": "Mas mesmo com essas remoções, a corrida não parou."
+    }
+   ]
+  },
+  {
+   "id": "caminhos",
+   "emocao": "virada",
+   "frases": [
+    {
+     "id": "c1",
+     "texto": "Novos projetos continuam tentando encontrar maneiras diferentes de executar o jogo."
+    },
+    {
+     "id": "c2",
+     "texto": "Alguns focam em placas NVIDIA, outros em AMD."
+    },
+    {
+     "id": "c3",
+     "texto": "E há iniciativas que tentam melhorar compatibilidade, desempenho e uso de memória."
+    },
+    {
+     "id": "c4",
+     "texto": "E isso mostra como a comunidade está trabalhando em caminhos diferentes para chegar ao mesmo objetivo."
+    }
+   ]
+  },
+  {
+   "id": "diferenca",
+   "emocao": "claro e firme",
+   "frases": [
+    {
+     "id": "p1",
+     "texto": "Só que existe uma diferença enorme entre conseguir executar uma parte de GTA VI e ter um port completo para PC."
+    },
+    {
+     "id": "p2",
+     "texto": "Os próprios números do PortWatch deixam isso claro."
+    },
+    {
+     "id": "p3",
+     "texto": "A pontuação máxima representa o jogo inteiro, concluído, funcionando e com desempenho adequado."
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "emocao": "expectativa",
+   "frases": [
+    {
+     "id": "f1",
+     "texto": "Então, apesar dos números impressionantes, GTA VI ainda não está oficialmente disponível para PC."
+    },
+    {
+     "id": "f2",
+     "texto": "Mas agora fica a pergunta:"
+    },
+    {
+     "id": "f3",
+     "texto": "será que algum desses projetos vai conseguir chegar a uma versão realmente jogável antes da Rockstar lançar o jogo oficialmente no computador?"
+    },
+    {
+     "id": "f4",
+     "texto": "Porque essa corrida já está acontecendo."
+    },
+    {
+     "id": "f5",
+     "texto": "E cada atualização pode mudar completamente o ranking."
+    }
+   ]
+  }
+ ]
+}

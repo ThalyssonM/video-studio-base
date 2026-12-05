@@ -26,7 +26,7 @@ const pista = (p: number, u: number) => {
 const frac = (v: number) => v - Math.floor(v);
 
 /** Gabinete de PC com painel de vidro e ventoinhas girando. */
-const PcTower: React.FC<{ frame: number; height: number; on: number }> = ({ frame, height, on }) => {
+export const PcTower: React.FC<{ frame: number; height: number; on: number }> = ({ frame, height, on }) => {
   const w = height * 0.46;
   const inner = w * 0.84;
   const fan = inner * 0.74;
@@ -93,7 +93,7 @@ const PcTower: React.FC<{ frame: number; height: number; on: number }> = ({ fram
 };
 
 /** Teclado e mouse genéricos, deitados na mesa. */
-const Desk: React.FC<{ width: number; on: number }> = ({ width, on }) => (
+export const Desk: React.FC<{ width: number; on: number }> = ({ width, on }) => (
   <div style={{ display: "flex", alignItems: "center", gap: width * 0.05 }}>
     <div
       style={{
@@ -121,7 +121,7 @@ const Desk: React.FC<{ width: number; on: number }> = ({ width, on }) => (
 );
 
 /** Corredor na pista: bola de luz com rastro. */
-const Runner: React.FC<{ size: number; lead?: boolean; children?: React.ReactNode }> = ({ size, lead, children }) => (
+export const Runner: React.FC<{ size: number; lead?: boolean; children?: React.ReactNode }> = ({ size, lead, children }) => (
   <div
     style={{
       width: size,

@@ -95,6 +95,12 @@ sobre o Whisper que usa apenas assets já presentes em `public/`.
 
 Todos os templates e produções seguem [`docs/DIRECAO_VISUAL.md`](docs/DIRECAO_VISUAL.md).
 
+Os vídeos do canal **LPV** (documentários verticais montados sobre uma narração
+pronta) seguem também [`STYLE_GUIDE.md`](STYLE_GUIDE.md): identidade da série,
+componentes reutilizáveis, sincronia com a narração, trilha, revisão e render.
+Ferramentas de revisão: `scripts/lpv-quadros.mjs` (quadros de teste) e
+`scripts/lpv-folha-contato.py` (folha de contato).
+
 ## Requisitos
 
 - Node.js `^20.19.0 || ^22.13.0 || >=24`

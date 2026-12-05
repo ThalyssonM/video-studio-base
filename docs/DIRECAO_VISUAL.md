@@ -4,6 +4,10 @@ Documento normativo: orienta **todos** os templates, cenas e produções.
 Valores implementados em `src/config/theme.ts` (cores, tipografia, movimento)
 e `src/config/layout.ts` (composição). Em caso de divergência, o código é a fonte.
 
+Para os documentários do canal LPV (palco 3D, cartões de vidro, frase falada
+sincronizada à narração), o padrão detalhado da série está em
+[`STYLE_GUIDE.md`](../STYLE_GUIDE.md).
+
 ## Princípios
 
 - **Moderno, tecnológico, educativo e dinâmico**, mantendo a simplicidade:

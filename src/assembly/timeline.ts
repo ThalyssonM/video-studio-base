@@ -44,7 +44,13 @@ export const validateScript = (script: VideoScript): void => {
         (d.kind === "checklist" && !d.items?.length) ||
         (d.kind === "bars" && !d.bars?.length) ||
         (d.kind === "line" && (d.points?.length ?? 0) < 2) ||
-        (d.kind === "prompt" && !d.text);
+        (d.kind === "prompt" && !d.text) ||
+        (d.kind === "stream" && !d.unlocks?.length) ||
+        (d.kind === "chat" && !d.messages?.length) ||
+        (d.kind === "quote" && !d.parts?.length) ||
+        (d.kind === "cards" && !d.items?.length) ||
+        (d.kind === "removal" && !d.items?.length) ||
+        (d.kind === "poll" && !d.options?.length);
       if (empty) {
         throw new Error(
           `A cena "${scene.id}" tem a demonstração "${d.kind}" vazia.`,

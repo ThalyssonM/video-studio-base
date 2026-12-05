@@ -1,5 +1,6 @@
 import type {
   Caption,
+  ExplainerSceneSpec,
   SceneSpec,
   SoundEffect,
   VideoScript,
@@ -39,6 +40,10 @@ export const validateProduction = (p: Production, slug: string): void => {
     );
   }
   for (const { role, segment } of orderedSegments(p)) {
+    if (p.narration && !(segment.durationInSeconds! > 0))
+      throw new Error(
+        `${where}: com "narration" única, o segmento "${role}" precisa de "durationInSeconds".`,
+      );
     if (!segment.text?.trim())
       throw new Error(`${where}: segmento "${role}" sem "text".`);
     if (!segment.visual?.type)
@@ -84,6 +89,7 @@ export const buildScript = (
   const captions: Caption[] = [];
   const soundEffects: SoundEffect[] = [];
   let startSeconds = 0;
+  let previousGesture: ExplainerSceneSpec["gesture"];
   const segments = orderedSegments(p);
   const stepTotal = Math.max(
     0,
@@ -95,7 +101,15 @@ export const buildScript = (
   );
 
   for (const { role, segment } of segments) {
-    const speech = speechSeconds(segment, narrationSeconds);
+    // Palavras do trecho em tempo local da cena (narração única).
+    const phraseWords = segment.words?.map((w) => ({
+      text: w.text,
+      startMs: Math.max(0, w.startMs - startSeconds * 1000),
+      endMs: Math.max(0, w.endMs - startSeconds * 1000),
+    }));
+    const speech = phraseWords?.length
+      ? phraseWords[phraseWords.length - 1].endMs / 1000
+      : speechSeconds(segment, narrationSeconds);
     const duration =
       segment.durationInSeconds ??
       Math.max(MIN_SCENE_SECONDS, speech + PADDING_SECONDS);
@@ -111,10 +125,15 @@ export const buildScript = (
         ? {
             phrase: segment.text,
             phraseSeconds: Math.min(speech, duration),
+            phraseWords,
+            previousGesture,
             stepTotal,
           }
         : {}),
     } as SceneSpec);
+    if (segment.visual.type === "explainer") {
+      previousGesture = segment.visual.gesture ?? "idle";
+    }
 
     // Cenas explainer já mostram a fala na frase principal: sem legenda duplicada.
     if (p.captions !== false && !isExplainer) {
@@ -140,7 +159,8 @@ export const buildScript = (
     title: p.title,
     scenes,
     captions,
-    soundEffects,
+    soundEffects: [...soundEffects, ...(p.soundEffects ?? [])],
+    narration: p.narration ? { src: p.narration } : undefined,
     music: p.music,
     showSafeZones: p.showSafeZones ?? false,
   };

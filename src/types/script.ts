@@ -64,6 +64,16 @@ export type RobotExpression = "neutral" | "happy" | "surprised" | "thinking";
 /** Gestos do robô apresentador. */
 export type RobotGesture = "idle" | "point" | "celebrate";
 
+/** Elemento que entra num instante da cena (segundos desde o início da cena). */
+export type Timed = { text: string; at: number };
+
+/** Mensagem de chat (demonstração "chat"). */
+export type ChatMessage = Timed & {
+  author: string;
+  /** Estilo da mensagem: espectador, streamer ou conta oficial (destaque). */
+  role?: "viewer" | "streamer" | "official";
+};
+
 /** Conteúdos da janela de demonstração. */
 export type DemoContent =
   | {
@@ -89,6 +99,82 @@ export type DemoContent =
       /** Destaque exibido no canto (ex.: "+40%"). */
       highlight?: string;
       unit?: string;
+      /** "down" pinta o destaque de laranja (queda); padrão "up" (verde). */
+      trend?: "up" | "down";
+    }
+  | {
+      /** Valor que conta de 0 até `value`, itens e carimbo. */
+      kind: "price";
+      label: string;
+      currency: string;
+      value: number;
+      suffix?: string;
+      countAt: number;
+      countSeconds: number;
+      items?: Timed[];
+      stamp?: Timed;
+    }
+  | {
+      /** Tela de transmissão ao vivo com conteúdos sendo liberados. */
+      kind: "stream";
+      title: string;
+      channel: Timed;
+      unlocks: Timed[];
+    }
+  | {
+      kind: "chat";
+      messages: ChatMessage[];
+      /** Indicador "digitando…" de um autor. */
+      typing?: { author: string; at: number };
+    }
+  | {
+      /** Citação em destaque, revelada em partes, com tradução. */
+      kind: "quote";
+      author: string;
+      source: string;
+      parts: Timed[];
+      translation?: Timed;
+    }
+  | {
+      /** Dois lados comparados (ex.: quem ganha × quem paga). */
+      kind: "compare";
+      left: { label: string; value: string; caption: string; at: number };
+      right: { label: string; value: string; caption: string; at: number };
+      /** Fichas que se empilham no lado direito. */
+      chips?: { text: string; at: number; count: number };
+    }
+  | {
+      /** Medidor que enche entre `from` e `to` (0–100). */
+      kind: "meter";
+      label: string;
+      from: number;
+      to: number;
+      fillAt: number;
+      fillSeconds: number;
+      reactions?: Timed[];
+      stamp?: Timed;
+    }
+  | {
+      /** Cartões que entram em sequência, com etiqueta opcional. */
+      kind: "cards";
+      items: (Timed & { tag?: string; icon?: string })[];
+    }
+  | {
+      /** Inventário cujos itens são removidos, seguido de um aviso. */
+      kind: "removal";
+      title: string;
+      items: string[];
+      removeAt: number;
+      stamp: string;
+      intro?: Timed;
+      note?: Timed;
+    }
+  | {
+      /** Pergunta final com duas opções e chamada para comentar. */
+      kind: "poll";
+      question: Timed;
+      options: (Timed & { icon: string })[];
+      cta: Timed;
     };
 
 /**
@@ -106,8 +192,17 @@ export type ExplainerSceneSpec = SceneBase & {
   keywords?: string[];
   expression?: RobotExpression;
   gesture?: RobotGesture;
+  /** Movimento de câmera sutil sobre a cena inteira. Padrão: nenhum. */
+  camera?: CameraMove;
+  /** Gesto da cena anterior (continuidade do braço; preenchido automaticamente). */
+  previousGesture?: RobotGesture;
   /** Frase falada (preenchida a partir do texto do segmento). */
   phrase?: string;
+  /**
+   * Tempo real de cada palavra da frase, relativo ao início da cena
+   * (preenchido a partir da transcrição do segmento, quando houver).
+   */
+  phraseWords?: Caption[];
   /** Duração da fala, em segundos (preenchida automaticamente). */
   phraseSeconds?: number;
   /** Total de etapas do vídeo (preenchido automaticamente). */

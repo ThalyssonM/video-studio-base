@@ -1,4 +1,4 @@
-import { interpolate, useCurrentFrame } from "remotion";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { THEME } from "../../config/theme";
 import { LAYOUT } from "../../config/layout";
 import { SAFE_ZONE } from "../../config/video";
@@ -10,6 +10,11 @@ type Props = {
   speechFrames: number;
   keywords?: string[];
   maxWordsPerGroup?: number;
+  /**
+   * Início real de cada palavra, em ms desde o início da cena (transcrição).
+   * Quando informado, substitui a distribuição proporcional ao texto.
+   */
+  wordStartsMs?: number[];
 };
 
 const normalize = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
@@ -100,19 +105,25 @@ export const KineticHeadline: React.FC<Props> = ({
   speechFrames,
   keywords = [],
   maxWordsPerGroup = 3,
+  wordStartsMs,
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const words = text.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return null;
 
-  // Início de cada palavra proporcional ao número de caracteres.
+  // Início de cada palavra: tempo real da transcrição ou, sem ela,
+  // proporcional ao número de caracteres.
   const totalChars = words.reduce((n, w) => n + w.length + 1, 0);
   let acc = 0;
-  const starts = words.map((w) => {
-    const s = Math.round((acc / totalChars) * speechFrames);
-    acc += w.length + 1;
-    return s;
-  });
+  const starts =
+    wordStartsMs && wordStartsMs.length === words.length
+      ? wordStartsMs.map((ms) => Math.round((ms / 1000) * fps))
+      : words.map((w) => {
+          const s = Math.round((acc / totalChars) * speechFrames);
+          acc += w.length + 1;
+          return s;
+        });
 
   const currentWord = Math.max(0, starts.filter((s) => s <= frame).length - 1);
   const groups = groupWords(words, maxWordsPerGroup);

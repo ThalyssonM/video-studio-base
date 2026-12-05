@@ -38,6 +38,19 @@ export const calculateProductionMetadata: CalculateMetadataFunction<
   }
   const script = buildScript(props.production, narrationSeconds);
   validateScript(script);
+  // Narração única: o vídeo precisa cobrir o áudio inteiro (nada é cortado).
+  if (props.production.narration) {
+    const audioSeconds = await getAudioSeconds(props.production.narration);
+    const videoSeconds = script.scenes.reduce(
+      (n, s) => n + s.durationInSeconds,
+      0,
+    );
+    if (videoSeconds + 0.02 < audioSeconds) {
+      throw new Error(
+        `productions/${props.slug}: as cenas somam ${videoSeconds.toFixed(2)}s, mas a narração tem ${audioSeconds.toFixed(2)}s. Ajuste "durationInSeconds" para não cortar o áudio.`,
+      );
+    }
+  }
   return {
     durationInFrames: buildTimeline(script, VIDEO.fps).durationInFrames,
     props: { ...props, script },

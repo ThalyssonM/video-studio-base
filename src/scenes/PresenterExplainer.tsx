@@ -2,6 +2,7 @@ import { AbsoluteFill, useVideoConfig } from "remotion";
 import { DemoRenderer } from "../components/demo/DemoRenderer";
 import { AppWindow } from "../components/explainer/AppWindow";
 import { FloatingParticles } from "../components/explainer/FloatingParticles";
+import { CameraMotion } from "../components/motion/CameraMotion";
 import { KineticHeadline } from "../components/explainer/KineticHeadline";
 import { StepBadge } from "../components/explainer/StepBadge";
 import { Robot } from "../components/presenter/Robot";
@@ -34,45 +35,52 @@ export const PresenterExplainer: React.FC<Props> = ({
 
   return (
     <AbsoluteFill style={{ backgroundColor: THEME.colors.background }}>
-      {/* Brilho quente atrás do apresentador */}
-      <AbsoluteFill
-        style={{
-          background: `radial-gradient(circle at 50% ${LAYOUT.presenter.top + 260}px, ${THEME.colors.glow} 0%, transparent 32%)`,
-        }}
-      />
-      {scene.phrase ? (
-        <KineticHeadline
-          text={scene.phrase}
-          speechFrames={speechFrames}
-          keywords={scene.keywords}
-        />
-      ) : null}
-      {scene.step ? (
-        <StepBadge
-          number={scene.step.number}
-          label={scene.step.label}
-          total={scene.stepTotal ?? scene.step.number}
-        />
-      ) : null}
-      <AppWindow title={scene.windowTitle}>
-        <DemoRenderer demo={scene.demo} />
-      </AppWindow>
-      <FloatingParticles frameOffset={startFrame} />
-      <div
-        style={{
-          position: "absolute",
-          top: LAYOUT.presenter.top,
-          left: LAYOUT.frameCenterX - LAYOUT.presenter.width / 2,
-        }}
+      <CameraMotion
+        move={scene.camera ?? "none"}
+        intensity={THEME.motion.cameraIntensity}
       >
-        <Robot
-          width={LAYOUT.presenter.width}
-          expression={scene.expression}
-          gesture={scene.gesture}
-          talkingUntilFrame={speechFrames}
-          frameOffset={startFrame}
+        {/* Brilho quente atrás do apresentador */}
+        <AbsoluteFill
+          style={{
+            background: `radial-gradient(circle at 50% ${LAYOUT.presenter.top + 260}px, ${THEME.colors.glow} 0%, transparent 32%)`,
+          }}
         />
-      </div>
+        {scene.phrase ? (
+          <KineticHeadline
+            text={scene.phrase}
+            speechFrames={speechFrames}
+            keywords={scene.keywords}
+            wordStartsMs={scene.phraseWords?.map((w) => w.startMs)}
+          />
+        ) : null}
+        {scene.step ? (
+          <StepBadge
+            number={scene.step.number}
+            label={scene.step.label}
+            total={scene.stepTotal ?? scene.step.number}
+          />
+        ) : null}
+        <AppWindow title={scene.windowTitle}>
+          <DemoRenderer demo={scene.demo} />
+        </AppWindow>
+        <FloatingParticles frameOffset={startFrame} />
+        <div
+          style={{
+            position: "absolute",
+            top: LAYOUT.presenter.top,
+            left: LAYOUT.frameCenterX - LAYOUT.presenter.width / 2,
+          }}
+        >
+          <Robot
+            width={LAYOUT.presenter.width}
+            expression={scene.expression}
+            gesture={scene.gesture}
+            fromGesture={scene.previousGesture}
+            talkingUntilFrame={speechFrames}
+            frameOffset={startFrame}
+          />
+        </div>
+      </CameraMotion>
     </AbsoluteFill>
   );
 };

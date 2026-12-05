@@ -6,6 +6,8 @@ import type { RobotExpression, RobotGesture } from "../../types/script";
 type Props = {
   expression?: RobotExpression;
   gesture?: RobotGesture;
+  /** Gesto da cena anterior: o braço parte dele (sem voltar à pose neutra no corte). */
+  fromGesture?: RobotGesture;
   /** Fala ativa até este frame (local); anima boca, antena e orelhas. */
   talkingUntilFrame?: number;
   /**
@@ -73,6 +75,7 @@ const Eye: React.FC<{
 export const Robot: React.FC<Props> = ({
   expression = "neutral",
   gesture = "idle",
+  fromGesture = "idle",
   talkingUntilFrame = 0,
   frameOffset = 0,
   width = W,
@@ -117,8 +120,9 @@ export const Robot: React.FC<Props> = ({
   // Gesto: transição por mola a partir da pose neutra
   const g = useSpringIn(4, THEME.motion.springPop);
   const [targetL, targetR] = ARM_ANGLES[gesture];
-  const armL = interpolate(g, [0, 1], [ARM_ANGLES.idle[0], targetL]);
-  const armR = interpolate(g, [0, 1], [ARM_ANGLES.idle[1], targetR]);
+  const [startL, startR] = ARM_ANGLES[fromGesture];
+  const armL = interpolate(g, [0, 1], [startL, targetL]);
+  const armR = interpolate(g, [0, 1], [startR, targetR]);
   const wave = gesture === "celebrate" ? oscillate(local, fps, 0.6) * 8 : 0;
 
   const arm = (shoulderX: number, angle: number) => (

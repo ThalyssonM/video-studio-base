@@ -1,0 +1,1932 @@
+{
+  "title": "Dead by Daylight, TheBurntPeanut e o conteúdo grátis na live",
+  "topic": "LPV: polêmica do conteúdo pago de Dead by Daylight liberado de graça ao streamer TheBurntPeanut numa live de Halloween; resposta da conta oficial, revolta, pedido de desculpas e retirada dos itens.",
+  "sources": [
+    "https://www.videogameschronicle.com/news/dead-by-daylight-studio-apologises-for-gifting-offensive-streamer-dlc-and-telling-them-we-can-take-the-heat/",
+    "https://www.thegamer.com/dead-by-daylight-theburntpeanut-gifted-all-content-free/",
+    "https://kotaku.com/dead-by-daylight-faces-backlash-on-all-sides-after-apologizing-for-gifting-theburntpeanut-all-content-2000752335",
+    "https://www.dexerto.com/gaming/dead-by-daylight-removes-theburntpeanuts-free-dlc-following-backlash-3424207/",
+    "https://lastwordongaming.com/2026/11/03/dead-by-daylight-removes-content-backlash/"
+  ],
+  "narration": "productions/dbd-theburntpeanut-dlc/narracao.mp3",
+  "music": {
+    "src": "productions/dbd-theburntpeanut-dlc/trilha.mp3",
+    "volume": 0.03,
+    "duckedVolume": 0.016,
+    "fadeSeconds": 1.5,
+    "loop": false
+  },
+  "soundEffects": [
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/whoosh.wav",
+      "atSeconds": 4.92,
+      "volume": 0.12
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/whoosh.wav",
+      "atSeconds": 10.12,
+      "volume": 0.12
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/whoosh.wav",
+      "atSeconds": 18.62,
+      "volume": 0.12
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/whoosh.wav",
+      "atSeconds": 30.887,
+      "volume": 0.12
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/whoosh.wav",
+      "atSeconds": 37.153,
+      "volume": 0.12
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/whoosh.wav",
+      "atSeconds": 39.52,
+      "volume": 0.12
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/whoosh.wav",
+      "atSeconds": 48.52,
+      "volume": 0.12
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/whoosh.wav",
+      "atSeconds": 57.753,
+      "volume": 0.12
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/whoosh.wav",
+      "atSeconds": 62.687,
+      "volume": 0.12
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/whoosh.wav",
+      "atSeconds": 71.853,
+      "volume": 0.12
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/whoosh.wav",
+      "atSeconds": 77.453,
+      "volume": 0.12
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 2.84,
+      "volume": 0.12
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 3.42,
+      "volume": 0.12
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 3.9,
+      "volume": 0.12
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 13.74,
+      "volume": 0.12
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 14.78,
+      "volume": 0.12
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 15.82,
+      "volume": 0.12
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 46.02,
+      "volume": 0.12
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 51.02,
+      "volume": 0.12
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 54.06,
+      "volume": 0.12
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 83.84,
+      "volume": 0.12
+    },
+    {
+      "src": "sfx/pop.wav",
+      "atSeconds": 85.72,
+      "volume": 0.12
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/stamp.wav",
+      "atSeconds": 4.44,
+      "volume": 0.2
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/stamp.wav",
+      "atSeconds": 61.54,
+      "volume": 0.2
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/stamp.wav",
+      "atSeconds": 66.55,
+      "volume": 0.2
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/ding.wav",
+      "atSeconds": 25.94,
+      "volume": 0.14
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/ding.wav",
+      "atSeconds": 28.42,
+      "volume": 0.14
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/ding.wav",
+      "atSeconds": 31.2,
+      "volume": 0.14
+    },
+    {
+      "src": "productions/dbd-theburntpeanut-dlc/sfx/ding.wav",
+      "atSeconds": 88.04,
+      "volume": 0.16
+    }
+  ],
+  "captions": false,
+  "showSafeZones": false,
+  "hook": {
+    "text": "Um streamer ganhou mais de 300 dólares em conteúdo de Dead by Daylight de graça",
+    "durationInSeconds": 5.1,
+    "words": [
+      {
+        "text": "Um",
+        "startMs": 0,
+        "endMs": 180
+      },
+      {
+        "text": "streamer",
+        "startMs": 180,
+        "endMs": 720
+      },
+      {
+        "text": "ganhou",
+        "startMs": 720,
+        "endMs": 920
+      },
+      {
+        "text": "mais",
+        "startMs": 920,
+        "endMs": 1160
+      },
+      {
+        "text": "de",
+        "startMs": 1160,
+        "endMs": 1360
+      },
+      {
+        "text": "300",
+        "startMs": 1360,
+        "endMs": 1980
+      },
+      {
+        "text": "dólares",
+        "startMs": 1980,
+        "endMs": 2560
+      },
+      {
+        "text": "em",
+        "startMs": 2560,
+        "endMs": 2840
+      },
+      {
+        "text": "conteúdo",
+        "startMs": 2840,
+        "endMs": 3160
+      },
+      {
+        "text": "de",
+        "startMs": 3160,
+        "endMs": 3420
+      },
+      {
+        "text": "Dead",
+        "startMs": 3420,
+        "endMs": 3640
+      },
+      {
+        "text": "by",
+        "startMs": 3640,
+        "endMs": 3820
+      },
+      {
+        "text": "Daylight",
+        "startMs": 3820,
+        "endMs": 4240
+      },
+      {
+        "text": "de",
+        "startMs": 4240,
+        "endMs": 4440
+      },
+      {
+        "text": "graça",
+        "startMs": 4440,
+        "endMs": 5120
+      }
+    ],
+    "visual": {
+      "type": "explainer",
+      "windowTitle": "Conteúdo liberado na live",
+      "expression": "surprised",
+      "gesture": "point",
+      "camera": "zoom-in",
+      "demo": {
+        "kind": "price",
+        "label": "Valor estimado do conteúdo",
+        "currency": "US$",
+        "value": 300,
+        "suffix": "+",
+        "countAt": 0.9,
+        "countSeconds": 1.3,
+        "items": [
+          {
+            "text": "Todos os sobreviventes",
+            "at": 2.84
+          },
+          {
+            "text": "Todos os assassinos",
+            "at": 3.42
+          },
+          {
+            "text": "Moeda do jogo",
+            "at": 3.9
+          }
+        ],
+        "stamp": {
+          "text": "DE GRAÇA",
+          "at": 4.44
+        }
+      },
+      "keywords": [
+        "300",
+        "dólares",
+        "graça"
+      ]
+    }
+  },
+  "body": [
+    {
+      "text": "e a resposta oficial da empresa fez os jogadores ficarem ainda mais revoltados.",
+      "durationInSeconds": 5.2,
+      "words": [
+        {
+          "text": "e",
+          "startMs": 5120,
+          "endMs": 5580
+        },
+        {
+          "text": "a",
+          "startMs": 5580,
+          "endMs": 5660
+        },
+        {
+          "text": "resposta",
+          "startMs": 5660,
+          "endMs": 5920
+        },
+        {
+          "text": "oficial",
+          "startMs": 5920,
+          "endMs": 6560
+        },
+        {
+          "text": "da",
+          "startMs": 6560,
+          "endMs": 6700
+        },
+        {
+          "text": "empresa",
+          "startMs": 6700,
+          "endMs": 7020
+        },
+        {
+          "text": "fez",
+          "startMs": 7020,
+          "endMs": 7340
+        },
+        {
+          "text": "os",
+          "startMs": 7340,
+          "endMs": 7460
+        },
+        {
+          "text": "jogadores",
+          "startMs": 7460,
+          "endMs": 7840
+        },
+        {
+          "text": "ficarem",
+          "startMs": 7840,
+          "endMs": 8300
+        },
+        {
+          "text": "ainda",
+          "startMs": 8300,
+          "endMs": 8780
+        },
+        {
+          "text": "mais",
+          "startMs": 8780,
+          "endMs": 9340
+        },
+        {
+          "text": "revoltados.",
+          "startMs": 9340,
+          "endMs": 10020
+        }
+      ],
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Comunidade de Dead by Daylight",
+        "expression": "thinking",
+        "gesture": "idle",
+        "camera": "pan-left",
+        "demo": {
+          "kind": "meter",
+          "label": "Revolta dos jogadores",
+          "from": 8,
+          "to": 86,
+          "fillAt": 1.8,
+          "fillSeconds": 2.6,
+          "reactions": [
+            {
+              "text": "😡",
+              "at": 0.8
+            },
+            {
+              "text": "sério?!",
+              "at": 1.5
+            },
+            {
+              "text": "👎",
+              "at": 2.2
+            },
+            {
+              "text": "e quem paga?",
+              "at": 2.8
+            },
+            {
+              "text": "🤬",
+              "at": 3.5
+            },
+            {
+              "text": "absurdo",
+              "at": 4.1
+            }
+          ]
+        },
+        "keywords": [
+          "oficial",
+          "revoltados."
+        ]
+      }
+    },
+    {
+      "text": "Durante uma live de Halloween, a Behaviour Interactive liberou personagens, DLCs e outros conteúdos pagos para o streamer TheBurntPeanut.",
+      "durationInSeconds": 8.5,
+      "words": [
+        {
+          "text": "Durante",
+          "startMs": 10440,
+          "endMs": 10780
+        },
+        {
+          "text": "uma",
+          "startMs": 10780,
+          "endMs": 10960
+        },
+        {
+          "text": "live",
+          "startMs": 10960,
+          "endMs": 11200
+        },
+        {
+          "text": "de",
+          "startMs": 11200,
+          "endMs": 11400
+        },
+        {
+          "text": "Halloween,",
+          "startMs": 11400,
+          "endMs": 11880
+        },
+        {
+          "text": "a",
+          "startMs": 12160,
+          "endMs": 12240
+        },
+        {
+          "text": "Behaviour",
+          "startMs": 12240,
+          "endMs": 12480
+        },
+        {
+          "text": "Interactive",
+          "startMs": 12480,
+          "endMs": 13260
+        },
+        {
+          "text": "liberou",
+          "startMs": 13260,
+          "endMs": 13740
+        },
+        {
+          "text": "personagens,",
+          "startMs": 13740,
+          "endMs": 14460
+        },
+        {
+          "text": "DLCs",
+          "startMs": 14780,
+          "endMs": 15480
+        },
+        {
+          "text": "e",
+          "startMs": 15480,
+          "endMs": 15560
+        },
+        {
+          "text": "outros",
+          "startMs": 15560,
+          "endMs": 15820
+        },
+        {
+          "text": "conteúdos",
+          "startMs": 15820,
+          "endMs": 16340
+        },
+        {
+          "text": "pagos",
+          "startMs": 16340,
+          "endMs": 16880
+        },
+        {
+          "text": "para",
+          "startMs": 16880,
+          "endMs": 17080
+        },
+        {
+          "text": "o",
+          "startMs": 17080,
+          "endMs": 17140
+        },
+        {
+          "text": "streamer",
+          "startMs": 17140,
+          "endMs": 17660
+        },
+        {
+          "text": "TheBurntPeanut.",
+          "startMs": 17660,
+          "endMs": 18560
+        }
+      ],
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Live de Halloween",
+        "expression": "happy",
+        "gesture": "point",
+        "camera": "zoom-out",
+        "demo": {
+          "kind": "stream",
+          "title": "Primeira live dele no jogo 🎃",
+          "channel": {
+            "text": "TheBurntPeanut",
+            "at": 6.84
+          },
+          "unlocks": [
+            {
+              "text": "Personagens",
+              "at": 3.44
+            },
+            {
+              "text": "DLCs",
+              "at": 4.48
+            },
+            {
+              "text": "Conteúdos pagos",
+              "at": 5.52
+            }
+          ]
+        },
+        "step": {
+          "number": 1,
+          "label": "o presente"
+        },
+        "keywords": [
+          "Halloween,",
+          "DLCs",
+          "pagos"
+        ]
+      }
+    },
+    {
+      "text": "Mas o que realmente fez a comunidade explodir foi a resposta da conta oficial do jogo. Quando o streamer brincou que aquilo era privilégio de streamer e até se ofereceu para devolver tudo, a empresa respondeu.",
+      "durationInSeconds": 12.2667,
+      "words": [
+        {
+          "text": "Mas",
+          "startMs": 18980,
+          "endMs": 19140
+        },
+        {
+          "text": "o",
+          "startMs": 19140,
+          "endMs": 19240
+        },
+        {
+          "text": "que",
+          "startMs": 19240,
+          "endMs": 19340
+        },
+        {
+          "text": "realmente",
+          "startMs": 19340,
+          "endMs": 19900
+        },
+        {
+          "text": "fez",
+          "startMs": 19900,
+          "endMs": 20220
+        },
+        {
+          "text": "a",
+          "startMs": 20220,
+          "endMs": 20320
+        },
+        {
+          "text": "comunidade",
+          "startMs": 20320,
+          "endMs": 20780
+        },
+        {
+          "text": "explodir",
+          "startMs": 20780,
+          "endMs": 21640
+        },
+        {
+          "text": "foi",
+          "startMs": 21640,
+          "endMs": 21880
+        },
+        {
+          "text": "a",
+          "startMs": 21880,
+          "endMs": 22000
+        },
+        {
+          "text": "resposta",
+          "startMs": 22000,
+          "endMs": 22500
+        },
+        {
+          "text": "da",
+          "startMs": 22500,
+          "endMs": 22760
+        },
+        {
+          "text": "conta",
+          "startMs": 22760,
+          "endMs": 23000
+        },
+        {
+          "text": "oficial",
+          "startMs": 23000,
+          "endMs": 23540
+        },
+        {
+          "text": "do",
+          "startMs": 23540,
+          "endMs": 23760
+        },
+        {
+          "text": "jogo.",
+          "startMs": 23760,
+          "endMs": 24080
+        },
+        {
+          "text": "Quando",
+          "startMs": 24320,
+          "endMs": 24520
+        },
+        {
+          "text": "o",
+          "startMs": 24520,
+          "endMs": 24640
+        },
+        {
+          "text": "streamer",
+          "startMs": 24640,
+          "endMs": 25060
+        },
+        {
+          "text": "brincou",
+          "startMs": 25060,
+          "endMs": 25420
+        },
+        {
+          "text": "que",
+          "startMs": 25420,
+          "endMs": 25560
+        },
+        {
+          "text": "aquilo",
+          "startMs": 25560,
+          "endMs": 25800
+        },
+        {
+          "text": "era",
+          "startMs": 25800,
+          "endMs": 25940
+        },
+        {
+          "text": "privilégio",
+          "startMs": 25940,
+          "endMs": 26720
+        },
+        {
+          "text": "de",
+          "startMs": 26720,
+          "endMs": 26880
+        },
+        {
+          "text": "streamer",
+          "startMs": 26880,
+          "endMs": 27480
+        },
+        {
+          "text": "e",
+          "startMs": 27480,
+          "endMs": 27640
+        },
+        {
+          "text": "até",
+          "startMs": 27640,
+          "endMs": 27840
+        },
+        {
+          "text": "se",
+          "startMs": 27840,
+          "endMs": 27960
+        },
+        {
+          "text": "ofereceu",
+          "startMs": 27960,
+          "endMs": 28420
+        },
+        {
+          "text": "para",
+          "startMs": 28420,
+          "endMs": 28520
+        },
+        {
+          "text": "devolver",
+          "startMs": 28520,
+          "endMs": 29080
+        },
+        {
+          "text": "tudo,",
+          "startMs": 29080,
+          "endMs": 29480
+        },
+        {
+          "text": "a",
+          "startMs": 29820,
+          "endMs": 29920
+        },
+        {
+          "text": "empresa",
+          "startMs": 29920,
+          "endMs": 30200
+        },
+        {
+          "text": "respondeu.",
+          "startMs": 30200,
+          "endMs": 30900
+        }
+      ],
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Chat da live · reconstituição",
+        "expression": "thinking",
+        "gesture": "idle",
+        "camera": "pan-right",
+        "demo": {
+          "kind": "chat",
+          "messages": [
+            {
+              "author": "Espectador",
+              "text": "Liberaram tudo?! 😳",
+              "at": 0.5
+            },
+            {
+              "author": "Espectadora",
+              "text": "Isso tudo é DLC paga…",
+              "at": 1.6
+            },
+            {
+              "author": "Espectador",
+              "text": "Eu tive que comprar 💸",
+              "at": 2.7
+            },
+            {
+              "author": "TheBurntPeanut",
+              "role": "streamer",
+              "text": "Privilégio de streamer 😅",
+              "at": 7.14
+            },
+            {
+              "author": "TheBurntPeanut",
+              "role": "streamer",
+              "text": "Se quiserem, eu devolvo tudo",
+              "at": 9.62
+            }
+          ],
+          "typing": {
+            "author": "Conta oficial",
+            "at": 11.12
+          }
+        },
+        "step": {
+          "number": 2,
+          "label": "a resposta"
+        },
+        "keywords": [
+          "explodir",
+          "privilégio",
+          "devolver"
+        ]
+      }
+    },
+    {
+      "text": "We can take the heat. They are yours to keep. Ou seja, a gente aguenta pressão. Pode ficar com tudo.",
+      "durationInSeconds": 6.2667,
+      "words": [
+        {
+          "text": "We",
+          "startMs": 31200,
+          "endMs": 31300
+        },
+        {
+          "text": "can",
+          "startMs": 31300,
+          "endMs": 31520
+        },
+        {
+          "text": "take",
+          "startMs": 31520,
+          "endMs": 31720
+        },
+        {
+          "text": "the",
+          "startMs": 31720,
+          "endMs": 31900
+        },
+        {
+          "text": "heat.",
+          "startMs": 31900,
+          "endMs": 32160
+        },
+        {
+          "text": "They",
+          "startMs": 32440,
+          "endMs": 32620
+        },
+        {
+          "text": "are",
+          "startMs": 32620,
+          "endMs": 32760
+        },
+        {
+          "text": "yours",
+          "startMs": 32760,
+          "endMs": 33100
+        },
+        {
+          "text": "to",
+          "startMs": 33100,
+          "endMs": 33300
+        },
+        {
+          "text": "keep.",
+          "startMs": 33300,
+          "endMs": 33560
+        },
+        {
+          "text": "Ou",
+          "startMs": 33920,
+          "endMs": 34060
+        },
+        {
+          "text": "seja,",
+          "startMs": 34060,
+          "endMs": 34380
+        },
+        {
+          "text": "a",
+          "startMs": 34780,
+          "endMs": 34880
+        },
+        {
+          "text": "gente",
+          "startMs": 34880,
+          "endMs": 35020
+        },
+        {
+          "text": "aguenta",
+          "startMs": 35020,
+          "endMs": 35400
+        },
+        {
+          "text": "pressão.",
+          "startMs": 35400,
+          "endMs": 35900
+        },
+        {
+          "text": "Pode",
+          "startMs": 36160,
+          "endMs": 36360
+        },
+        {
+          "text": "ficar",
+          "startMs": 36360,
+          "endMs": 36600
+        },
+        {
+          "text": "com",
+          "startMs": 36600,
+          "endMs": 36820
+        },
+        {
+          "text": "tudo.",
+          "startMs": 36820,
+          "endMs": 37100
+        }
+      ],
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Resposta da conta oficial",
+        "expression": "surprised",
+        "gesture": "point",
+        "camera": "zoom-in",
+        "demo": {
+          "kind": "quote",
+          "author": "Dead by Daylight",
+          "source": "Conta oficial · chat da live na Twitch",
+          "parts": [
+            {
+              "text": "We can take the heat.",
+              "at": 0.133
+            },
+            {
+              "text": "They are yours to keep.",
+              "at": 1.373
+            }
+          ],
+          "translation": {
+            "text": "A gente aguenta a pressão. Pode ficar com tudo.",
+            "at": 2.853
+          }
+        },
+        "step": {
+          "number": 2,
+          "label": "a resposta"
+        },
+        "keywords": [
+          "heat.",
+          "keep.",
+          "pressão.",
+          "tudo."
+        ]
+      }
+    },
+    {
+      "text": "E foi aí que começou a confusão.",
+      "durationInSeconds": 2.3667,
+      "words": [
+        {
+          "text": "E",
+          "startMs": 37500,
+          "endMs": 37640
+        },
+        {
+          "text": "foi",
+          "startMs": 37640,
+          "endMs": 37840
+        },
+        {
+          "text": "aí",
+          "startMs": 37840,
+          "endMs": 38200
+        },
+        {
+          "text": "que",
+          "startMs": 38200,
+          "endMs": 38400
+        },
+        {
+          "text": "começou",
+          "startMs": 38400,
+          "endMs": 38920
+        },
+        {
+          "text": "a",
+          "startMs": 38920,
+          "endMs": 39040
+        },
+        {
+          "text": "confusão.",
+          "startMs": 39040,
+          "endMs": 39500
+        }
+      ],
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Chat da live · reconstituição",
+        "expression": "surprised",
+        "gesture": "idle",
+        "camera": "pan-left",
+        "demo": {
+          "kind": "chat",
+          "messages": [
+            {
+              "author": "Espectador",
+              "text": "Como assim?! 😡",
+              "at": 0.117
+            },
+            {
+              "author": "Espectadora",
+              "text": "E a gente paga tudo 💸",
+              "at": 0.617
+            },
+            {
+              "author": "Espectador",
+              "text": "Privilégio mesmo, né?",
+              "at": 1.117
+            },
+            {
+              "author": "Espectadora",
+              "text": "Desinstalando… 👋",
+              "at": 1.617
+            }
+          ]
+        },
+        "step": {
+          "number": 3,
+          "label": "a revolta"
+        },
+        "keywords": [
+          "confusão."
+        ]
+      }
+    },
+    {
+      "text": "Muitos jogadores questionaram por que um streamer recebia tanto conteúdo de graça, enquanto os fãs que compram as DLCs precisam pagar por cada uma.",
+      "durationInSeconds": 9,
+      "words": [
+        {
+          "text": "Muitos",
+          "startMs": 39820,
+          "endMs": 40080
+        },
+        {
+          "text": "jogadores",
+          "startMs": 40080,
+          "endMs": 40540
+        },
+        {
+          "text": "questionaram",
+          "startMs": 40540,
+          "endMs": 41280
+        },
+        {
+          "text": "por",
+          "startMs": 41280,
+          "endMs": 41560
+        },
+        {
+          "text": "que",
+          "startMs": 41560,
+          "endMs": 41800
+        },
+        {
+          "text": "um",
+          "startMs": 41800,
+          "endMs": 41940
+        },
+        {
+          "text": "streamer",
+          "startMs": 41940,
+          "endMs": 42440
+        },
+        {
+          "text": "recebia",
+          "startMs": 42440,
+          "endMs": 42880
+        },
+        {
+          "text": "tanto",
+          "startMs": 42880,
+          "endMs": 43240
+        },
+        {
+          "text": "conteúdo",
+          "startMs": 43240,
+          "endMs": 43700
+        },
+        {
+          "text": "de",
+          "startMs": 43700,
+          "endMs": 43920
+        },
+        {
+          "text": "graça,",
+          "startMs": 43920,
+          "endMs": 44380
+        },
+        {
+          "text": "enquanto",
+          "startMs": 44560,
+          "endMs": 44760
+        },
+        {
+          "text": "os",
+          "startMs": 44760,
+          "endMs": 45020
+        },
+        {
+          "text": "fãs",
+          "startMs": 45020,
+          "endMs": 45340
+        },
+        {
+          "text": "que",
+          "startMs": 45340,
+          "endMs": 45420
+        },
+        {
+          "text": "compram",
+          "startMs": 45420,
+          "endMs": 45880
+        },
+        {
+          "text": "as",
+          "startMs": 45880,
+          "endMs": 46020
+        },
+        {
+          "text": "DLCs",
+          "startMs": 46020,
+          "endMs": 46720
+        },
+        {
+          "text": "precisam",
+          "startMs": 46720,
+          "endMs": 47080
+        },
+        {
+          "text": "pagar",
+          "startMs": 47080,
+          "endMs": 47500
+        },
+        {
+          "text": "por",
+          "startMs": 47500,
+          "endMs": 47820
+        },
+        {
+          "text": "cada",
+          "startMs": 47820,
+          "endMs": 48160
+        },
+        {
+          "text": "uma.",
+          "startMs": 48160,
+          "endMs": 48540
+        }
+      ],
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Dois pesos, duas medidas?",
+        "expression": "thinking",
+        "gesture": "point",
+        "camera": "zoom-out",
+        "demo": {
+          "kind": "compare",
+          "left": {
+            "label": "Streamer",
+            "value": "US$ 0",
+            "caption": "Recebeu tudo de graça",
+            "at": 2.24
+          },
+          "right": {
+            "label": "Quem compra",
+            "value": "Paga",
+            "caption": "por cada DLC",
+            "at": 5.32
+          },
+          "chips": {
+            "text": "DLC 💳",
+            "at": 6.32,
+            "count": 6
+          }
+        },
+        "step": {
+          "number": 3,
+          "label": "a revolta"
+        },
+        "keywords": [
+          "graça,",
+          "pagar"
+        ]
+      }
+    },
+    {
+      "text": "Além disso, a comunidade também criticou declarações ofensivas atribuídas ao streamer e acusou a desenvolvedora de ignorar os próprios valores de inclusão.",
+      "durationInSeconds": 9.2333,
+      "words": [
+        {
+          "text": "Além",
+          "startMs": 48800,
+          "endMs": 49020
+        },
+        {
+          "text": "disso,",
+          "startMs": 49020,
+          "endMs": 49400
+        },
+        {
+          "text": "a",
+          "startMs": 49600,
+          "endMs": 49640
+        },
+        {
+          "text": "comunidade",
+          "startMs": 49640,
+          "endMs": 50200
+        },
+        {
+          "text": "também",
+          "startMs": 50200,
+          "endMs": 50500
+        },
+        {
+          "text": "criticou",
+          "startMs": 50500,
+          "endMs": 51020
+        },
+        {
+          "text": "declarações",
+          "startMs": 51020,
+          "endMs": 51600
+        },
+        {
+          "text": "ofensivas",
+          "startMs": 51600,
+          "endMs": 52420
+        },
+        {
+          "text": "atribuídas",
+          "startMs": 52420,
+          "endMs": 53120
+        },
+        {
+          "text": "ao",
+          "startMs": 53120,
+          "endMs": 53260
+        },
+        {
+          "text": "streamer",
+          "startMs": 53260,
+          "endMs": 53840
+        },
+        {
+          "text": "e",
+          "startMs": 53840,
+          "endMs": 54060
+        },
+        {
+          "text": "acusou",
+          "startMs": 54060,
+          "endMs": 54460
+        },
+        {
+          "text": "a",
+          "startMs": 54460,
+          "endMs": 54540
+        },
+        {
+          "text": "desenvolvedora",
+          "startMs": 54540,
+          "endMs": 55340
+        },
+        {
+          "text": "de",
+          "startMs": 55340,
+          "endMs": 55520
+        },
+        {
+          "text": "ignorar",
+          "startMs": 55520,
+          "endMs": 56040
+        },
+        {
+          "text": "os",
+          "startMs": 56040,
+          "endMs": 56180
+        },
+        {
+          "text": "próprios",
+          "startMs": 56180,
+          "endMs": 56660
+        },
+        {
+          "text": "valores",
+          "startMs": 56660,
+          "endMs": 57020
+        },
+        {
+          "text": "de",
+          "startMs": 57020,
+          "endMs": 57340
+        },
+        {
+          "text": "inclusão.",
+          "startMs": 57340,
+          "endMs": 57820
+        }
+      ],
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "O que a comunidade criticou",
+        "expression": "thinking",
+        "gesture": "idle",
+        "camera": "pan-right",
+        "demo": {
+          "kind": "cards",
+          "items": [
+            {
+              "tag": "Crítica",
+              "icon": "💬",
+              "text": "Declarações ofensivas atribuídas ao streamer",
+              "at": 2.32
+            },
+            {
+              "tag": "Acusação",
+              "icon": "⚖️",
+              "text": "Empresa ignorando os próprios valores de inclusão",
+              "at": 5.36
+            }
+          ]
+        },
+        "step": {
+          "number": 3,
+          "label": "a revolta"
+        },
+        "keywords": [
+          "ofensivas",
+          "inclusão."
+        ]
+      }
+    },
+    {
+      "text": "A repercussão foi tão grande que a Behaviour Interactive precisou pedir desculpas.",
+      "durationInSeconds": 4.9333,
+      "words": [
+        {
+          "text": "A",
+          "startMs": 58130,
+          "endMs": 58200
+        },
+        {
+          "text": "repercussão",
+          "startMs": 58200,
+          "endMs": 58780
+        },
+        {
+          "text": "foi",
+          "startMs": 58780,
+          "endMs": 58960
+        },
+        {
+          "text": "tão",
+          "startMs": 58960,
+          "endMs": 59280
+        },
+        {
+          "text": "grande",
+          "startMs": 59280,
+          "endMs": 59720
+        },
+        {
+          "text": "que",
+          "startMs": 59720,
+          "endMs": 59860
+        },
+        {
+          "text": "a",
+          "startMs": 59860,
+          "endMs": 59960
+        },
+        {
+          "text": "Behaviour",
+          "startMs": 59960,
+          "endMs": 60340
+        },
+        {
+          "text": "Interactive",
+          "startMs": 60340,
+          "endMs": 61000
+        },
+        {
+          "text": "precisou",
+          "startMs": 61000,
+          "endMs": 61540
+        },
+        {
+          "text": "pedir",
+          "startMs": 61540,
+          "endMs": 61820
+        },
+        {
+          "text": "desculpas.",
+          "startMs": 61820,
+          "endMs": 62640
+        }
+      ],
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Repercussão",
+        "expression": "surprised",
+        "gesture": "idle",
+        "camera": "zoom-in",
+        "demo": {
+          "kind": "meter",
+          "label": "Repercussão",
+          "from": 62,
+          "to": 100,
+          "fillAt": 0.267,
+          "fillSeconds": 1.6,
+          "reactions": [
+            {
+              "text": "😡",
+              "at": 0.367
+            },
+            {
+              "text": "📢",
+              "at": 0.967
+            },
+            {
+              "text": "🔥",
+              "at": 1.567
+            },
+            {
+              "text": "#boicote?",
+              "at": 2.167
+            }
+          ],
+          "stamp": {
+            "text": "PEDIDO DE DESCULPAS",
+            "at": 3.607
+          }
+        },
+        "step": {
+          "number": 3,
+          "label": "a revolta"
+        },
+        "keywords": [
+          "desculpas."
+        ]
+      }
+    },
+    {
+      "text": "E depois veio outra reviravolta. A empresa retirou os conteúdos da conta do streamer e anunciou mudanças nas regras para presentear criadores.",
+      "durationInSeconds": 9.1667,
+      "words": [
+        {
+          "text": "E",
+          "startMs": 63000,
+          "endMs": 63200
+        },
+        {
+          "text": "depois",
+          "startMs": 63200,
+          "endMs": 63580
+        },
+        {
+          "text": "veio",
+          "startMs": 63580,
+          "endMs": 63880
+        },
+        {
+          "text": "outra",
+          "startMs": 63880,
+          "endMs": 64420
+        },
+        {
+          "text": "reviravolta.",
+          "startMs": 64420,
+          "endMs": 65220
+        },
+        {
+          "text": "A",
+          "startMs": 65500,
+          "endMs": 65580
+        },
+        {
+          "text": "empresa",
+          "startMs": 65580,
+          "endMs": 65800
+        },
+        {
+          "text": "retirou",
+          "startMs": 65800,
+          "endMs": 66600
+        },
+        {
+          "text": "os",
+          "startMs": 66600,
+          "endMs": 66740
+        },
+        {
+          "text": "conteúdos",
+          "startMs": 66740,
+          "endMs": 67240
+        },
+        {
+          "text": "da",
+          "startMs": 67240,
+          "endMs": 67400
+        },
+        {
+          "text": "conta",
+          "startMs": 67400,
+          "endMs": 67640
+        },
+        {
+          "text": "do",
+          "startMs": 67640,
+          "endMs": 67820
+        },
+        {
+          "text": "streamer",
+          "startMs": 67820,
+          "endMs": 68340
+        },
+        {
+          "text": "e",
+          "startMs": 68340,
+          "endMs": 68520
+        },
+        {
+          "text": "anunciou",
+          "startMs": 68520,
+          "endMs": 68940
+        },
+        {
+          "text": "mudanças",
+          "startMs": 68940,
+          "endMs": 69540
+        },
+        {
+          "text": "nas",
+          "startMs": 69540,
+          "endMs": 69720
+        },
+        {
+          "text": "regras",
+          "startMs": 69720,
+          "endMs": 70160
+        },
+        {
+          "text": "para",
+          "startMs": 70160,
+          "endMs": 70360
+        },
+        {
+          "text": "presentear",
+          "startMs": 70360,
+          "endMs": 71160
+        },
+        {
+          "text": "criadores.",
+          "startMs": 71160,
+          "endMs": 71740
+        }
+      ],
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Conta do streamer",
+        "expression": "surprised",
+        "gesture": "point",
+        "camera": "pan-left",
+        "demo": {
+          "kind": "removal",
+          "title": "Conteúdos presenteados",
+          "items": [
+            "Todos os sobreviventes",
+            "Todos os assassinos",
+            "Moeda do jogo"
+          ],
+          "intro": {
+            "text": "↻ Reviravolta",
+            "at": 1.013
+          },
+          "removeAt": 2.933,
+          "stamp": "RETIRADO",
+          "note": {
+            "text": "📜 Novas regras para presentear criadores",
+            "at": 6.073
+          }
+        },
+        "step": {
+          "number": 4,
+          "label": "a retirada"
+        },
+        "keywords": [
+          "reviravolta.",
+          "retirou",
+          "regras"
+        ]
+      }
+    },
+    {
+      "text": "O que era para ser uma ação de divulgação acabou virando uma crise de confiança com a comunidade.",
+      "durationInSeconds": 5.6,
+      "words": [
+        {
+          "text": "O",
+          "startMs": 72200,
+          "endMs": 72320
+        },
+        {
+          "text": "que",
+          "startMs": 72320,
+          "endMs": 72400
+        },
+        {
+          "text": "era",
+          "startMs": 72400,
+          "endMs": 72560
+        },
+        {
+          "text": "para",
+          "startMs": 72560,
+          "endMs": 72780
+        },
+        {
+          "text": "ser",
+          "startMs": 72780,
+          "endMs": 73000
+        },
+        {
+          "text": "uma",
+          "startMs": 73000,
+          "endMs": 73180
+        },
+        {
+          "text": "ação",
+          "startMs": 73180,
+          "endMs": 73440
+        },
+        {
+          "text": "de",
+          "startMs": 73440,
+          "endMs": 73560
+        },
+        {
+          "text": "divulgação",
+          "startMs": 73560,
+          "endMs": 74340
+        },
+        {
+          "text": "acabou",
+          "startMs": 74340,
+          "endMs": 74680
+        },
+        {
+          "text": "virando",
+          "startMs": 74680,
+          "endMs": 75160
+        },
+        {
+          "text": "uma",
+          "startMs": 75160,
+          "endMs": 75320
+        },
+        {
+          "text": "crise",
+          "startMs": 75320,
+          "endMs": 75700
+        },
+        {
+          "text": "de",
+          "startMs": 75700,
+          "endMs": 75920
+        },
+        {
+          "text": "confiança",
+          "startMs": 75920,
+          "endMs": 76580
+        },
+        {
+          "text": "com",
+          "startMs": 76580,
+          "endMs": 76720
+        },
+        {
+          "text": "a",
+          "startMs": 76720,
+          "endMs": 76800
+        },
+        {
+          "text": "comunidade.",
+          "startMs": 76800,
+          "endMs": 77400
+        }
+      ],
+      "visual": {
+        "type": "explainer",
+        "windowTitle": "Confiança da comunidade",
+        "expression": "thinking",
+        "gesture": "idle",
+        "camera": "zoom-out",
+        "demo": {
+          "kind": "line",
+          "points": [
+            90,
+            94,
+            76,
+            58,
+            41,
+            30
+          ],
+          "highlight": "crise de confiança",
+          "trend": "down",
+          "unit": "representação ilustrativa"
+        },
+        "step": {
+          "number": 5,
+          "label": "o saldo"
+        },
+        "keywords": [
+          "divulgação",
+          "confiança"
+        ]
+      }
+    }
+  ],
+  "outro": {
+    "text": "Mas quero saber de você. Se você paga pelas DLCs e vê um streamer recebendo tudo de graça, isso é privilégio injusto ou é apenas parte de ser criador de conteúdo? Comenta aí de que lado você está.",
+    "durationInSeconds": 13.9667,
+    "words": [
+      {
+        "text": "Mas",
+        "startMs": 77780,
+        "endMs": 77920
+      },
+      {
+        "text": "quero",
+        "startMs": 77920,
+        "endMs": 78080
+      },
+      {
+        "text": "saber",
+        "startMs": 78080,
+        "endMs": 78360
+      },
+      {
+        "text": "de",
+        "startMs": 78360,
+        "endMs": 78540
+      },
+      {
+        "text": "você.",
+        "startMs": 78540,
+        "endMs": 78880
+      },
+      {
+        "text": "Se",
+        "startMs": 79300,
+        "endMs": 79440
+      },
+      {
+        "text": "você",
+        "startMs": 79440,
+        "endMs": 79620
+      },
+      {
+        "text": "paga",
+        "startMs": 79620,
+        "endMs": 80060
+      },
+      {
+        "text": "pelas",
+        "startMs": 80060,
+        "endMs": 80360
+      },
+      {
+        "text": "DLCs",
+        "startMs": 80360,
+        "endMs": 81040
+      },
+      {
+        "text": "e",
+        "startMs": 81040,
+        "endMs": 81120
+      },
+      {
+        "text": "vê",
+        "startMs": 81120,
+        "endMs": 81220
+      },
+      {
+        "text": "um",
+        "startMs": 81220,
+        "endMs": 81320
+      },
+      {
+        "text": "streamer",
+        "startMs": 81320,
+        "endMs": 81780
+      },
+      {
+        "text": "recebendo",
+        "startMs": 81780,
+        "endMs": 82280
+      },
+      {
+        "text": "tudo",
+        "startMs": 82280,
+        "endMs": 82640
+      },
+      {
+        "text": "de",
+        "startMs": 82640,
+        "endMs": 82880
+      },
+      {
+        "text": "graça,",
+        "startMs": 82880,
+        "endMs": 83300
+      },
+      {
+        "text": "isso",
+        "startMs": 83600,
+        "endMs": 83740
+      },
+      {
+        "text": "é",
+        "startMs": 83740,
+        "endMs": 83840
+      },
+      {
+        "text": "privilégio",
+        "startMs": 83840,
+        "endMs": 84360
+      },
+      {
+        "text": "injusto",
+        "startMs": 84360,
+        "endMs": 85200
+      },
+      {
+        "text": "ou",
+        "startMs": 85200,
+        "endMs": 85320
+      },
+      {
+        "text": "é",
+        "startMs": 85320,
+        "endMs": 85440
+      },
+      {
+        "text": "apenas",
+        "startMs": 85440,
+        "endMs": 85720
+      },
+      {
+        "text": "parte",
+        "startMs": 85720,
+        "endMs": 86200
+      },
+      {
+        "text": "de",
+        "startMs": 86200,
+        "endMs": 86440
+      },
+      {
+        "text": "ser",
+        "startMs": 86440,
+        "endMs": 86620
+      },
+      {
+        "text": "criador",
+        "startMs": 86620,
+        "endMs": 87140
+      },
+      {
+        "text": "de",
+        "startMs": 87140,
+        "endMs": 87260
+      },
+      {
+        "text": "conteúdo?",
+        "startMs": 87260,
+        "endMs": 87680
+      },
+      {
+        "text": "Comenta",
+        "startMs": 88040,
+        "endMs": 88460
+      },
+      {
+        "text": "aí",
+        "startMs": 88460,
+        "endMs": 88640
+      },
+      {
+        "text": "de",
+        "startMs": 88640,
+        "endMs": 88740
+      },
+      {
+        "text": "que",
+        "startMs": 88740,
+        "endMs": 88880
+      },
+      {
+        "text": "lado",
+        "startMs": 88880,
+        "endMs": 89160
+      },
+      {
+        "text": "você",
+        "startMs": 89160,
+        "endMs": 89500
+      },
+      {
+        "text": "está.",
+        "startMs": 89500,
+        "endMs": 89820
+      }
+    ],
+    "visual": {
+      "type": "explainer",
+      "windowTitle": "Agora é com você",
+      "expression": "happy",
+      "gesture": "point",
+      "camera": "zoom-in",
+      "demo": {
+        "kind": "poll",
+        "question": {
+          "text": "Streamer ganhando tudo de graça é…",
+          "at": 1.667
+        },
+        "options": [
+          {
+            "icon": "😠",
+            "text": "Privilégio injusto",
+            "at": 6.207
+          },
+          {
+            "icon": "🎥",
+            "text": "Parte de ser criador",
+            "at": 8.087
+          }
+        ],
+        "cta": {
+          "text": "Comenta aí o seu lado!",
+          "at": 10.407
+        }
+      },
+      "keywords": [
+        "privilégio",
+        "injusto",
+        "criador",
+        "Comenta"
+      ]
+    }
+  }
+}

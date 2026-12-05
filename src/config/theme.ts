@@ -18,6 +18,7 @@ const palette = {
   surfaceBorder: "rgba(22, 19, 15, 0.08)",
   surfaceText: "#16130F",
   surfaceTextMuted: "#77726A",
+  surfaceRaised: "#FFFFFF", // cartões e balões sobre a janela
   terminal: "#110D0A", // terminal/código dentro da janela
   terminalText: "#EDE9E2",
 
@@ -79,6 +80,11 @@ export const THEME = {
     windowBody: 40, // texto dentro da janela
     mono: 34, // código, listas de tarefas
     caption: 68,
+    counter: 150, // número que conta (valores em destaque)
+    stamp: 50, // carimbo sobre o conteúdo
+    quote: 56, // citação em destaque
+    demoLabel: 30, // rótulos e fichas dentro da janela
+    demoSmall: 24, // etiquetas pequenas
   },
 
   fontWeights: {
@@ -132,6 +138,8 @@ export const THEME = {
     floatPeriodSeconds: 3,
     /** Atraso entre itens em sequência, em frames. */
     staggerFrames: 6,
+    /** Intensidade do movimento de câmera sutil das cenas (2,5% de zoom/pan). */
+    cameraIntensity: 0.025,
   },
 } as const;
 

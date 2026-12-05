@@ -12,7 +12,9 @@ export const LineChart: React.FC<{
   points: number[];
   highlight?: string;
   unit?: string;
-}> = ({ points, highlight, unit }) => {
+  /** Tom do destaque: verde para resultado positivo, laranja para queda. */
+  trend?: "up" | "down";
+}> = ({ points, highlight, unit, trend = "up" }) => {
   const frame = useCurrentFrame();
   const durationInFrames = useSceneDuration();
   const drawEnd = Math.round(durationInFrames * 0.65);
@@ -90,7 +92,7 @@ export const LineChart: React.FC<{
             transform: `scale(${pop})`,
             fontSize: 56,
             fontWeight: THEME.fontWeights.heavy,
-            color: THEME.colors.green,
+            color: trend === "down" ? THEME.colors.orange : THEME.colors.green,
           }}
         >
           {highlight}

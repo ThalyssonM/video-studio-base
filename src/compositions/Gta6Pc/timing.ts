@@ -5,10 +5,10 @@ import tempos from "./tempos.json";
 import voz from "./voz.json";
 
 /**
- * Linha do tempo derivada da narração real (tempos.json, gerado por
- * productions/lpv-gta6-pc/ferramentas/gerar_narracao.py). Todas as cenas e
- * deixas visuais são definidas por palavras faladas, nunca por tempos fixos:
- * se a narração mudar, a edição acompanha.
+ * Linha do tempo derivada da narração real (tempos.json, medido no áudio do
+ * ElevenLabs por productions/lpv-gta6-pc/ferramentas/alinhar_narracao.py).
+ * Todas as cenas e deixas visuais são definidas por palavras faladas, nunca por
+ * tempos fixos: se a narração mudar, a edição acompanha.
  */
 
 export type Palavra = { texto: string; inicio: number; fim: number };
@@ -25,10 +25,11 @@ export const FPS = VIDEO.fps;
 export const CENAS = tempos.cenas as Cena[];
 export const FRASES: Frase[] = CENAS.flatMap((c) => c.frases);
 
-/** Respiro depois da última palavra, para o encerramento terminar inteiro. */
-const CAUDA = 1.7;
-export const DURACAO_S = tempos.duracao + CAUDA;
+/** O vídeo dura exatamente o arquivo de narração (arredondado para cima ao quadro). */
+export const DURACAO_S = tempos.duracao;
 export const TOTAL_FRAMES = Math.ceil(DURACAO_S * FPS);
+/** Fim da última palavra falada (s). */
+export const FIM_DA_FALA = tempos.fimDaFala;
 
 export const sec = (s: number) => Math.round(s * FPS);
 

@@ -13,6 +13,7 @@ type Mood = { tint: string; grid: number; scan: number; warm: number };
 
 /** Clima visual de cada cena (cor de sobreposição, grade, linhas de varredura). */
 const MOODS: Record<string, Mood> = {
+  abertura: { tint: "rgba(242,106,46,0.08)", grid: 1.3, scan: 0, warm: 0.9 },
   gancho: { tint: "rgba(242,106,46,0.05)", grid: 1, scan: 0, warm: 0.6 },
   expectativa: { tint: "rgba(242,106,46,0.07)", grid: 1, scan: 0, warm: 0.8 },
   vazamento2022: { tint: "rgba(20,24,30,0.35)", grid: 0.4, scan: 1, warm: 0.2 },
@@ -168,6 +169,8 @@ const lastIndex = <T,>(list: readonly T[], ok: (x: T) => boolean): number => {
 // =================================================================== frase falada
 /** Palavras-chave (sublinhado laranja) por frase. */
 const KEYWORDS: Record<string, string[]> = {
+  a1: ["GTA", "6", "PC"],
+  a2: ["corrida", "Rockstar"],
   g1: ["GTA", "6", "PC"],
   g2: ["Rockstar"],
   g3: ["duas", "semanas", "comunidade", "ligar"],
@@ -384,6 +387,8 @@ type Beat = { at: number; expression: RobotExpression; gesture: RobotGesture };
 
 const BEATS: Beat[] = [
   { at: 0, expression: "surprised", gesture: "point" },
+  { at: at("a2", "corrida"), expression: "happy", gesture: "celebrate" },
+  { at: at("g1"), expression: "surprised", gesture: "point" },
   { at: at("g3"), expression: "neutral", gesture: "point" },
   { at: at("g4"), expression: "thinking", gesture: "idle" },
   { at: at("e1"), expression: "happy", gesture: "idle" },

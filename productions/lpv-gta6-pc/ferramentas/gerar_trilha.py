@@ -7,10 +7,16 @@ narração real (tempos.json): cada efeito cai numa palavra falada, como na
 edição visual. A trilha é abaixada (ducking) sempre que a voz fala, a partir
 do envelope da própria narração.
 
-Uso (Python com numpy, scipy, soundfile; ffmpeg no PATH):
-  python -I gerar_trilha.py TEMPOS NARRACAO_WAV SAIDA_MIX_WAV [--stem SAIDA_STEM] [--cauda 1.7]
+A narração entra inteira, do primeiro ao último sample: só é decodificada,
+convertida de taxa (razão exata, sem mudar velocidade nem duração) e recebe
+ganho. Nada é cortado, acelerado ou comprimido; o limitador final só segura
+picos raros acima do teto.
 
-Saída: WAV 48 kHz estéreo 16 bits, narração + trilha + efeitos, -14 LUFS.
+Uso (Python com numpy, scipy, soundfile; ffmpeg no PATH):
+  python -I gerar_trilha.py TEMPOS NARRACAO SAIDA_MIX_WAV [--stem SAIDA_STEM] [--cauda 0] [--alvo -14]
+
+NARRACAO pode ser WAV ou MP3. Saída: WAV 48 kHz estéreo 16 bits, narração +
+trilha + efeitos, com a duração exata da narração (+ cauda, se pedida).
 """
 
 from __future__ import annotations
@@ -24,7 +30,7 @@ import unicodedata
 
 import numpy as np
 import soundfile as sf
-from scipy.signal import butter, fftconvolve, sosfilt
+from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
 
 SR = 48000
 BPM = 120
@@ -443,7 +449,9 @@ def plan(dx: Deixas, D: float) -> tuple[list[dict], list[tuple]]:
     w = dx.w
     S = {c: dx.cena(c) for c in dx.cenas}
     segs = [
-        dict(de=0.0, ate=w("g4", "Take-Two") - 0.25, prog="tensao", energia=0.75, baixo="8", arpejo="16", bateria="meio"),
+        dict(de=0.0, ate=w("a2", "corrida"), prog="tensao", energia=0.45, baixo="longo", drone=0.8, pad=0.7),
+        dict(de=w("a2", "corrida"), ate=S["gancho"][0], prog="tensao", energia=0.85, baixo="16", arpejo="16", bateria="tech"),
+        dict(de=S["gancho"][0], ate=w("g4", "Take-Two") - 0.25, prog="tensao", energia=0.75, baixo="8", arpejo="16", bateria="meio"),
         dict(de=w("g4", "Take-Two") - 0.25, ate=S["expectativa"][0], prog="escuro", energia=0.3, baixo="longo", drone=1, pad=0.6),
         dict(de=S["expectativa"][0], ate=w("e3"), prog="brilho", energia=0.6, baixo="8", arpejo="8", bateria="meio"),
         dict(de=w("e3"), ate=S["vazamento2022"][0], prog="brilho", energia=0.3, pad=0.8),
@@ -474,6 +482,11 @@ def plan(dx: Deixas, D: float) -> tuple[list[dict], list[tuple]]:
     # efeitos: (tempo, tipo, ganho, pan)
     fx: list[tuple] = [
         (0.0, "impacto", 0.9, 0),
+        (w("a1", "PC"), "blip_alto", 0.45, 0.2),
+        (w("a2", "corrida") - 0.25, "whoosh_forte", 0.6, 0),
+        (w("a2", "Rockstar"), "impacto_leve", 0.55, 0),
+        (S["gancho"][0] - 1.1, "riser_curto", 0.4, 0),
+        (S["gancho"][0], "impacto", 0.8, 0),
         (w("g2", "Rockstar"), "carimbo", 0.8, 0),
         (w("g3", "duas") - 0.05, "tique_calendario", 0.5, 0),
         (w("g3", "programadores"), "bipes", 0.35, 0),
@@ -688,14 +701,42 @@ def limiter(x: np.ndarray, ceiling_db: float = -1.2) -> np.ndarray:
     from scipy.ndimage import minimum_filter1d
 
     g = minimum_filter1d(need, size=2 * la + 1, origin=0)
-    g = np.concatenate([g[la:], np.ones(la)])
+    # ataque suave: média móvel menor que a janela do mínimo mantém g <= need nos picos
+    k = la + 1
+    g = np.convolve(np.pad(g, (k // 2, k - 1 - k // 2), mode="edge"), np.ones(k) / k, mode="valid")
     rel = 1 - np.exp(-1 / (0.08 * SR))
     out_g = np.empty_like(g)
     cur = 1.0
     for i in range(len(g)):
         cur = g[i] if g[i] < cur else cur + (g[i] - cur) * rel
         out_g[i] = cur
+    gr = -20 * np.log10(np.maximum(out_g, 1e-9))
+    print(
+        f"limitador: redução máx {gr.max():.1f} dB · tempo com redução > 1 dB: {np.mean(gr > 1) * 100:.2f}%"
+        f" · > 3 dB: {np.mean(gr > 3) * 100:.2f}%"
+    )
     return x * out_g[:, None]
+
+
+def carrega_narracao(caminho: str) -> np.ndarray:
+    """Decodifica a narração (WAV/MP3) em mono 48 kHz, sem mudar velocidade nem duração."""
+    info = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=sample_rate", "-of", "csv=p=0", caminho],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    sr = int(info.strip())
+    bruto = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", caminho, "-ac", "1", "-f", "f64le", "-"], check=True, capture_output=True
+    ).stdout
+    x = np.frombuffer(bruto, dtype=np.float64)
+    if sr != SR:
+        from math import gcd
+
+        g = gcd(SR, sr)
+        x = resample_poly(x, SR // g, sr // g)
+    return x
 
 
 def main() -> None:
@@ -704,18 +745,21 @@ def main() -> None:
     ap.add_argument("narracao")
     ap.add_argument("saida")
     ap.add_argument("--stem")
-    ap.add_argument("--cauda", type=float, default=1.7)
+    ap.add_argument("--cauda", type=float, default=0.0)
+    ap.add_argument("--alvo", type=float, default=-15.5, help="LUFS antes do limitador (resultado ≈ -16)")
     a = ap.parse_args()
 
     tempos = json.load(open(a.tempos, encoding="utf-8"))
     dx = Deixas(tempos)
-    D = tempos["duracao"] + a.cauda
-    n = int(round(D * SR))
-    voz, sr = sf.read(a.narracao)
-    assert sr == SR, sr
-    if voz.ndim > 1:
-        voz = voz.mean(axis=1)
-    voz = np.concatenate([voz, np.zeros(max(0, n - len(voz)))])[:n]
+    voz = carrega_narracao(a.narracao)
+    # a mixagem nunca é mais curta que a narração: nenhum sample da voz fica de fora
+    n = max(int(round((tempos["duracao"] + a.cauda) * SR)), len(voz))
+    D = n / SR
+    voz = np.concatenate([voz, np.zeros(n - len(voz))])
+    # só ganho: a voz entra no nível de referência da mixagem (-16 LUFS)
+    g_voz = -16.0 - float(loudness(voz)["input_i"])
+    voz = voz * 10 ** (g_voz / 20)
+    print(f"narração: {len(voz) / SR:.4f} s · ganho aplicado {g_voz:+.1f} dB")
 
     segs, fx = plan(dx, D)
     print("seções:", len(segs), "efeitos:", len(fx))
@@ -741,7 +785,7 @@ def main() -> None:
         sf.write(a.stem, bed / max(1.0, np.max(np.abs(bed)) / 0.95), SR, subtype="PCM_16")
 
     mix = np.stack([voz, voz], axis=1) * 10 ** (-3 / 20) + bed  # voz mono no centro (-3 dB por canal)
-    mix = gain_to(mix, -14.0)
+    mix = gain_to(mix, a.alvo)
     mix = limiter(mix, -1.5)
     final = loudness(mix)
     print("mix:", {k: final[k] for k in ("input_i", "input_tp", "input_lra")})

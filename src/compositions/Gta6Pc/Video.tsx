@@ -3,11 +3,12 @@ import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from "r
 import { loadFonts } from "./fonts";
 import { Backdrop, DateBadge, Finish, Presenter, SpokenHeadline } from "./global";
 import { SourceLine } from "./kit";
+import { SceneAbertura } from "./scenes0";
 import { SceneExpectativa, SceneGancho, SceneVazamento2022 } from "./scenes1";
 import { SceneCorrida, SceneEngenharia, SceneVazamento2026 } from "./scenes2";
 import { SceneDmca, SceneResultados } from "./scenes3";
 import { SceneContinuacao, SceneFinal } from "./scenes4";
-import { TOTAL_FRAMES, at, cena, sec } from "./timing";
+import { FIM_DA_FALA, TOTAL_FRAMES, at, cena, sec } from "./timing";
 
 loadFonts();
 
@@ -43,13 +44,16 @@ const Sources: React.FC<{ frame: number }> = ({ frame }) => {
 
 export const Gta6PcVideo: React.FC = () => {
   const frame = useCurrentFrame();
-  const fadeOut = interpolate(frame, [TOTAL_FRAMES - 8, TOTAL_FRAMES - 1], [1, 0], {
+  // escurece só depois da última palavra (o vídeo acaba junto com o arquivo de áudio)
+  const fadeStart = Math.min(TOTAL_FRAMES - 3, Math.max(sec(FIM_DA_FALA) + 1, TOTAL_FRAMES - 8));
+  const fadeOut = interpolate(frame, [fadeStart, TOTAL_FRAMES - 1], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   return (
     <AbsoluteFill style={{ opacity: fadeOut }}>
       <Backdrop frame={frame} />
+      <SceneAbertura frame={frame} />
       <SceneGancho frame={frame} />
       <SceneExpectativa frame={frame} />
       <SceneVazamento2022 frame={frame} />

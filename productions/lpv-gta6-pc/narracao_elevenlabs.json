@@ -1,0 +1,119 @@
+{
+  "titulo": "LPV · GTA 6 no PC: a corrida da comunidade e a resposta da Take-Two",
+  "fonte": "ElevenLabs · voz Victor Pinho (Jovial and Energetic) · arquivo fornecido pelo canal, usado inteiro e sem alteração de velocidade",
+  "notacao": "Texto exibido na tela, frase a frase, conferido com a transcrição automática do áudio. Onde a locução difere do roteiro anterior, vale o que foi falado.",
+  "cenas": [
+    {
+      "id": "abertura",
+      "emocao": "título, impacto",
+      "frases": [
+        { "id": "a1", "texto": "GTA 6 no PC." },
+        { "id": "a2", "texto": "A corrida contra a Rockstar." }
+      ]
+    },
+    {
+      "id": "gancho",
+      "emocao": "curioso e impactante",
+      "frases": [
+        { "id": "g1", "texto": "GTA 6 rodando no PC..." },
+        { "id": "g2", "texto": "sem a Rockstar." },
+        { "id": "g3", "texto": "Em menos de duas semanas, programadores da comunidade fizeram a versão de Xbox ligar no computador." },
+        { "id": "g4", "texto": "E a resposta da Take-Two? Uma onda de remoções." }
+      ]
+    },
+    {
+      "id": "expectativa",
+      "emocao": "curioso, crescendo",
+      "frases": [
+        { "id": "e1", "texto": "GTA 6 leva a gente a Leonida, o estado fictício inspirado na Flórida, com Vice City de volta." },
+        { "id": "e2", "texto": "Depois de dois adiamentos, saiu em 19 de novembro, só para PlayStation 5, e Xbox Series." },
+        { "id": "e3", "texto": "E o PC? Sem data." }
+      ]
+    },
+    {
+      "id": "vazamento2022",
+      "emocao": "suspense",
+      "frases": [
+        { "id": "h1", "texto": "E não era o primeiro vazamento." },
+        { "id": "h2", "texto": "Em setembro de 2022, uma invasão aos sistemas da Rockstar expôs cerca de 90 vídeos de uma versão inicial do jogo." },
+        { "id": "h3", "texto": "A Rockstar confirmou o ataque, e o hacker, ligado ao grupo Lapsus$, foi parar na justiça britânica." }
+      ]
+    },
+    {
+      "id": "vazamento2026",
+      "emocao": "revelação, intenso",
+      "frases": [
+        { "id": "v1", "texto": "Mas 2026 foi outro nível." },
+        { "id": "v2", "texto": "Um dia depois do lançamento, arquivos de uma versão de Xbox Series do jogo foram distribuídos ilegalmente." },
+        { "id": "v3", "texto": "Não eram vídeos." },
+        { "id": "v4", "texto": "Era o próprio jogo!" },
+        { "id": "v5", "texto": "Reportagens apontam um grupo chamado Cyberleek, sem confirmação oficial." }
+      ]
+    },
+    {
+      "id": "corrida",
+      "emocao": "empolgado",
+      "frases": [
+        { "id": "c1", "texto": "E aí começou a corrida!" },
+        { "id": "c2", "texto": "No dia seguinte, já existiu o Leonida, que se apresentava como uma recompilação nativa para PC." },
+        { "id": "c3", "texto": "O VIctory se descrevia como uma tentativa de rodar GTA 6 no computador." },
+        { "id": "c4", "texto": "E a ideia se multiplicou: versões para NVIDIA, AMD, Linux... e até para Mac!" }
+      ]
+    },
+    {
+      "id": "engenharia",
+      "emocao": "claro e explicativo",
+      "frases": [
+        { "id": "t1", "texto": "Só que isso é engenharia pesada." },
+        { "id": "t2", "texto": "O jogo foi compilado para conversar direto com o sistema e com a placa de vídeo do Xbox." },
+        { "id": "t3", "texto": "Para rodar no PC, era preciso recompilar o executável para o Windows, recriar os serviços do console, e traduzir os shaders, os programas que desenham cada quadro, para DirectX 12." }
+      ]
+    },
+    {
+      "id": "resultados",
+      "emocao": "empolgado, depois cuidadoso",
+      "frases": [
+        { "id": "r1", "texto": "E funcionou?" },
+        { "id": "r2", "texto": "Em parte, e isso já impressiona." },
+        { "id": "r3", "texto": "Num aviso ao GitHub, a própria Take-Two fala em uma versão de PC funcional." },
+        { "id": "r4", "texto": "Um fork para Mac descrevia: mundo, luz do sol, sombras e saves funcionando, a 2 a 5 quadros por segundo." },
+        { "id": "r5", "texto": "Mas longe do ideal: relatos da comunidade falam em texturas faltando e áudio quebrado." },
+        { "id": "r6", "texto": "E um projeto admitia que a inicialização do jogo completo não estava verificada." }
+      ]
+    },
+    {
+      "id": "dmca",
+      "emocao": "suspense e tensão",
+      "frases": [
+        { "id": "d1", "texto": "Enquanto o código avançava, a Take-Two agia." },
+        { "id": "d2", "texto": "Em 24 de novembro, o primeiro aviso DMCA derrubou o Leonida e toda a sua rede: 3.007 repositórios." },
+        { "id": "d3", "texto": "Uma semana depois, mais 11 avisos num único dia." },
+        { "id": "d4", "texto": "Dois dias depois, mais 10." },
+        { "id": "d5", "texto": "No total, 22 avisos, e mais de 13 mil repositórios tirados do ar." },
+        { "id": "d6", "texto": "Hoje, quem procura esses projetos encontra isto." }
+      ]
+    },
+    {
+      "id": "continuacao",
+      "emocao": "virada, inspirador",
+      "frases": [
+        { "id": "n1", "texto": "Mas o desafio não morreu ali." },
+        { "id": "n2", "texto": "Um projeto se apresentava como uma continuação do Leonida." },
+        { "id": "n3", "texto": "Outro creditava o próprio motor ao VIctory, que já tinha sido removido." },
+        { "id": "n4", "texto": "O desafio foi passando de mão em mão." }
+      ]
+    },
+    {
+      "id": "final",
+      "emocao": "inspirador e cheio de expectativa",
+      "frases": [
+        { "id": "f1", "texto": "E o GTA 6 oficial no PC?" },
+        { "id": "f2", "texto": "Ainda sem anúncio." },
+        { "id": "f3", "texto": "Uma reportagem, com fontes anônimas, fala no começo de 2027, sem confirmação da Rockstar." },
+        { "id": "f4", "texto": "Mas, se a comunidade fez o jogo ligar no PC em menos de duas semanas..." },
+        { "id": "f5", "texto": "imagina o que vem por aí." },
+        { "id": "f6", "texto": "Segue o LPV pra acompanhar o próximo capítulo!" }
+      ]
+    }
+  ]
+}

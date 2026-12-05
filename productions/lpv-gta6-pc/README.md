@@ -9,12 +9,11 @@ comunidade para rodar no PC a versão de Xbox Series de GTA 6 que vazou em
 | Item | Arquivo |
 |---|---|
 | Roteiro completo (cenas, tempos reais, o que aparece na tela, fontes) | [`ROTEIRO.md`](ROTEIRO.md) |
-| Roteiro para a voz (texto exibido + pronúncia, velocidade, tom e pausas) | [`roteiro.json`](roteiro.json) |
-| Narração (pt-BR, 48 kHz mono, −16 LUFS) | [`public/productions/lpv-gta6-pc/narracao.wav`](../../public/productions/lpv-gta6-pc/narracao.wav) |
-| Áudio final (narração + trilha + efeitos, 48 kHz estéreo, −14 LUFS) | [`public/productions/lpv-gta6-pc/mixagem.wav`](../../public/productions/lpv-gta6-pc/mixagem.wav) |
+| Texto exibido, frase a frase, conferido com a locução | [`narracao_elevenlabs.json`](narracao_elevenlabs.json) |
+| Narração (ElevenLabs, voz Victor Pinho, arquivo original sem alteração, 188,29 s) | [`public/productions/lpv-gta6-pc/narracao_elevenlabs.mp3`](../../public/productions/lpv-gta6-pc/narracao_elevenlabs.mp3) |
+| Áudio final (narração + trilha + efeitos, 48 kHz estéreo, −16 LUFS) | [`public/productions/lpv-gta6-pc/mixagem.wav`](../../public/productions/lpv-gta6-pc/mixagem.wav) |
 | Vídeo final | [`render/lpv-gta6-pc.mp4`](render/lpv-gta6-pc.mp4) |
 | Tempos de cada cena, frase e palavra | [`tempos.json`](tempos.json) |
-| Auditoria da pronúncia (transcrição automática × roteiro) | [`auditoria_narracao.json`](auditoria_narracao.json) |
 
 Composição Remotion: `LPV-GTA6-PC` (pasta **LPV** no Studio), código em
 `src/compositions/Gta6Pc/`.
@@ -25,28 +24,29 @@ Composição Remotion: `LPV-GTA6-PC` (pasta **LPV** no Studio), código em
    conferência direta dos 22 avisos DMCA sobre GTA VI em
    [github/dmca](https://github.com/github/dmca) (24/11, 01/12 e 03/12/2026).
    Trechos citados na tela são literais.
-2. **Narração.** Não há chave de ElevenLabs ou Gemini configurada neste ambiente,
-   então a voz foi gerada localmente com **Kokoro v1.0** (ONNX, Apache-2.0),
-   voz masculina `pm_alex`, idioma `pt-br` (português do Brasil), com conversão
-   de texto em fonemas própria no padrão usado no treino do modelo. A
-   interpretação muda por cena (velocidade, pausas, pontuação e tom em
-   semitons): curiosa no gancho, intensa nas revelações, clara na parte técnica,
-   tensa nas remoções e animada no final.
-   - `ferramentas/gerar_narracao.py`: síntese frase a frase e tempo exato de cada
-     palavra (duração prevista de cada fonema pelo próprio modelo).
-   - `ferramentas/auditar_narracao.py`: transcreve cada frase (Parakeet TDT v3)
-     e compara com o roteiro. Erro médio de palavras: 3,8%; as palavras que a
-     transcrição confundia foram reescritas foneticamente até soarem certas.
-   - `ferramentas/masterizar_narracao.py`: EQ, de-esser, compressão e
-     normalização em duas passagens (−16 LUFS, pico −1,5 dBTP).
+2. **Narração.** Locução gerada pelo canal no ElevenLabs (voz Victor Pinho,
+   pt-BR), usada inteira: nada cortado, acelerado ou desacelerado. O vídeo dura
+   exatamente o arquivo (188,29 s → 5.649 quadros a 30 fps).
+   - `ferramentas/alinhar_narracao.py`: transcreve o áudio (Parakeet TDT v3,
+     local) e alinha letra a letra com o texto exibido; frases com palavras mal
+     reconhecidas são transcritas de novo sozinhas. 99,4% das letras casaram;
+     só "6" (falado "seis") e um "o" têm tempo interpolado. Início e fim de cada
+     frase encaixam nas pausas reais do áudio.
+   - Diferenças da locução em relação ao roteiro anterior, seguidas na tela:
+     abertura nova ("GTA 6 no PC. A corrida contra a Rockstar.", com cena
+     própria), "já existiu o Leonida", "rodar GTA 6 no computador", "para o Windows".
+   - A versão anterior (voz local Kokoro, `roteiro.json`, `gerar_narracao.py`,
+     `masterizar_narracao.py`, `auditar_narracao.py`) fica no histórico do git;
+     o arquivo de áudio dela foi removido.
 3. **Edição.** Cada cena e cada deixa visual é presa a uma palavra falada
    (`at("d2", "3.007")`), nunca a um tempo fixo. Textos na faixa da frase falada
    saem da própria narração (blocos de até 3 palavras, palavras-chave sublinhadas).
 4. **Trilha e efeitos.** `ferramentas/gerar_trilha.py` sintetiza tudo (sem
    amostras de terceiros): pads, baixo, arpejos, bateria, drone, impactos,
    whooshes, glitches, carimbos, digitação e bipes, cada efeito numa palavra.
-   A trilha abaixa 7,5 dB enquanto a voz fala (envelope da narração). Mix final:
-   −14 LUFS integrado, pico −1,4 dBTP, voz 14,5 dB acima da trilha durante a fala.
+   A trilha abaixa 7,5 dB enquanto a voz fala (envelope da narração). A voz só
+   recebe ganho (+12,3 dB); o limitador final age em 0,5% do tempo acima de 3 dB.
+   Mix final: −16 LUFS integrado, pico −1,2 dBTP, voz 14,4 dB acima da trilha.
 
 ## Fontes
 
@@ -84,13 +84,12 @@ Imprensa e comunicados (mostrados na tela como reportagem, com a ressalva):
 ## Reproduzir
 
 ```bash
-# 1. narração (venv com kokoro-onnx, onnx, onnxruntime, phonemizer, soundfile, scipy)
-python -I productions/lpv-gta6-pc/ferramentas/gerar_narracao.py productions/lpv-gta6-pc/roteiro.json MODELOS /tmp/narracao_bruta.wav productions/lpv-gta6-pc/tempos.json
-python -I productions/lpv-gta6-pc/ferramentas/masterizar_narracao.py /tmp/narracao_bruta.wav public/productions/lpv-gta6-pc/narracao.wav
+# 1. tempos de cada palavra no áudio fornecido (venv com sherpa-onnx, numpy; ffmpeg)
+python -I productions/lpv-gta6-pc/ferramentas/alinhar_narracao.py public/productions/lpv-gta6-pc/narracao_elevenlabs.mp3 productions/lpv-gta6-pc/narracao_elevenlabs.json MODELO_PARAKEET productions/lpv-gta6-pc/tempos.json
 cp productions/lpv-gta6-pc/tempos.json src/compositions/Gta6Pc/tempos.json
 
 # 2. trilha, efeitos e mixagem (numpy, scipy, soundfile, ffmpeg)
-python -I productions/lpv-gta6-pc/ferramentas/gerar_trilha.py productions/lpv-gta6-pc/tempos.json public/productions/lpv-gta6-pc/narracao.wav public/productions/lpv-gta6-pc/mixagem.wav
+python -I productions/lpv-gta6-pc/ferramentas/gerar_trilha.py productions/lpv-gta6-pc/tempos.json public/productions/lpv-gta6-pc/narracao_elevenlabs.mp3 public/productions/lpv-gta6-pc/mixagem.wav
 
 # 3. vídeo (render do Remotion)
 npx remotion render LPV-GTA6-PC out/lpv-gta6-pc.mp4 --codec=h264 --crf=18 --jpeg-quality=92 --audio-codec=aac --audio-bitrate=256k --pixel-format=yuv420p
@@ -103,13 +102,11 @@ ffmpeg -i out/lpv-gta6-pc.mp4 -vf "zscale=matrixin=470bg:rangein=full:matrix=709
 robô) sai da narração masterizada:
 
 ```bash
-python -I productions/lpv-gta6-pc/ferramentas/gerar_voz_quadros.py public/productions/lpv-gta6-pc/narracao.wav src/compositions/Gta6Pc/voz.json
+python -I productions/lpv-gta6-pc/ferramentas/gerar_voz_quadros.py public/productions/lpv-gta6-pc/narracao_elevenlabs.mp3 src/compositions/Gta6Pc/voz.json
 ```
 
 ## Limitações
 
-- Voz sintética local (Kokoro), não ElevenLabs/Gemini: não havia chave de API
-  nem acesso de rede a esses serviços neste ambiente.
 - Sem imagens oficiais do jogo, logotipos ou matérias capturadas: o mapa de
   Leonida é uma silhueta genérica, a cidade e os consoles são ilustrações
   próprias, e o código e a "build" mostrados são marcados como ilustração.

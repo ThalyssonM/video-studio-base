@@ -1,9 +1,79 @@
 {
- "motor": "Kokoro v1.0 (ONNX, local, Apache-2.0)",
- "voz": "pm_alex",
+ "motor": "ElevenLabs · voz Victor Pinho (Jovial and Energetic) · arquivo fornecido pelo canal, usado inteiro e sem alteração de velocidade",
+ "transcricao": "parakeet-tdt-0.6b-v3-int8 (sherpa-onnx), alinhamento letra a letra",
  "idioma": "pt-br",
- "duracao": 171.35,
+ "duracao": 188.2906,
+ "fimDaFala": 188.16,
  "cenas": [
+  {
+   "id": "abertura",
+   "emocao": "título, impacto",
+   "frases": [
+    {
+     "id": "a1",
+     "texto": "GTA 6 no PC.",
+     "inicio": 0.08,
+     "fim": 1.92,
+     "palavras": [
+      {
+       "texto": "GTA",
+       "inicio": 0.08,
+       "fim": 0.72
+      },
+      {
+       "texto": "6",
+       "inicio": 0.72,
+       "fim": 1.04
+      },
+      {
+       "texto": "no",
+       "inicio": 1.04,
+       "fim": 1.2
+      },
+      {
+       "texto": "PC.",
+       "inicio": 1.2,
+       "fim": 1.92
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "texto": "A corrida contra a Rockstar.",
+     "inicio": 1.93,
+     "fim": 4.24,
+     "palavras": [
+      {
+       "texto": "A",
+       "inicio": 1.93,
+       "fim": 2.08
+      },
+      {
+       "texto": "corrida",
+       "inicio": 2.08,
+       "fim": 2.72
+      },
+      {
+       "texto": "contra",
+       "inicio": 2.72,
+       "fim": 2.853
+      },
+      {
+       "texto": "a",
+       "inicio": 2.853,
+       "fim": 2.893
+      },
+      {
+       "texto": "Rockstar.",
+       "inicio": 3.12,
+       "fim": 4.24
+      }
+     ]
+    }
+   ],
+   "inicio": 0.08,
+   "fim": 4.24
+  },
   {
    "id": "gancho",
    "emocao": "curioso e impactante",
@@ -11,219 +81,203 @@
     {
      "id": "g1",
      "texto": "GTA 6 rodando no PC...",
-     "falado": "gê tê á seis rodando no pê cê...",
-     "fonemas": "ʒˈe tˈe ˈa sˈAz xˌodˈɐ̃ŋdʊ nʊ pˈe sˈe...",
-     "velocidade": 1.08,
-     "tom": 0.4,
-     "inicio": 0.13,
-     "fim": 2.055,
+     "inicio": 4.24,
+     "fim": 6.56,
      "palavras": [
       {
        "texto": "GTA",
-       "inicio": 0.13,
-       "fim": 0.655
+       "inicio": 4.24,
+       "fim": 4.8
       },
       {
        "texto": "6",
-       "inicio": 0.73,
-       "fim": 0.98
+       "inicio": 4.8,
+       "fim": 5.2
       },
       {
        "texto": "rodando",
-       "inicio": 1.03,
-       "fim": 1.38
+       "inicio": 5.2,
+       "fim": 5.68
       },
       {
        "texto": "no",
-       "inicio": 1.405,
-       "fim": 1.48
+       "inicio": 5.68,
+       "fim": 5.84
       },
       {
        "texto": "PC...",
-       "inicio": 1.53,
-       "fim": 2.055
+       "inicio": 5.84,
+       "fim": 6.56
       }
      ]
     },
     {
      "id": "g2",
      "texto": "sem a Rockstar.",
-     "falado": "sem a Róquistar.",
-     "fonemas": "sˈAŋ a xˈɔkistar.",
-     "velocidade": 1.06,
-     "tom": 0.4,
-     "inicio": 2.345,
-     "fim": 3.395,
+     "inicio": 6.57,
+     "fim": 7.76,
      "palavras": [
       {
        "texto": "sem",
-       "inicio": 2.345,
-       "fim": 2.52
+       "inicio": 6.57,
+       "fim": 6.96
       },
       {
        "texto": "a",
-       "inicio": 2.57,
-       "fim": 2.62
+       "inicio": 6.96,
+       "fim": 7.12
       },
       {
        "texto": "Rockstar.",
-       "inicio": 2.67,
-       "fim": 3.395
+       "inicio": 7.12,
+       "fim": 7.76
       }
      ]
     },
     {
      "id": "g3",
      "texto": "Em menos de duas semanas, programadores da comunidade fizeram a versão de Xbox ligar no computador.",
-     "falado": "Em menos de duas semanas, programadores da comunidade fizeram a versão de Équis bóx ligar no computador.",
-     "fonemas": "ˈAŋ mˈenʊz ʤy dˈuæs sˌemˈɐ̃næs, prˌoɡræmadˈoɾyz da kˌomunidˈaʤy fˌizˈɛɾɐ̃ʊ̃ a veɾəsˈɐ̃ʊ̃ ʤj ˈɛkiz bˈɔks liɡˈar nʊ kˌomputadˈor.",
-     "velocidade": 1.18,
-     "tom": 0.4,
-     "inicio": 3.865,
-     "fim": 9.64,
+     "inicio": 8.06,
+     "fim": 13.58,
      "palavras": [
       {
        "texto": "Em",
-       "inicio": 3.865,
-       "fim": 3.965
+       "inicio": 8.06,
+       "fim": 8.24
       },
       {
        "texto": "menos",
-       "inicio": 4.015,
-       "fim": 4.265
+       "inicio": 8.24,
+       "fim": 8.48
       },
       {
        "texto": "de",
-       "inicio": 4.315,
-       "fim": 4.365
+       "inicio": 8.48,
+       "fim": 8.64
       },
       {
        "texto": "duas",
-       "inicio": 4.415,
-       "fim": 4.615
+       "inicio": 8.64,
+       "fim": 8.96
       },
       {
        "texto": "semanas,",
-       "inicio": 4.665,
-       "fim": 5.24
+       "inicio": 8.96,
+       "fim": 9.6
       },
       {
        "texto": "programadores",
-       "inicio": 5.34,
-       "fim": 6.015
+       "inicio": 9.6,
+       "fim": 10.24
       },
       {
        "texto": "da",
-       "inicio": 6.04,
-       "fim": 6.14
+       "inicio": 10.24,
+       "fim": 10.4
       },
       {
        "texto": "comunidade",
-       "inicio": 6.19,
-       "fim": 6.865
+       "inicio": 10.4,
+       "fim": 10.88
       },
       {
        "texto": "fizeram",
-       "inicio": 6.94,
-       "fim": 7.315
+       "inicio": 10.88,
+       "fim": 11.36
       },
       {
        "texto": "a",
-       "inicio": 7.34,
-       "fim": 7.365
+       "inicio": 11.36,
+       "fim": 11.44
       },
       {
        "texto": "versão",
-       "inicio": 7.39,
-       "fim": 7.74
+       "inicio": 11.44,
+       "fim": 11.68
       },
       {
        "texto": "de",
-       "inicio": 7.765,
-       "fim": 7.815
+       "inicio": 11.68,
+       "fim": 11.84
       },
       {
        "texto": "Xbox",
-       "inicio": 7.865,
-       "fim": 8.465
+       "inicio": 11.84,
+       "fim": 12.48
       },
       {
        "texto": "ligar",
-       "inicio": 8.515,
-       "fim": 8.84
+       "inicio": 12.48,
+       "fim": 12.88
       },
       {
        "texto": "no",
-       "inicio": 8.865,
-       "fim": 8.915
+       "inicio": 12.88,
+       "fim": 13.04
       },
       {
        "texto": "computador.",
-       "inicio": 8.94,
-       "fim": 9.64
+       "inicio": 13.04,
+       "fim": 13.58
       }
      ]
     },
     {
      "id": "g4",
      "texto": "E a resposta da Take-Two? Uma onda de remoções.",
-     "falado": "E a resposta da Têik Tú? Uma onda de remoções.",
-     "fonemas": "i a xˌespˈɔstæ da tˈeik tˈu? ˌumæ ˈoŋdæ ʤy xˌemosˈõjs.",
-     "velocidade": 1.12,
-     "tom": 0.4,
-     "inicio": 9.99,
-     "fim": 12.615,
+     "inicio": 13.87,
+     "fim": 17.36,
      "palavras": [
       {
        "texto": "E",
-       "inicio": 9.99,
-       "fim": 10.04
+       "inicio": 13.87,
+       "fim": 13.92
       },
       {
        "texto": "a",
-       "inicio": 10.09,
-       "fim": 10.115
+       "inicio": 13.92,
+       "fim": 14.0
       },
       {
        "texto": "resposta",
-       "inicio": 10.14,
-       "fim": 10.59
+       "inicio": 14.0,
+       "fim": 14.32
       },
       {
        "texto": "da",
-       "inicio": 10.615,
-       "fim": 10.715
+       "inicio": 14.32,
+       "fim": 14.56
       },
       {
        "texto": "Take-Two?",
-       "inicio": 10.765,
-       "fim": 11.265
+       "inicio": 14.56,
+       "fim": 15.28
       },
       {
        "texto": "Uma",
-       "inicio": 11.34,
-       "fim": 11.515
+       "inicio": 15.44,
+       "fim": 15.76
       },
       {
        "texto": "onda",
-       "inicio": 11.565,
-       "fim": 11.79
+       "inicio": 15.76,
+       "fim": 16.16
       },
       {
        "texto": "de",
-       "inicio": 11.815,
-       "fim": 11.865
+       "inicio": 16.16,
+       "fim": 16.32
       },
       {
        "texto": "remoções.",
-       "inicio": 11.89,
-       "fim": 12.615
+       "inicio": 16.32,
+       "fim": 17.36
       }
      ]
     }
    ],
-   "inicio": 0.13,
-   "fim": 13.185
+   "inicio": 4.24,
+   "fim": 17.45
   },
   {
    "id": "expectativa",
@@ -232,237 +286,225 @@
     {
      "id": "e1",
      "texto": "GTA 6 leva a gente a Leonida, o estado fictício inspirado na Flórida, com Vice City de volta.",
-     "falado": "gê tê á seis leva a gente a Leonida, o estado fictício inspirado na Flórida, com Váice Cíti de volta.",
-     "fonemas": "ʒˈe tˈe ˈa sˈAz lˈɛvæ a ʒˈAŋʧj a lˌeonˈidæ, u ˌestˈadʊ fˌikʧˈisjw ˌiŋspiɾˈadʊ na flˈɔɾidæ, koŋ vˈIsy sˈiʧi ʤy vˈɔltæ.",
-     "velocidade": 1.24,
-     "tom": 0.3,
-     "inicio": 13.185,
-     "fim": 18.21,
+     "inicio": 17.45,
+     "fim": 23.84,
      "palavras": [
       {
        "texto": "GTA",
-       "inicio": 13.185,
-       "fim": 13.51
+       "inicio": 17.45,
+       "fim": 17.92
       },
       {
        "texto": "6",
-       "inicio": 13.56,
-       "fim": 13.76
+       "inicio": 17.987,
+       "fim": 18.047
       },
       {
        "texto": "leva",
-       "inicio": 13.81,
-       "fim": 14.01
+       "inicio": 18.24,
+       "fim": 18.48
       },
       {
        "texto": "a",
-       "inicio": 14.035,
-       "fim": 14.06
+       "inicio": 18.48,
+       "fim": 18.56
       },
       {
        "texto": "gente",
-       "inicio": 14.11,
-       "fim": 14.36
+       "inicio": 18.56,
+       "fim": 18.72
       },
       {
        "texto": "a",
-       "inicio": 14.385,
-       "fim": 14.41
+       "inicio": 18.72,
+       "fim": 18.88
       },
       {
        "texto": "Leonida,",
-       "inicio": 14.435,
-       "fim": 14.96
+       "inicio": 18.88,
+       "fim": 19.68
       },
       {
        "texto": "o",
-       "inicio": 15.035,
-       "fim": 15.06
+       "inicio": 19.68,
+       "fim": 19.84
       },
       {
        "texto": "estado",
-       "inicio": 15.085,
-       "fim": 15.41
+       "inicio": 19.84,
+       "fim": 20.24
       },
       {
        "texto": "fictício",
-       "inicio": 15.46,
-       "fim": 15.835
+       "inicio": 20.24,
+       "fim": 20.8
       },
       {
        "texto": "inspirado",
-       "inicio": 15.86,
-       "fim": 16.285
+       "inicio": 20.88,
+       "fim": 21.36
       },
       {
        "texto": "na",
-       "inicio": 16.31,
-       "fim": 16.41
+       "inicio": 21.36,
+       "fim": 21.52
       },
       {
        "texto": "Flórida,",
-       "inicio": 16.46,
-       "fim": 16.91
+       "inicio": 21.52,
+       "fim": 22.08
       },
       {
        "texto": "com",
-       "inicio": 16.96,
-       "fim": 17.085
+       "inicio": 22.08,
+       "fim": 22.24
       },
       {
        "texto": "Vice",
-       "inicio": 17.135,
-       "fim": 17.422
+       "inicio": 22.32,
+       "fim": 22.72
       },
       {
        "texto": "City",
-       "inicio": 17.422,
-       "fim": 17.71
+       "inicio": 22.88,
+       "fim": 23.2
       },
       {
        "texto": "de",
-       "inicio": 17.735,
-       "fim": 17.785
+       "inicio": 23.2,
+       "fim": 23.36
       },
       {
        "texto": "volta.",
-       "inicio": 17.835,
-       "fim": 18.21
+       "inicio": 23.36,
+       "fim": 23.84
       }
      ]
     },
     {
      "id": "e2",
      "texto": "Depois de dois adiamentos, saiu em 19 de novembro, só para PlayStation 5, e Xbox Series.",
-     "falado": "Depois de dois adiamentos, saiu em dezenove de novembro, só para Plêistêichon cinco, e Équis bóx Síries.",
-     "fonemas": "depˈoɪz ʤy dˈoɪz ˌaʤiæmˈAŋtʊs, saˈiʊ ˈAŋ dˌezenˈɔvy ʤy nˌovˈAmbrʊ, sˈɔ pˌaɾæ plˈeistˈeiʃoŋ sˈiŋkʊ, i ˈɛkiz bˈɔks sˈiɾjys.",
-     "velocidade": 1.14,
-     "tom": 0.3,
-     "inicio": 18.58,
-     "fim": 24.155,
+     "inicio": 23.85,
+     "fim": 29.84,
      "palavras": [
       {
        "texto": "Depois",
-       "inicio": 18.58,
-       "fim": 18.93
+       "inicio": 23.85,
+       "fim": 24.18
       },
       {
        "texto": "de",
-       "inicio": 18.955,
-       "fim": 19.005
+       "inicio": 24.18,
+       "fim": 24.26
       },
       {
        "texto": "dois",
-       "inicio": 19.055,
-       "fim": 19.255
+       "inicio": 24.26,
+       "fim": 24.58
       },
       {
        "texto": "adiamentos,",
-       "inicio": 19.28,
-       "fim": 19.88
+       "inicio": 24.58,
+       "fim": 25.38
       },
       {
        "texto": "saiu",
-       "inicio": 19.955,
-       "fim": 20.155
+       "inicio": 25.38,
+       "fim": 25.7
       },
       {
        "texto": "em",
-       "inicio": 20.18,
-       "fim": 20.255
+       "inicio": 25.7,
+       "fim": 25.86
       },
       {
        "texto": "19",
-       "inicio": 20.28,
-       "fim": 20.705
+       "inicio": 25.86,
+       "fim": 26.5
       },
       {
        "texto": "de",
-       "inicio": 20.73,
-       "fim": 20.78
+       "inicio": 26.5,
+       "fim": 26.66
       },
       {
        "texto": "novembro,",
-       "inicio": 20.805,
-       "fim": 21.38
+       "inicio": 26.66,
+       "fim": 27.22
       },
       {
        "texto": "só",
-       "inicio": 21.48,
-       "fim": 21.58
+       "inicio": 27.22,
+       "fim": 27.46
       },
       {
        "texto": "para",
-       "inicio": 21.605,
-       "fim": 21.73
+       "inicio": 27.46,
+       "fim": 27.62
       },
       {
        "texto": "PlayStation",
-       "inicio": 21.78,
-       "fim": 22.305
+       "inicio": 27.7,
+       "fim": 28.34
       },
       {
        "texto": "5,",
-       "inicio": 22.305,
-       "fim": 22.83
+       "inicio": 28.34,
+       "fim": 28.58
       },
       {
        "texto": "e",
-       "inicio": 22.93,
-       "fim": 22.98
+       "inicio": 28.58,
+       "fim": 28.82
       },
       {
        "texto": "Xbox",
-       "inicio": 23.03,
-       "fim": 23.592
+       "inicio": 28.82,
+       "fim": 29.38
       },
       {
        "texto": "Series.",
-       "inicio": 23.592,
-       "fim": 24.155
+       "inicio": 29.38,
+       "fim": 29.84
       }
      ]
     },
     {
      "id": "e3",
      "texto": "E o PC? Sem data.",
-     "falado": "E o pê cê? Sem data.",
-     "fonemas": "i ʊ pˈe sˈe? sˈAŋ dˈatæ.",
-     "velocidade": 1.05,
-     "tom": 0.3,
-     "inicio": 24.525,
-     "fim": 25.925,
+     "inicio": 30.04,
+     "fim": 31.92,
      "palavras": [
       {
        "texto": "E",
-       "inicio": 24.525,
-       "fim": 24.575
+       "inicio": 30.04,
+       "fim": 30.08
       },
       {
        "texto": "o",
-       "inicio": 24.625,
-       "fim": 24.675
+       "inicio": 30.08,
+       "fim": 30.16
       },
       {
        "texto": "PC?",
-       "inicio": 24.725,
-       "fim": 25.125
+       "inicio": 30.24,
+       "fim": 30.96
       },
       {
        "texto": "Sem",
-       "inicio": 25.2,
-       "fim": 25.4
+       "inicio": 30.96,
+       "fim": 31.12
       },
       {
        "texto": "data.",
-       "inicio": 25.45,
-       "fim": 25.925
+       "inicio": 31.28,
+       "fim": 31.92
       }
      ]
     }
    ],
-   "inicio": 13.185,
-   "fim": 26.52
+   "inicio": 17.45,
+   "fim": 31.99
   },
   {
    "id": "vazamento2022",
@@ -471,262 +513,250 @@
     {
      "id": "h1",
      "texto": "E não era o primeiro vazamento.",
-     "falado": "E não era o primeiro vazamento.",
-     "fonemas": "i nˌɐ̃ʊ̃ ˌɛɾæ ʊ prˌimˈAɾʊ vˌazæmˈAŋtʊ.",
-     "velocidade": 1.07,
-     "tom": -0.5,
-     "inicio": 26.52,
-     "fim": 28.37,
+     "inicio": 31.99,
+     "fim": 33.92,
      "palavras": [
       {
        "texto": "E",
-       "inicio": 26.52,
-       "fim": 26.57
+       "inicio": 31.99,
+       "fim": 32.08
       },
       {
        "texto": "não",
-       "inicio": 26.62,
-       "fim": 26.77
+       "inicio": 32.08,
+       "fim": 32.32
       },
       {
        "texto": "era",
-       "inicio": 26.82,
-       "fim": 27.045
+       "inicio": 32.32,
+       "fim": 32.48
       },
       {
        "texto": "o",
-       "inicio": 27.07,
-       "fim": 27.095
+       "inicio": 32.56,
+       "fim": 32.64
       },
       {
        "texto": "primeiro",
-       "inicio": 27.145,
-       "fim": 27.595
+       "inicio": 32.64,
+       "fim": 33.04
       },
       {
        "texto": "vazamento.",
-       "inicio": 27.645,
-       "fim": 28.37
+       "inicio": 33.04,
+       "fim": 33.92
       }
      ]
     },
     {
      "id": "h2",
      "texto": "Em setembro de 2022, uma invasão aos sistemas da Rockstar expôs cerca de 90 vídeos de uma versão inicial do jogo.",
-     "falado": "Em setembro de dois mil e vinte e dois, uma invasão aos sistemas da Róquistar expôs cerca de noventa vídeos de uma versão inicial do jogo.",
-     "fonemas": "ˈAŋ sˌetˈAmbrʊ ʤy dˈoɪz mˈiʊ i vˈiŋʧj i dˈoɪs, ˌumæ ˌiŋvazˈɐ̃ʊ̃ Ws sˌistˈemæz da xˈɔkistaɾ espˈos sˈeɾəkæ ʤy nˌovˈAŋtæ vˈiʤjʊz ʤj ˌumæ veɾəsˈɐ̃ʊ̃ ˌinisiˈW dʊ ʒˈoɡʊ.",
-     "velocidade": 1.15,
-     "tom": -0.5,
-     "inicio": 28.76,
-     "fim": 36.21,
+     "inicio": 33.94,
+     "fim": 41.52,
      "palavras": [
       {
        "texto": "Em",
-       "inicio": 28.76,
-       "fim": 28.835
+       "inicio": 33.94,
+       "fim": 34.08
       },
       {
        "texto": "setembro",
-       "inicio": 28.885,
-       "fim": 29.26
+       "inicio": 34.08,
+       "fim": 34.56
       },
       {
        "texto": "de",
-       "inicio": 29.31,
-       "fim": 29.36
+       "inicio": 34.56,
+       "fim": 34.72
       },
       {
        "texto": "2022,",
-       "inicio": 29.41,
-       "fim": 30.935
-      },
-      {
-       "texto": "uma",
-       "inicio": 31.01,
-       "fim": 31.135
-      },
-      {
-       "texto": "invasão",
-       "inicio": 31.16,
-       "fim": 31.585
-      },
-      {
-       "texto": "aos",
-       "inicio": 31.635,
-       "fim": 31.71
-      },
-      {
-       "texto": "sistemas",
-       "inicio": 31.76,
-       "fim": 32.21
-      },
-      {
-       "texto": "da",
-       "inicio": 32.235,
-       "fim": 32.335
-      },
-      {
-       "texto": "Rockstar",
-       "inicio": 32.385,
-       "fim": 32.76
-      },
-      {
-       "texto": "expôs",
-       "inicio": 32.785,
-       "fim": 33.21
-      },
-      {
-       "texto": "cerca",
-       "inicio": 33.31,
-       "fim": 33.585
-      },
-      {
-       "texto": "de",
-       "inicio": 33.61,
-       "fim": 33.66
-      },
-      {
-       "texto": "90",
-       "inicio": 33.685,
-       "fim": 34.06
-      },
-      {
-       "texto": "vídeos",
-       "inicio": 34.11,
-       "fim": 34.585
-      },
-      {
-       "texto": "de",
-       "inicio": 34.635,
-       "fim": 34.685
-      },
-      {
-       "texto": "uma",
-       "inicio": 34.71,
-       "fim": 34.835
-      },
-      {
-       "texto": "versão",
-       "inicio": 34.86,
-       "fim": 35.21
-      },
-      {
-       "texto": "inicial",
-       "inicio": 35.235,
-       "fim": 35.66
-      },
-      {
-       "texto": "do",
-       "inicio": 35.685,
+       "inicio": 34.72,
        "fim": 35.76
       },
       {
+       "texto": "uma",
+       "inicio": 35.76,
+       "fim": 36.0
+      },
+      {
+       "texto": "invasão",
+       "inicio": 36.0,
+       "fim": 36.48
+      },
+      {
+       "texto": "aos",
+       "inicio": 36.48,
+       "fim": 36.72
+      },
+      {
+       "texto": "sistemas",
+       "inicio": 36.72,
+       "fim": 37.04
+      },
+      {
+       "texto": "da",
+       "inicio": 37.04,
+       "fim": 37.2
+      },
+      {
+       "texto": "Rockstar",
+       "inicio": 37.2,
+       "fim": 37.68
+      },
+      {
+       "texto": "expôs",
+       "inicio": 37.92,
+       "fim": 38.4
+      },
+      {
+       "texto": "cerca",
+       "inicio": 38.4,
+       "fim": 38.72
+      },
+      {
+       "texto": "de",
+       "inicio": 38.72,
+       "fim": 38.88
+      },
+      {
+       "texto": "90",
+       "inicio": 38.88,
+       "fim": 39.36
+      },
+      {
+       "texto": "vídeos",
+       "inicio": 39.36,
+       "fim": 39.76
+      },
+      {
+       "texto": "de",
+       "inicio": 39.76,
+       "fim": 39.92
+      },
+      {
+       "texto": "uma",
+       "inicio": 39.92,
+       "fim": 40.16
+      },
+      {
+       "texto": "versão",
+       "inicio": 40.16,
+       "fim": 40.48
+      },
+      {
+       "texto": "inicial",
+       "inicio": 40.48,
+       "fim": 40.96
+      },
+      {
+       "texto": "do",
+       "inicio": 40.96,
+       "fim": 41.12
+      },
+      {
        "texto": "jogo.",
-       "inicio": 35.81,
-       "fim": 36.21
+       "inicio": 41.12,
+       "fim": 41.52
       }
      ]
     },
     {
      "id": "h3",
      "texto": "A Rockstar confirmou o ataque, e o hacker, ligado ao grupo Lapsus$, foi parar na justiça britânica.",
-     "falado": "A Róquistar confirmou o ataque, e o ráquer, ligado ao grupo Lápsus, foi parar na justiça britânica.",
-     "fonemas": "a xˈɔkistar kˌoŋfiɾəmˈow u ˌatˈaky, i ʊ xˈakɛr, lˌiɡˈadw W ɡrˈupʊ lˈapsus, foɪ paɾˈar na ʒˌusʧˈisæ brˌitˈɐ̃nikæ.",
-     "velocidade": 1.15,
-     "tom": -0.5,
-     "inicio": 36.6,
-     "fim": 41.725,
+     "inicio": 41.72,
+     "fim": 47.77,
      "palavras": [
       {
        "texto": "A",
-       "inicio": 36.6,
-       "fim": 36.65
+       "inicio": 41.72,
+       "fim": 41.76
       },
       {
        "texto": "Rockstar",
-       "inicio": 36.7,
-       "fim": 37.1
+       "inicio": 41.76,
+       "fim": 42.32
       },
       {
        "texto": "confirmou",
-       "inicio": 37.125,
-       "fim": 37.575
+       "inicio": 42.48,
+       "fim": 43.04
       },
       {
        "texto": "o",
-       "inicio": 37.6,
-       "fim": 37.625
+       "inicio": 43.04,
+       "fim": 43.2
       },
       {
        "texto": "ataque,",
-       "inicio": 37.65,
-       "fim": 38.125
+       "inicio": 43.2,
+       "fim": 43.68
       },
       {
        "texto": "e",
-       "inicio": 38.225,
-       "fim": 38.25
+       "inicio": 43.68,
+       "fim": 43.84
       },
       {
        "texto": "o",
-       "inicio": 38.3,
-       "fim": 38.35
+       "inicio": 43.84,
+       "fim": 43.92
       },
       {
        "texto": "hacker,",
-       "inicio": 38.4,
-       "fim": 38.8
+       "inicio": 43.92,
+       "fim": 44.4
       },
       {
        "texto": "ligado",
-       "inicio": 38.875,
-       "fim": 39.2
+       "inicio": 44.4,
+       "fim": 44.72
       },
       {
        "texto": "ao",
-       "inicio": 39.25,
-       "fim": 39.275
+       "inicio": 44.72,
+       "fim": 44.88
       },
       {
        "texto": "grupo",
-       "inicio": 39.325,
-       "fim": 39.575
+       "inicio": 44.88,
+       "fim": 45.2
       },
       {
        "texto": "Lapsus$,",
-       "inicio": 39.625,
-       "fim": 40.1
+       "inicio": 45.2,
+       "fim": 45.92
       },
       {
        "texto": "foi",
-       "inicio": 40.175,
-       "fim": 40.325
+       "inicio": 45.92,
+       "fim": 46.08
       },
       {
        "texto": "parar",
-       "inicio": 40.375,
-       "fim": 40.625
+       "inicio": 46.08,
+       "fim": 46.4
       },
       {
        "texto": "na",
-       "inicio": 40.65,
-       "fim": 40.7
+       "inicio": 46.4,
+       "fim": 46.56
       },
       {
        "texto": "justiça",
-       "inicio": 40.725,
-       "fim": 41.125
+       "inicio": 46.56,
+       "fim": 47.12
       },
       {
        "texto": "britânica.",
-       "inicio": 41.15,
-       "fim": 41.725
+       "inicio": 47.12,
+       "fim": 47.77
       }
      ]
     }
    ],
-   "inicio": 26.52,
-   "fim": 42.295
+   "inicio": 31.99,
+   "fim": 48.07
   },
   {
    "id": "vazamento2026",
@@ -735,256 +765,236 @@
     {
      "id": "v1",
      "texto": "Mas 2026 foi outro nível.",
-     "falado": "Mas dois mil e vinte e seis foi outro nível.",
-     "fonemas": "maz dˈoɪz mˈiʊ i vˈiŋʧj i sˈAs foɪ ˈowtrʊ nˈiveʊ.",
-     "velocidade": 1.13,
-     "tom": 0.6,
-     "inicio": 42.295,
-     "fim": 44.695,
+     "inicio": 48.07,
+     "fim": 50.88,
      "palavras": [
       {
        "texto": "Mas",
-       "inicio": 42.295,
-       "fim": 42.47
+       "inicio": 48.07,
+       "fim": 48.32
       },
       {
        "texto": "2026",
-       "inicio": 42.52,
-       "fim": 43.77
+       "inicio": 48.32,
+       "fim": 49.28
       },
       {
        "texto": "foi",
-       "inicio": 43.82,
-       "fim": 43.945
+       "inicio": 49.44,
+       "fim": 49.76
       },
       {
        "texto": "outro",
-       "inicio": 43.97,
-       "fim": 44.22
+       "inicio": 49.92,
+       "fim": 50.24
       },
       {
        "texto": "nível.",
-       "inicio": 44.27,
-       "fim": 44.695
+       "inicio": 50.24,
+       "fim": 50.88
       }
      ]
     },
     {
      "id": "v2",
      "texto": "Um dia depois do lançamento, arquivos de uma versão de Xbox Series do jogo foram distribuídos ilegalmente.",
-     "falado": "Um dia depois do lançamento, arquivos de uma versão de Équis bóx Síries do jogo foram distribuídos ilegalmente.",
-     "fonemas": "ũŋ ʤˈiæ depˈoɪz dʊ lˌɐ̃ŋsæmˈAŋtʊ, ˌaɾəkˈivʊz ʤj ˌumæ veɾəsˈɐ̃ʊ̃ ʤj ˈɛkiz bˈɔks sˈiɾjyz dʊ ʒˈoɡʊ fˌoɾɐ̃ʊ̃ ʤˌistribuˈidʊz ˌileɡWmˈAŋʧy.",
-     "velocidade": 1.24,
-     "tom": 0.6,
-     "inicio": 45.045,
-     "fim": 50.595,
+     "inicio": 50.88,
+     "fim": 57.36,
      "palavras": [
       {
        "texto": "Um",
-       "inicio": 45.045,
-       "fim": 45.12
+       "inicio": 50.88,
+       "fim": 51.12
       },
       {
        "texto": "dia",
-       "inicio": 45.17,
-       "fim": 45.32
+       "inicio": 51.12,
+       "fim": 51.36
       },
       {
        "texto": "depois",
-       "inicio": 45.345,
-       "fim": 45.695
+       "inicio": 51.36,
+       "fim": 51.68
       },
       {
        "texto": "do",
-       "inicio": 45.72,
-       "fim": 45.77
+       "inicio": 51.68,
+       "fim": 51.84
       },
       {
        "texto": "lançamento,",
-       "inicio": 45.795,
-       "fim": 46.495
+       "inicio": 51.84,
+       "fim": 52.48
       },
       {
        "texto": "arquivos",
-       "inicio": 46.57,
-       "fim": 46.97
+       "inicio": 52.48,
+       "fim": 52.96
       },
       {
        "texto": "de",
-       "inicio": 46.995,
-       "fim": 47.045
+       "inicio": 52.96,
+       "fim": 53.12
       },
       {
        "texto": "uma",
-       "inicio": 47.07,
-       "fim": 47.195
+       "inicio": 53.12,
+       "fim": 53.2
       },
       {
        "texto": "versão",
-       "inicio": 47.22,
-       "fim": 47.545
+       "inicio": 53.2,
+       "fim": 53.44
       },
       {
        "texto": "de",
-       "inicio": 47.57,
-       "fim": 47.62
+       "inicio": 53.44,
+       "fim": 53.68
       },
       {
        "texto": "Xbox",
-       "inicio": 47.67,
-       "fim": 48.107
+       "inicio": 53.68,
+       "fim": 54.24
       },
       {
        "texto": "Series",
-       "inicio": 48.107,
-       "fim": 48.545
+       "inicio": 54.24,
+       "fim": 54.64
       },
       {
        "texto": "do",
-       "inicio": 48.57,
-       "fim": 48.645
+       "inicio": 54.64,
+       "fim": 54.8
       },
       {
        "texto": "jogo",
-       "inicio": 48.695,
-       "fim": 48.995
+       "inicio": 54.8,
+       "fim": 55.04
       },
       {
        "texto": "foram",
-       "inicio": 49.045,
-       "fim": 49.245
+       "inicio": 55.04,
+       "fim": 55.36
       },
       {
        "texto": "distribuídos",
-       "inicio": 49.27,
-       "fim": 49.87
+       "inicio": 55.36,
+       "fim": 56.24
       },
       {
        "texto": "ilegalmente.",
-       "inicio": 49.895,
-       "fim": 50.595
+       "inicio": 56.24,
+       "fim": 57.36
       }
      ]
     },
     {
      "id": "v3",
      "texto": "Não eram vídeos.",
-     "falado": "Não eram vídeos.",
-     "fonemas": "nˌɐ̃ʊ̃ ˌɛɾɐ̃ʊ̃ vˈiʤjʊs.",
-     "velocidade": 1.11,
-     "tom": 0.6,
-     "inicio": 50.985,
-     "fim": 51.885,
+     "inicio": 57.39,
+     "fim": 58.48,
      "palavras": [
       {
        "texto": "Não",
-       "inicio": 50.985,
-       "fim": 51.135
+       "inicio": 57.39,
+       "fim": 57.52
       },
       {
        "texto": "eram",
-       "inicio": 51.16,
-       "fim": 51.335
+       "inicio": 57.52,
+       "fim": 57.84
       },
       {
        "texto": "vídeos.",
-       "inicio": 51.385,
-       "fim": 51.885
+       "inicio": 57.84,
+       "fim": 58.48
       }
      ]
     },
     {
      "id": "v4",
      "texto": "Era o próprio jogo!",
-     "falado": "Era o próprio jogo!",
-     "fonemas": "ˌɛɾæ ʊ prˈɔprjʊ ʒˈoɡʊ!",
-     "velocidade": 1.09,
-     "tom": 0.6,
-     "inicio": 52.115,
-     "fim": 53.365,
+     "inicio": 58.48,
+     "fim": 59.92,
      "palavras": [
       {
        "texto": "Era",
-       "inicio": 52.115,
-       "fim": 52.315
+       "inicio": 58.48,
+       "fim": 58.64
       },
       {
        "texto": "o",
-       "inicio": 52.34,
-       "fim": 52.365
+       "inicio": 58.72,
+       "fim": 58.88
       },
       {
        "texto": "próprio",
-       "inicio": 52.44,
-       "fim": 52.84
+       "inicio": 58.88,
+       "fim": 59.28
       },
       {
        "texto": "jogo!",
-       "inicio": 52.915,
-       "fim": 53.365
+       "inicio": 59.28,
+       "fim": 59.92
       }
      ]
     },
     {
      "id": "v5",
      "texto": "Reportagens apontam um grupo chamado Cyberleek, sem confirmação oficial.",
-     "falado": "Reportagens apontam um grupo chamado Sáiber Líik, sem confirmação oficial.",
-     "fonemas": "xˌepoɾətˈaʒAŋz ˌapˈoŋtɐ̃ʊ̃ ũŋ ɡrˈupʊ ʃˌæmˈadʊ sˈIber lˈiik, sˈAŋ kˌoŋfiɾəmasˈɐ̃ʊ̃ ˌofisiˈW.",
-     "velocidade": 1.24,
-     "tom": 0.6,
-     "inicio": 53.85,
-     "fim": 57.9,
+     "inicio": 59.96,
+     "fim": 64.48,
      "palavras": [
       {
        "texto": "Reportagens",
-       "inicio": 53.85,
-       "fim": 54.475
+       "inicio": 59.96,
+       "fim": 60.64
       },
       {
        "texto": "apontam",
-       "inicio": 54.5,
-       "fim": 54.9
+       "inicio": 60.64,
+       "fim": 61.04
       },
       {
        "texto": "um",
-       "inicio": 54.925,
-       "fim": 55.0
+       "inicio": 61.2,
+       "fim": 61.28
       },
       {
        "texto": "grupo",
-       "inicio": 55.025,
-       "fim": 55.3
+       "inicio": 61.28,
+       "fim": 61.52
       },
       {
        "texto": "chamado",
-       "inicio": 55.35,
-       "fim": 55.7
+       "inicio": 61.52,
+       "fim": 61.92
       },
       {
        "texto": "Cyberleek,",
-       "inicio": 55.775,
-       "fim": 56.45
+       "inicio": 61.92,
+       "fim": 62.96
       },
       {
        "texto": "sem",
-       "inicio": 56.575,
-       "fim": 56.7
+       "inicio": 62.96,
+       "fim": 63.2
       },
       {
        "texto": "confirmação",
-       "inicio": 56.725,
-       "fim": 57.3
+       "inicio": 63.2,
+       "fim": 63.76
       },
       {
        "texto": "oficial.",
-       "inicio": 57.325,
-       "fim": 57.9
+       "inicio": 63.76,
+       "fim": 64.48
       }
      ]
     }
    ],
-   "inicio": 42.295,
-   "fim": 58.47
+   "inicio": 48.07,
+   "fim": 64.49
   },
   {
    "id": "corrida",
@@ -993,294 +1003,278 @@
     {
      "id": "c1",
      "texto": "E aí começou a corrida!",
-     "falado": "E aí começou a corrida!",
-     "fonemas": "i aˈi kˌomesˈow a kˌoxˈidæ!",
-     "velocidade": 1.15,
-     "tom": 0.8,
-     "inicio": 58.47,
-     "fim": 59.92,
+     "inicio": 64.49,
+     "fim": 66.24,
      "palavras": [
       {
        "texto": "E",
-       "inicio": 58.47,
-       "fim": 58.52
+       "inicio": 64.49,
+       "fim": 64.64
       },
       {
        "texto": "aí",
-       "inicio": 58.57,
-       "fim": 58.77
+       "inicio": 64.64,
+       "fim": 64.96
       },
       {
        "texto": "começou",
-       "inicio": 58.82,
-       "fim": 59.27
+       "inicio": 64.96,
+       "fim": 65.52
       },
       {
        "texto": "a",
-       "inicio": 59.295,
-       "fim": 59.32
+       "inicio": 65.52,
+       "fim": 65.6
       },
       {
        "texto": "corrida!",
-       "inicio": 59.37,
-       "fim": 59.92
+       "inicio": 65.6,
+       "fim": 66.24
       }
      ]
     },
     {
      "id": "c2",
-     "texto": "No dia seguinte, já existia o Leonida, que se apresentava como uma recompilação nativa para PC.",
-     "falado": "No dia seguinte, já existia o Leonida, que se apresentava como uma recompilação nativa para pê cê.",
-     "fonemas": "nʊ ʤˈiæ sˌeɡˈiŋʧy, ʒˈa ˌezisʧˈiæ ʊ lˌeonˈidæ, ky sj ˌaprezAŋtˈavæ kˌomʊ ˌumæ xˌekompˌilasˈɐ̃ʊ̃ nˌaʧˈivæ pˌaɾæ pˈe sˈe.",
-     "velocidade": 1.28,
-     "tom": 0.8,
-     "inicio": 60.26,
-     "fim": 65.26,
+     "texto": "No dia seguinte, já existiu o Leonida, que se apresentava como uma recompilação nativa para PC.",
+     "inicio": 66.26,
+     "fim": 72.08,
      "palavras": [
       {
        "texto": "No",
-       "inicio": 60.26,
-       "fim": 60.335
+       "inicio": 66.26,
+       "fim": 66.4
       },
       {
        "texto": "dia",
-       "inicio": 60.385,
-       "fim": 60.56
+       "inicio": 66.4,
+       "fim": 66.64
       },
       {
        "texto": "seguinte,",
-       "inicio": 60.61,
-       "fim": 61.035
+       "inicio": 66.64,
+       "fim": 67.12
       },
       {
        "texto": "já",
-       "inicio": 61.11,
-       "fim": 61.235
+       "inicio": 67.12,
+       "fim": 67.28
       },
       {
-       "texto": "existia",
-       "inicio": 61.26,
-       "fim": 61.685
+       "texto": "existiu",
+       "inicio": 67.28,
+       "fim": 67.68
       },
       {
        "texto": "o",
-       "inicio": 61.71,
-       "fim": 61.735
+       "inicio": 67.68,
+       "fim": 67.76
       },
       {
        "texto": "Leonida,",
-       "inicio": 61.76,
-       "fim": 62.31
+       "inicio": 67.76,
+       "fim": 68.56
       },
       {
        "texto": "que",
-       "inicio": 62.41,
-       "fim": 62.46
+       "inicio": 68.56,
+       "fim": 68.72
       },
       {
        "texto": "se",
-       "inicio": 62.51,
-       "fim": 62.56
+       "inicio": 68.72,
+       "fim": 68.88
       },
       {
        "texto": "apresentava",
-       "inicio": 62.585,
-       "fim": 63.235
+       "inicio": 68.88,
+       "fim": 69.44
       },
       {
        "texto": "como",
-       "inicio": 63.285,
-       "fim": 63.435
+       "inicio": 69.52,
+       "fim": 69.76
       },
       {
        "texto": "uma",
-       "inicio": 63.46,
-       "fim": 63.585
+       "inicio": 69.76,
+       "fim": 69.92
       },
       {
        "texto": "recompilação",
-       "inicio": 63.635,
-       "fim": 64.285
+       "inicio": 69.92,
+       "fim": 70.8
       },
       {
        "texto": "nativa",
-       "inicio": 64.31,
-       "fim": 64.66
+       "inicio": 70.8,
+       "fim": 71.28
       },
       {
        "texto": "para",
-       "inicio": 64.685,
-       "fim": 64.81
+       "inicio": 71.28,
+       "fim": 71.52
       },
       {
        "texto": "PC.",
-       "inicio": 64.86,
-       "fim": 65.26
+       "inicio": 71.52,
+       "fim": 72.08
       }
      ]
     },
     {
      "id": "c3",
-     "texto": "O VIctory, se descrevia como uma tentativa de rodar GTA 6 no PC.",
-     "falado": "O Víctori, se descrevia como uma tentativa de rodar gê tê á seis no pê cê.",
-     "fonemas": "ʊ vˈiktoɾi, sy dˌeskrevˈiæ kˌomʊ ˌumæ tˌAŋtaʧˈivæ ʤy xodˈar ʒˈe tˈe ˈa sˈAz nʊ pˈe sˈe.",
-     "velocidade": 1.28,
-     "tom": 0.8,
-     "inicio": 65.61,
-     "fim": 69.31,
+     "texto": "O VIctory se descrevia como uma tentativa de rodar GTA 6 no computador.",
+     "inicio": 72.08,
+     "fim": 76.68,
      "palavras": [
       {
        "texto": "O",
-       "inicio": 65.61,
-       "fim": 65.66
+       "inicio": 72.08,
+       "fim": 72.24
       },
       {
-       "texto": "VIctory,",
-       "inicio": 65.71,
-       "fim": 66.11
+       "texto": "VIctory",
+       "inicio": 72.24,
+       "fim": 72.8
       },
       {
        "texto": "se",
-       "inicio": 66.16,
-       "fim": 66.21
+       "inicio": 72.8,
+       "fim": 72.96
       },
       {
        "texto": "descrevia",
-       "inicio": 66.235,
-       "fim": 66.71
+       "inicio": 72.96,
+       "fim": 73.52
       },
       {
        "texto": "como",
-       "inicio": 66.735,
-       "fim": 66.86
+       "inicio": 73.52,
+       "fim": 73.76
       },
       {
        "texto": "uma",
-       "inicio": 66.885,
-       "fim": 67.01
+       "inicio": 73.76,
+       "fim": 74.0
       },
       {
        "texto": "tentativa",
-       "inicio": 67.06,
-       "fim": 67.535
+       "inicio": 74.0,
+       "fim": 74.48
       },
       {
        "texto": "de",
-       "inicio": 67.56,
-       "fim": 67.61
+       "inicio": 74.48,
+       "fim": 74.64
       },
       {
        "texto": "rodar",
-       "inicio": 67.66,
-       "fim": 67.935
+       "inicio": 74.64,
+       "fim": 75.12
       },
       {
        "texto": "GTA",
-       "inicio": 67.985,
-       "fim": 68.535
+       "inicio": 75.12,
+       "fim": 75.6
       },
       {
        "texto": "6",
-       "inicio": 68.585,
-       "fim": 68.785
+       "inicio": 75.6,
+       "fim": 75.92
       },
       {
        "texto": "no",
-       "inicio": 68.81,
-       "fim": 68.86
+       "inicio": 75.92,
+       "fim": 76.08
       },
       {
-       "texto": "PC.",
-       "inicio": 68.91,
-       "fim": 69.31
+       "texto": "computador.",
+       "inicio": 76.08,
+       "fim": 76.68
       }
      ]
     },
     {
      "id": "c4",
      "texto": "E a ideia se multiplicou: versões para NVIDIA, AMD, Linux... e até para Mac!",
-     "falado": "E a ideia se multiplicou: versões para Envídia, á éme dê, Línucs... e até para Méque!",
-     "fonemas": "i a ˌidˈɛɪæ sy mˌuwʧiplikˈow: veɾəsˈõjs pˌaɾæ ˌAŋvˈiʤjæ, ˈa ˈɛmy dˈe, lˈinuks... i atˌɛ pˌaɾæ mˈɛky!",
-     "velocidade": 1.28,
-     "tom": 0.8,
-     "inicio": 69.66,
-     "fim": 73.71,
+     "inicio": 76.89,
+     "fim": 83.2,
      "palavras": [
       {
        "texto": "E",
-       "inicio": 69.66,
-       "fim": 69.71
+       "inicio": 76.89,
+       "fim": 76.96
       },
       {
        "texto": "a",
-       "inicio": 69.735,
-       "fim": 69.76
+       "inicio": 76.96,
+       "fim": 77.12
       },
       {
        "texto": "ideia",
-       "inicio": 69.785,
-       "fim": 70.085
+       "inicio": 77.12,
+       "fim": 77.52
       },
       {
        "texto": "se",
-       "inicio": 70.135,
-       "fim": 70.21
+       "inicio": 77.52,
+       "fim": 77.76
       },
       {
        "texto": "multiplicou:",
-       "inicio": 70.26,
-       "fim": 70.935
+       "inicio": 77.76,
+       "fim": 78.72
       },
       {
        "texto": "versões",
-       "inicio": 71.035,
-       "fim": 71.41
+       "inicio": 78.72,
+       "fim": 79.2
       },
       {
        "texto": "para",
-       "inicio": 71.435,
-       "fim": 71.56
+       "inicio": 79.2,
+       "fim": 79.36
       },
       {
        "texto": "NVIDIA,",
-       "inicio": 71.585,
-       "fim": 71.96
+       "inicio": 79.36,
+       "fim": 80.24
       },
       {
        "texto": "AMD,",
-       "inicio": 72.01,
-       "fim": 72.41
+       "inicio": 80.24,
+       "fim": 81.04
       },
       {
        "texto": "Linux...",
-       "inicio": 72.485,
-       "fim": 72.835
+       "inicio": 81.04,
+       "fim": 81.6
       },
       {
        "texto": "e",
-       "inicio": 72.935,
-       "fim": 72.96
+       "inicio": 81.68,
+       "fim": 81.92
       },
       {
        "texto": "até",
-       "inicio": 72.985,
-       "fim": 73.16
+       "inicio": 81.92,
+       "fim": 82.16
       },
       {
        "texto": "para",
-       "inicio": 73.21,
-       "fim": 73.335
+       "inicio": 82.16,
+       "fim": 82.32
       },
       {
        "texto": "Mac!",
-       "inicio": 73.385,
-       "fim": 73.71
+       "inicio": 82.4,
+       "fim": 83.2
       }
      ]
     }
    ],
-   "inicio": 58.47,
-   "fim": 74.28
+   "inicio": 64.49,
+   "fim": 83.25
   },
   {
    "id": "engenharia",
@@ -1289,307 +1283,300 @@
     {
      "id": "t1",
      "texto": "Só que isso é engenharia pesada.",
-     "falado": "Só que isso é engenharia pesada.",
-     "fonemas": "sˈɔ ky ˈisw ɛ ˌAŋʒeɲaɾˈiæ pˌezˈadæ.",
-     "velocidade": 1.1,
-     "tom": 0.0,
-     "inicio": 74.28,
-     "fim": 76.205,
+     "inicio": 83.25,
+     "fim": 85.28,
      "palavras": [
       {
        "texto": "Só",
-       "inicio": 74.28,
-       "fim": 74.43
+       "inicio": 83.25,
+       "fim": 83.44
       },
       {
        "texto": "que",
-       "inicio": 74.48,
-       "fim": 74.555
+       "inicio": 83.44,
+       "fim": 83.52
       },
       {
        "texto": "isso",
-       "inicio": 74.605,
-       "fim": 74.905
+       "inicio": 83.52,
+       "fim": 83.76
       },
       {
        "texto": "é",
-       "inicio": 74.955,
-       "fim": 74.98
+       "inicio": 83.76,
+       "fim": 84.0
       },
       {
        "texto": "engenharia",
-       "inicio": 75.005,
-       "fim": 75.555
+       "inicio": 84.0,
+       "fim": 84.56
       },
       {
        "texto": "pesada.",
-       "inicio": 75.605,
-       "fim": 76.205
+       "inicio": 84.56,
+       "fim": 85.28
       }
      ]
     },
     {
      "id": "t2",
      "texto": "O jogo foi compilado para conversar direto com o sistema e com a placa de vídeo do Xbox.",
-     "falado": "O jogo foi compilado para conversar direto com o sistema e com a placa de vídeo do Équis bóx.",
-     "fonemas": "ʊ ʒˈoɡʊ foɪ kˌompilˈadʊ pˌaɾæ kˌoŋveɾəsˈar ʤˌiɾˈɛtʊ koŋ ʊ sˌistˈemæ i koŋ a plˈakæ ʤy vˈiʤjʊ dʊ ˈɛkiz bˈɔks.",
-     "velocidade": 1.18,
-     "tom": 0.0,
-     "inicio": 76.575,
-     "fim": 81.525,
+     "inicio": 85.31,
+     "fim": 90.29,
      "palavras": [
       {
        "texto": "O",
-       "inicio": 76.575,
-       "fim": 76.625
+       "inicio": 85.31,
+       "fim": 85.44
       },
       {
        "texto": "jogo",
-       "inicio": 76.7,
-       "fim": 76.95
+       "inicio": 85.44,
+       "fim": 85.76
       },
       {
        "texto": "foi",
-       "inicio": 77.0,
-       "fim": 77.15
+       "inicio": 85.76,
+       "fim": 85.92
       },
       {
        "texto": "compilado",
-       "inicio": 77.175,
-       "fim": 77.7
+       "inicio": 85.92,
+       "fim": 86.48
       },
       {
        "texto": "para",
-       "inicio": 77.75,
-       "fim": 77.875
+       "inicio": 86.48,
+       "fim": 86.64
       },
       {
        "texto": "conversar",
-       "inicio": 77.9,
-       "fim": 78.4
+       "inicio": 86.64,
+       "fim": 87.2
       },
       {
        "texto": "direto",
-       "inicio": 78.45,
-       "fim": 78.85
+       "inicio": 87.2,
+       "fim": 87.68
       },
       {
        "texto": "com",
-       "inicio": 78.9,
-       "fim": 79.0
+       "inicio": 87.68,
+       "fim": 87.84
       },
       {
        "texto": "o",
-       "inicio": 79.025,
-       "fim": 79.05
+       "inicio": 87.84,
+       "fim": 88.0
       },
       {
        "texto": "sistema",
-       "inicio": 79.1,
-       "fim": 79.775
+       "inicio": 88.0,
+       "fim": 88.32
       },
       {
        "texto": "e",
-       "inicio": 79.85,
-       "fim": 79.875
+       "inicio": 88.4,
+       "fim": 88.56
       },
       {
        "texto": "com",
-       "inicio": 79.925,
-       "fim": 80.05
+       "inicio": 88.56,
+       "fim": 88.72
       },
       {
        "texto": "a",
-       "inicio": 80.075,
-       "fim": 80.1
+       "inicio": 88.72,
+       "fim": 88.8
       },
       {
        "texto": "placa",
-       "inicio": 80.15,
-       "fim": 80.4
+       "inicio": 88.8,
+       "fim": 89.12
       },
       {
        "texto": "de",
-       "inicio": 80.425,
-       "fim": 80.475
+       "inicio": 89.12,
+       "fim": 89.2
       },
       {
        "texto": "vídeo",
-       "inicio": 80.525,
-       "fim": 80.725
+       "inicio": 89.2,
+       "fim": 89.52
       },
       {
        "texto": "do",
-       "inicio": 80.75,
-       "fim": 80.8
+       "inicio": 89.52,
+       "fim": 89.68
       },
       {
        "texto": "Xbox.",
-       "inicio": 80.825,
-       "fim": 81.525
+       "inicio": 89.68,
+       "fim": 90.29
       }
      ]
     },
     {
      "id": "t3",
-     "texto": "Para rodar no PC, era preciso recompilar o executável para Windows, recriar os serviços do console, e traduzir os shaders, os programas que desenham cada quadro, para DirectX 12.",
-     "falado": "Para rodar no pê cê, era preciso recompilar o executável para Uíndous, recriar os serviços do console, e traduzir os chêiders, os programas que desenham cada quadro, para Dairéqui Écs doze.",
-     "fonemas": "pˌaɾæ xodˈar nʊ pˈe sˈe, ˌɛɾæ prˌesˈizʊ xˌekompilˈaɾ u ˌezekutˈaveʊ pˌaɾæ ˌuˈiŋdows, xˌekriˈaɾ ʊs sˌeɾəvˈisʊz dʊ kˌoŋsˈoly, i trˌaduzˈiɾ ʊs ʃˈeideɾəs, ʊs prˌoɡrˈɐ̃mæs ky dˌezˈeɲɐ̃ʊ̃ kˈadæ kwˈadrʊ, pˌaɾæ dˌIɾˈɛki ˈɛkz dˈozy.",
-     "velocidade": 1.18,
-     "tom": 0.0,
-     "inicio": 81.895,
-     "fim": 91.545,
+     "texto": "Para rodar no PC, era preciso recompilar o executável para o Windows, recriar os serviços do console, e traduzir os shaders, os programas que desenham cada quadro, para DirectX 12.",
+     "inicio": 90.49,
+     "fim": 101.44,
      "palavras": [
       {
        "texto": "Para",
-       "inicio": 81.895,
-       "fim": 82.02
+       "inicio": 90.49,
+       "fim": 90.64
       },
       {
        "texto": "rodar",
-       "inicio": 82.045,
-       "fim": 82.345
+       "inicio": 90.64,
+       "fim": 90.96
       },
       {
        "texto": "no",
-       "inicio": 82.37,
-       "fim": 82.42
+       "inicio": 90.96,
+       "fim": 91.12
       },
       {
        "texto": "PC,",
-       "inicio": 82.47,
-       "fim": 82.82
+       "inicio": 91.12,
+       "fim": 91.68
       },
       {
        "texto": "era",
-       "inicio": 82.87,
-       "fim": 82.995
+       "inicio": 91.68,
+       "fim": 91.84
       },
       {
        "texto": "preciso",
-       "inicio": 83.02,
-       "fim": 83.37
+       "inicio": 91.92,
+       "fim": 92.24
       },
       {
        "texto": "recompilar",
-       "inicio": 83.42,
-       "fim": 83.945
+       "inicio": 92.24,
+       "fim": 92.8
       },
       {
        "texto": "o",
-       "inicio": 83.97,
-       "fim": 83.995
+       "inicio": 92.96,
+       "fim": 93.04
       },
       {
        "texto": "executável",
-       "inicio": 84.02,
-       "fim": 84.62
+       "inicio": 93.04,
+       "fim": 93.76
       },
       {
        "texto": "para",
-       "inicio": 84.67,
-       "fim": 84.795
+       "inicio": 93.76,
+       "fim": 93.84
+      },
+      {
+       "texto": "o",
+       "inicio": 93.84,
+       "fim": 93.92
       },
       {
        "texto": "Windows,",
-       "inicio": 84.82,
-       "fim": 85.345
+       "inicio": 93.92,
+       "fim": 94.56
       },
       {
        "texto": "recriar",
-       "inicio": 85.445,
-       "fim": 85.82
+       "inicio": 94.56,
+       "fim": 95.12
       },
       {
        "texto": "os",
-       "inicio": 85.845,
-       "fim": 85.895
+       "inicio": 95.12,
+       "fim": 95.2
       },
       {
        "texto": "serviços",
-       "inicio": 85.945,
-       "fim": 86.37
+       "inicio": 95.2,
+       "fim": 95.68
       },
       {
        "texto": "do",
-       "inicio": 86.395,
-       "fim": 86.445
+       "inicio": 95.68,
+       "fim": 95.84
       },
       {
        "texto": "console,",
-       "inicio": 86.495,
-       "fim": 87.17
+       "inicio": 95.84,
+       "fim": 96.32
       },
       {
        "texto": "e",
-       "inicio": 87.27,
-       "fim": 87.295
+       "inicio": 96.32,
+       "fim": 96.56
       },
       {
        "texto": "traduzir",
-       "inicio": 87.345,
-       "fim": 87.795
+       "inicio": 96.56,
+       "fim": 97.04
       },
       {
        "texto": "os",
-       "inicio": 87.82,
-       "fim": 87.895
+       "inicio": 97.04,
+       "fim": 97.2
       },
       {
        "texto": "shaders,",
-       "inicio": 87.97,
-       "fim": 88.47
+       "inicio": 97.2,
+       "fim": 97.76
       },
       {
        "texto": "os",
-       "inicio": 88.545,
-       "fim": 88.645
+       "inicio": 97.84,
+       "fim": 98.0
       },
       {
        "texto": "programas",
-       "inicio": 88.695,
-       "fim": 89.145
+       "inicio": 98.0,
+       "fim": 98.32
       },
       {
        "texto": "que",
-       "inicio": 89.195,
-       "fim": 89.245
+       "inicio": 98.4,
+       "fim": 98.56
       },
       {
        "texto": "desenham",
-       "inicio": 89.295,
-       "fim": 89.645
+       "inicio": 98.56,
+       "fim": 99.04
       },
       {
        "texto": "cada",
-       "inicio": 89.695,
-       "fim": 89.92
+       "inicio": 99.12,
+       "fim": 99.36
       },
       {
        "texto": "quadro,",
-       "inicio": 89.97,
-       "fim": 90.345
+       "inicio": 99.36,
+       "fim": 99.76
       },
       {
        "texto": "para",
-       "inicio": 90.395,
-       "fim": 90.52
+       "inicio": 99.76,
+       "fim": 99.92
       },
       {
        "texto": "DirectX",
-       "inicio": 90.545,
-       "fim": 91.045
+       "inicio": 100.0,
+       "fim": 100.907
       },
       {
        "texto": "12.",
-       "inicio": 91.045,
-       "fim": 91.545
+       "inicio": 100.907,
+       "fim": 101.44
       }
      ]
     }
    ],
-   "inicio": 74.28,
-   "fim": 92.115
+   "inicio": 83.25,
+   "fim": 101.49
   },
   {
    "id": "resultados",
@@ -1598,423 +1585,399 @@
     {
      "id": "r1",
      "texto": "E funcionou?",
-     "falado": "E funcionou?",
-     "fonemas": "i fˌũŋsionˈow?",
-     "velocidade": 1.09,
-     "tom": 0.4,
-     "inicio": 92.115,
-     "fim": 92.965,
+     "inicio": 101.49,
+     "fim": 102.4,
      "palavras": [
       {
        "texto": "E",
-       "inicio": 92.115,
-       "fim": 92.165
+       "inicio": 101.49,
+       "fim": 101.68
       },
       {
        "texto": "funcionou?",
-       "inicio": 92.265,
-       "fim": 92.965
+       "inicio": 101.68,
+       "fim": 102.4
       }
      ]
     },
     {
      "id": "r2",
      "texto": "Em parte, e isso já impressiona.",
-     "falado": "Em parte, e isso já impressiona.",
-     "fonemas": "ˈAŋ pˈaɾəʧy, i ˈisʊ ʒˈa ˌimpresiˈonæ.",
-     "velocidade": 1.22,
-     "tom": 0.4,
-     "inicio": 93.32,
-     "fim": 95.02,
+     "inicio": 102.41,
+     "fim": 104.65,
      "palavras": [
       {
        "texto": "Em",
-       "inicio": 93.32,
-       "fim": 93.42
+       "inicio": 102.41,
+       "fim": 102.64
       },
       {
        "texto": "parte,",
-       "inicio": 93.47,
-       "fim": 93.82
+       "inicio": 102.64,
+       "fim": 103.28
       },
       {
        "texto": "e",
-       "inicio": 93.895,
-       "fim": 93.945
+       "inicio": 103.28,
+       "fim": 103.44
       },
       {
        "texto": "isso",
-       "inicio": 93.97,
-       "fim": 94.195
+       "inicio": 103.44,
+       "fim": 103.76
       },
       {
        "texto": "já",
-       "inicio": 94.245,
-       "fim": 94.32
+       "inicio": 103.76,
+       "fim": 104.0
       },
       {
        "texto": "impressiona.",
-       "inicio": 94.345,
-       "fim": 95.02
+       "inicio": 104.0,
+       "fim": 104.65
       }
      ]
     },
     {
      "id": "r3",
      "texto": "Num aviso ao GitHub, a própria Take-Two fala em uma versão de PC funcional.",
-     "falado": "Num aviso ao Guitirrábi, a própria Têik Tú fala em uma versão de pê cê funcional.",
-     "fonemas": "nũŋ ˌavˈizw W ɡˌiʧixˈabi, a prˈɔprjæ tˈeik tˈu fˈalæ ˈAŋ ˌumæ veɾəsˈɐ̃ʊ̃ ʤy pˈe sˈe fˌũŋsionˈW.",
-     "velocidade": 1.22,
-     "tom": 0.4,
-     "inicio": 95.37,
-     "fim": 99.42,
+     "inicio": 104.91,
+     "fim": 109.54,
      "palavras": [
       {
        "texto": "Num",
-       "inicio": 95.37,
-       "fim": 95.47
+       "inicio": 104.91,
+       "fim": 105.04
       },
       {
        "texto": "aviso",
-       "inicio": 95.495,
-       "fim": 95.795
+       "inicio": 105.04,
+       "fim": 105.36
       },
       {
        "texto": "ao",
-       "inicio": 95.845,
-       "fim": 95.87
+       "inicio": 105.36,
+       "fim": 105.44
       },
       {
        "texto": "GitHub,",
-       "inicio": 95.92,
-       "fim": 96.52
+       "inicio": 105.52,
+       "fim": 106.32
       },
       {
        "texto": "a",
-       "inicio": 96.62,
-       "fim": 96.645
+       "inicio": 106.32,
+       "fim": 106.4
       },
       {
        "texto": "própria",
-       "inicio": 96.695,
-       "fim": 97.02
+       "inicio": 106.4,
+       "fim": 106.72
       },
       {
        "texto": "Take-Two",
-       "inicio": 97.07,
-       "fim": 97.47
+       "inicio": 106.72,
+       "fim": 107.28
       },
       {
        "texto": "fala",
-       "inicio": 97.545,
-       "fim": 97.77
+       "inicio": 107.44,
+       "fim": 107.68
       },
       {
        "texto": "em",
-       "inicio": 97.795,
-       "fim": 97.87
+       "inicio": 107.68,
+       "fim": 107.84
       },
       {
        "texto": "uma",
-       "inicio": 97.895,
-       "fim": 97.995
+       "inicio": 107.84,
+       "fim": 108.0
       },
       {
        "texto": "versão",
-       "inicio": 98.02,
-       "fim": 98.37
+       "inicio": 108.0,
+       "fim": 108.24
       },
       {
        "texto": "de",
-       "inicio": 98.395,
-       "fim": 98.445
+       "inicio": 108.24,
+       "fim": 108.4
       },
       {
        "texto": "PC",
-       "inicio": 98.495,
-       "fim": 98.77
+       "inicio": 108.4,
+       "fim": 108.96
       },
       {
        "texto": "funcional.",
-       "inicio": 98.82,
-       "fim": 99.42
+       "inicio": 108.96,
+       "fim": 109.54
       }
      ]
     },
     {
      "id": "r4",
      "texto": "Um fork para Mac descrevia: mundo, luz do sol, sombras e saves funcionando, a 2 a 5 quadros por segundo.",
-     "falado": "Um fórque para Méque descrevia: mundo, luz do sol, sombras e sêives funcionando, a dois a cinco quadros por segundo.",
-     "fonemas": "ũŋ fˈɔɾəky pˌaɾæ mˈɛky dˌeskrevˈiæ: mˈũŋdʊ, lˈuz dʊ sˈɔl, sˈombræz i sˈeivys fˌũŋsionˈɐ̃ŋdʊ, a dˈoɪz a sˈiŋkʊ kwˈadrʊs por sˌeɡˈũŋdʊ.",
-     "velocidade": 1.22,
-     "tom": 0.4,
-     "inicio": 99.81,
-     "fim": 105.885,
+     "inicio": 109.78,
+     "fim": 117.32,
      "palavras": [
       {
        "texto": "Um",
-       "inicio": 99.81,
-       "fim": 99.885
+       "inicio": 109.78,
+       "fim": 109.86
       },
       {
        "texto": "fork",
-       "inicio": 99.935,
-       "fim": 100.185
+       "inicio": 109.86,
+       "fim": 110.26
       },
       {
        "texto": "para",
-       "inicio": 100.21,
-       "fim": 100.335
+       "inicio": 110.34,
+       "fim": 110.42
       },
       {
        "texto": "Mac",
-       "inicio": 100.385,
-       "fim": 100.585
+       "inicio": 110.58,
+       "fim": 110.74
       },
       {
        "texto": "descrevia:",
-       "inicio": 100.61,
-       "fim": 101.385
+       "inicio": 110.98,
+       "fim": 111.62
       },
       {
        "texto": "mundo,",
-       "inicio": 101.485,
-       "fim": 101.76
+       "inicio": 111.62,
+       "fim": 112.1
       },
       {
        "texto": "luz",
-       "inicio": 101.835,
-       "fim": 101.985
+       "inicio": 112.1,
+       "fim": 112.42
       },
       {
        "texto": "do",
-       "inicio": 102.01,
-       "fim": 102.085
+       "inicio": 112.42,
+       "fim": 112.58
       },
       {
        "texto": "sol,",
-       "inicio": 102.16,
-       "fim": 102.41
+       "inicio": 112.58,
+       "fim": 112.98
       },
       {
        "texto": "sombras",
-       "inicio": 102.51,
-       "fim": 102.885
+       "inicio": 112.98,
+       "fim": 113.46
       },
       {
        "texto": "e",
-       "inicio": 102.91,
-       "fim": 102.935
+       "inicio": 113.46,
+       "fim": 113.62
       },
       {
        "texto": "saves",
-       "inicio": 102.985,
-       "fim": 103.335
+       "inicio": 113.62,
+       "fim": 114.18
       },
       {
        "texto": "funcionando,",
-       "inicio": 103.385,
-       "fim": 104.085
+       "inicio": 114.18,
+       "fim": 114.9
       },
       {
        "texto": "a",
-       "inicio": 104.185,
-       "fim": 104.21
+       "inicio": 114.9,
+       "fim": 115.06
       },
       {
        "texto": "2",
-       "inicio": 104.26,
-       "fim": 104.46
+       "inicio": 115.06,
+       "fim": 115.38
       },
       {
        "texto": "a",
-       "inicio": 104.485,
-       "fim": 104.535
+       "inicio": 115.38,
+       "fim": 115.46
       },
       {
        "texto": "5",
-       "inicio": 104.585,
-       "fim": 104.81
+       "inicio": 115.62,
+       "fim": 116.02
       },
       {
        "texto": "quadros",
-       "inicio": 104.86,
-       "fim": 105.21
+       "inicio": 116.02,
+       "fim": 116.58
       },
       {
        "texto": "por",
-       "inicio": 105.26,
-       "fim": 105.36
+       "inicio": 116.58,
+       "fim": 116.82
       },
       {
        "texto": "segundo.",
-       "inicio": 105.41,
-       "fim": 105.885
+       "inicio": 116.82,
+       "fim": 117.32
       }
      ]
     },
     {
      "id": "r5",
      "texto": "Mas longe do ideal: relatos da comunidade falam em texturas faltando e áudio quebrado.",
-     "falado": "Mas longe do ideal: relatos da comunidade falam em texturas faltando e áudio quebrado.",
-     "fonemas": "maz lˈoŋʒy dʊ ˌideˈW: xˌelˈatʊz da kˌomunidˈaʤy fˈalɐ̃ʊ̃ ˈAŋ tˌestˈuɾæs fˌWtˈɐ̃ŋdw i ˈWʤiʊ kˌebrˈadʊ.",
-     "velocidade": 1.15,
-     "tom": 0.0,
-     "inicio": 106.305,
-     "fim": 111.005,
+     "inicio": 117.54,
+     "fim": 122.98,
      "palavras": [
       {
        "texto": "Mas",
-       "inicio": 106.305,
-       "fim": 106.48
+       "inicio": 117.54,
+       "fim": 117.84
       },
       {
        "texto": "longe",
-       "inicio": 106.53,
-       "fim": 106.805
+       "inicio": 117.84,
+       "fim": 118.32
       },
       {
        "texto": "do",
-       "inicio": 106.83,
-       "fim": 106.88
+       "inicio": 118.32,
+       "fim": 118.48
       },
       {
        "texto": "ideal:",
-       "inicio": 106.905,
-       "fim": 107.43
+       "inicio": 118.48,
+       "fim": 119.12
       },
       {
        "texto": "relatos",
-       "inicio": 107.53,
-       "fim": 107.93
+       "inicio": 119.12,
+       "fim": 119.52
       },
       {
        "texto": "da",
-       "inicio": 107.955,
-       "fim": 108.03
+       "inicio": 119.6,
+       "fim": 119.76
       },
       {
        "texto": "comunidade",
-       "inicio": 108.055,
-       "fim": 108.63
+       "inicio": 119.76,
+       "fim": 120.32
       },
       {
        "texto": "falam",
-       "inicio": 108.705,
-       "fim": 108.955
+       "inicio": 120.32,
+       "fim": 120.64
       },
       {
        "texto": "em",
-       "inicio": 108.98,
-       "fim": 109.055
+       "inicio": 120.64,
+       "fim": 120.8
       },
       {
        "texto": "texturas",
-       "inicio": 109.08,
-       "fim": 109.53
+       "inicio": 120.8,
+       "fim": 121.36
       },
       {
        "texto": "faltando",
-       "inicio": 109.58,
-       "fim": 110.055
+       "inicio": 121.36,
+       "fim": 121.84
       },
       {
        "texto": "e",
-       "inicio": 110.105,
-       "fim": 110.155
+       "inicio": 121.84,
+       "fim": 122.0
       },
       {
        "texto": "áudio",
-       "inicio": 110.205,
-       "fim": 110.455
+       "inicio": 122.0,
+       "fim": 122.4
       },
       {
        "texto": "quebrado.",
-       "inicio": 110.505,
-       "fim": 111.005
+       "inicio": 122.4,
+       "fim": 122.98
       }
      ]
     },
     {
      "id": "r6",
      "texto": "E um projeto admitia que a inicialização do jogo completo não estava verificada.",
-     "falado": "E um projeto admitia que a inicialização do jogo completo não estava verificada.",
-     "fonemas": "i ũŋ prˌoʒˈɛtw ˌadmiʧˈiæ ky a ˌinisˌialˌizasˈɐ̃ʊ̃ dʊ ʒˈoɡʊ kˌomplˈɛtʊ nˌɐ̃ʊ̃ estˌavæ vˌeɾifikˈadæ.",
-     "velocidade": 1.15,
-     "tom": 0.0,
-     "inicio": 111.355,
-     "fim": 115.73,
+     "inicio": 123.2,
+     "fim": 128.64,
      "palavras": [
       {
        "texto": "E",
-       "inicio": 111.355,
-       "fim": 111.38
+       "inicio": 123.2,
+       "fim": 123.28
       },
       {
        "texto": "um",
-       "inicio": 111.405,
-       "fim": 111.48
+       "inicio": 123.28,
+       "fim": 123.44
       },
       {
        "texto": "projeto",
-       "inicio": 111.505,
-       "fim": 111.93
+       "inicio": 123.44,
+       "fim": 123.92
       },
       {
        "texto": "admitia",
-       "inicio": 111.955,
-       "fim": 112.555
+       "inicio": 123.92,
+       "fim": 124.4
       },
       {
        "texto": "que",
-       "inicio": 112.605,
-       "fim": 112.655
+       "inicio": 124.48,
+       "fim": 124.64
       },
       {
        "texto": "a",
-       "inicio": 112.68,
-       "fim": 112.705
+       "inicio": 124.64,
+       "fim": 124.8
       },
       {
        "texto": "inicialização",
-       "inicio": 112.73,
-       "fim": 113.505
+       "inicio": 124.8,
+       "fim": 125.52
       },
       {
        "texto": "do",
-       "inicio": 113.53,
-       "fim": 113.58
+       "inicio": 125.52,
+       "fim": 125.68
       },
       {
        "texto": "jogo",
-       "inicio": 113.63,
-       "fim": 113.83
+       "inicio": 125.68,
+       "fim": 126.08
       },
       {
        "texto": "completo",
-       "inicio": 113.88,
-       "fim": 114.505
+       "inicio": 126.08,
+       "fim": 126.64
       },
       {
        "texto": "não",
-       "inicio": 114.58,
-       "fim": 114.73
+       "inicio": 126.8,
+       "fim": 127.12
       },
       {
        "texto": "estava",
-       "inicio": 114.755,
-       "fim": 115.03
+       "inicio": 127.12,
+       "fim": 127.36
       },
       {
        "texto": "verificada.",
-       "inicio": 115.08,
-       "fim": 115.73
+       "inicio": 127.52,
+       "fim": 128.64
       }
      ]
     }
    ],
-   "inicio": 92.115,
-   "fim": 116.3
+   "inicio": 101.49,
+   "fim": 128.71
   },
   {
    "id": "dmca",
@@ -2023,373 +1986,349 @@
     {
      "id": "d1",
      "texto": "Enquanto o código avançava, a Take-Two agia.",
-     "falado": "Enquanto o código avançava, a Têik Tú agia.",
-     "fonemas": "ˌAŋkwˈɐ̃ŋtw ʊ kˈɔʤiɡw ˌavɐ̃ŋsˈavæ, a tˈeik tˈu ˌaʒˈiæ.",
-     "velocidade": 1.08,
-     "tom": -0.6,
-     "inicio": 116.3,
-     "fim": 118.85,
+     "inicio": 128.71,
+     "fim": 131.92,
      "palavras": [
       {
        "texto": "Enquanto",
-       "inicio": 116.3,
-       "fim": 116.625
+       "inicio": 128.71,
+       "fim": 129.04
       },
       {
        "texto": "o",
-       "inicio": 116.65,
-       "fim": 116.675
+       "inicio": 129.04,
+       "fim": 129.12
       },
       {
        "texto": "código",
-       "inicio": 116.725,
-       "fim": 117.05
+       "inicio": 129.12,
+       "fim": 129.6
       },
       {
        "texto": "avançava,",
-       "inicio": 117.075,
-       "fim": 117.725
+       "inicio": 129.6,
+       "fim": 130.24
       },
       {
        "texto": "a",
-       "inicio": 117.8,
-       "fim": 117.85
+       "inicio": 130.24,
+       "fim": 130.4
       },
       {
        "texto": "Take-Two",
-       "inicio": 117.9,
-       "fim": 118.35
+       "inicio": 130.4,
+       "fim": 130.88
       },
       {
        "texto": "agia.",
-       "inicio": 118.375,
-       "fim": 118.85
+       "inicio": 131.2,
+       "fim": 131.92
       }
      ]
     },
     {
      "id": "d2",
      "texto": "Em 24 de novembro, o primeiro aviso DMCA derrubou o Leonida e toda a sua rede: 3.007 repositórios.",
-     "falado": "Em vinte e quatro de novembro, o primeiro aviso dê éme cê á derrubou o Leonida e toda a sua rede: três mil e sete repositórios.",
-     "fonemas": "ˈAŋ vˈiŋʧj i kwˈatrʊ ʤy nˌovˈAmbrʊ, ʊ prˌimˈAɾw ˌavˈizʊ dˈe ˈɛmy sˈe ˈa dˌexubˈow ʊ lˌeonˈidæ i tˈodæ a sˌuæ xˈeʤy: trˈez mˈiʊ i sˈɛʧy xˌepozitˈɔɾjʊs.",
-     "velocidade": 1.15,
-     "tom": -0.6,
-     "inicio": 119.27,
-     "fim": 125.995,
+     "inicio": 131.98,
+     "fim": 140.47,
      "palavras": [
       {
        "texto": "Em",
-       "inicio": 119.27,
-       "fim": 119.345
+       "inicio": 131.98,
+       "fim": 132.16
       },
       {
        "texto": "24",
-       "inicio": 119.395,
-       "fim": 119.945
+       "inicio": 132.16,
+       "fim": 132.8
       },
       {
        "texto": "de",
-       "inicio": 119.97,
-       "fim": 120.02
+       "inicio": 132.8,
+       "fim": 132.96
       },
       {
        "texto": "novembro,",
-       "inicio": 120.045,
-       "fim": 120.67
+       "inicio": 132.96,
+       "fim": 133.6
       },
       {
        "texto": "o",
-       "inicio": 120.77,
-       "fim": 120.795
+       "inicio": 133.6,
+       "fim": 133.76
       },
       {
        "texto": "primeiro",
-       "inicio": 120.845,
-       "fim": 121.145
+       "inicio": 133.76,
+       "fim": 134.08
       },
       {
        "texto": "aviso",
-       "inicio": 121.17,
-       "fim": 121.47
+       "inicio": 134.08,
+       "fim": 134.56
       },
       {
        "texto": "DMCA",
-       "inicio": 121.52,
-       "fim": 122.095
+       "inicio": 134.56,
+       "fim": 135.52
       },
       {
        "texto": "derrubou",
-       "inicio": 122.12,
-       "fim": 122.495
+       "inicio": 135.52,
+       "fim": 136.0
       },
       {
        "texto": "o",
-       "inicio": 122.52,
-       "fim": 122.545
+       "inicio": 136.01,
+       "fim": 136.07
       },
       {
        "texto": "Leonida",
-       "inicio": 122.595,
-       "fim": 123.02
+       "inicio": 136.08,
+       "fim": 136.8
       },
       {
        "texto": "e",
-       "inicio": 123.07,
-       "fim": 123.12
+       "inicio": 136.8,
+       "fim": 137.04
       },
       {
        "texto": "toda",
-       "inicio": 123.195,
-       "fim": 123.395
+       "inicio": 137.04,
+       "fim": 137.28
       },
       {
        "texto": "a",
-       "inicio": 123.42,
-       "fim": 123.445
+       "inicio": 137.28,
+       "fim": 137.36
       },
       {
        "texto": "sua",
-       "inicio": 123.495,
-       "fim": 123.645
+       "inicio": 137.36,
+       "fim": 137.6
       },
       {
        "texto": "rede:",
-       "inicio": 123.695,
-       "fim": 124.195
+       "inicio": 137.6,
+       "fim": 138.24
       },
       {
        "texto": "3.007",
-       "inicio": 124.32,
-       "fim": 125.17
+       "inicio": 138.24,
+       "fim": 139.28
       },
       {
        "texto": "repositórios.",
-       "inicio": 125.195,
-       "fim": 125.995
+       "inicio": 139.52,
+       "fim": 140.47
       }
      ]
     },
     {
      "id": "d3",
      "texto": "Uma semana depois, mais 11 avisos num único dia.",
-     "falado": "Uma semana depois, mais onze avisos num único dia.",
-     "fonemas": "ˌumæ sˌemˈɐ̃næ depˈoɪs, mˈIz ˈoŋzj ˌavˈizʊz nũŋ ˈunikʊ ʤˈiæ.",
-     "velocidade": 1.15,
-     "tom": -0.6,
-     "inicio": 126.415,
-     "fim": 129.215,
+     "inicio": 140.7,
+     "fim": 144.29,
      "palavras": [
       {
        "texto": "Uma",
-       "inicio": 126.415,
-       "fim": 126.565
+       "inicio": 140.7,
+       "fim": 140.96
       },
       {
        "texto": "semana",
-       "inicio": 126.615,
-       "fim": 126.915
+       "inicio": 140.96,
+       "fim": 141.28
       },
       {
        "texto": "depois,",
-       "inicio": 126.94,
-       "fim": 127.44
+       "inicio": 141.28,
+       "fim": 141.92
       },
       {
        "texto": "mais",
-       "inicio": 127.515,
-       "fim": 127.74
+       "inicio": 141.92,
+       "fim": 142.16
       },
       {
        "texto": "11",
-       "inicio": 127.765,
-       "fim": 127.965
+       "inicio": 142.16,
+       "fim": 142.64
       },
       {
        "texto": "avisos",
-       "inicio": 127.99,
-       "fim": 128.34
+       "inicio": 142.64,
+       "fim": 143.12
       },
       {
        "texto": "num",
-       "inicio": 128.39,
-       "fim": 128.49
+       "inicio": 143.2,
+       "fim": 143.36
       },
       {
        "texto": "único",
-       "inicio": 128.515,
-       "fim": 128.815
+       "inicio": 143.44,
+       "fim": 143.76
       },
       {
        "texto": "dia.",
-       "inicio": 128.865,
-       "fim": 129.215
+       "inicio": 143.76,
+       "fim": 144.29
       }
      ]
     },
     {
      "id": "d4",
      "texto": "Dois dias depois, mais 10.",
-     "falado": "Dois dias depois, mais dez.",
-     "fonemas": "dˈoɪz ʤˈiæz depˈoɪs, mˈIz dˈɛs.",
-     "velocidade": 1.15,
-     "tom": -0.6,
-     "inicio": 129.545,
-     "fim": 131.32,
+     "inicio": 144.29,
+     "fim": 146.52,
      "palavras": [
       {
        "texto": "Dois",
-       "inicio": 129.545,
-       "fim": 129.77
+       "inicio": 144.29,
+       "fim": 144.64
       },
       {
        "texto": "dias",
-       "inicio": 129.82,
-       "fim": 130.07
+       "inicio": 144.64,
+       "fim": 144.96
       },
       {
        "texto": "depois,",
-       "inicio": 130.12,
-       "fim": 130.595
+       "inicio": 144.96,
+       "fim": 145.6
       },
       {
        "texto": "mais",
-       "inicio": 130.67,
-       "fim": 130.92
+       "inicio": 145.6,
+       "fim": 145.92
       },
       {
        "texto": "10.",
-       "inicio": 130.97,
-       "fim": 131.32
+       "inicio": 145.92,
+       "fim": 146.52
       }
      ]
     },
     {
      "id": "d5",
      "texto": "No total, 22 avisos, e mais de 13 mil repositórios tirados do ar.",
-     "falado": "No total, vinte e dois avisos, e mais de treze mil repositórios tirados do ar.",
-     "fonemas": "nʊ totˈW, vˈiŋʧj i dˈoɪz ˌavˈizʊs, i mˈIz ʤy trˈezy mˈiʊ xˌepozitˈɔɾjʊs ʧˌiɾˈadʊz dʊ ˈar.",
-     "velocidade": 1.15,
-     "tom": -0.6,
-     "inicio": 131.71,
-     "fim": 136.06,
+     "inicio": 146.72,
+     "fim": 152.53,
      "palavras": [
       {
        "texto": "No",
-       "inicio": 131.71,
-       "fim": 131.81
+       "inicio": 146.72,
+       "fim": 146.96
       },
       {
        "texto": "total,",
-       "inicio": 131.86,
-       "fim": 132.235
+       "inicio": 146.96,
+       "fim": 147.36
       },
       {
        "texto": "22",
-       "inicio": 132.335,
-       "fim": 132.935
+       "inicio": 147.6,
+       "fim": 148.32
       },
       {
        "texto": "avisos,",
-       "inicio": 132.96,
-       "fim": 133.585
+       "inicio": 148.32,
+       "fim": 149.12
       },
       {
        "texto": "e",
-       "inicio": 133.685,
-       "fim": 133.71
+       "inicio": 149.12,
+       "fim": 149.36
       },
       {
        "texto": "mais",
-       "inicio": 133.76,
-       "fim": 133.96
+       "inicio": 149.36,
+       "fim": 149.6
       },
       {
        "texto": "de",
-       "inicio": 133.985,
-       "fim": 134.035
+       "inicio": 149.6,
+       "fim": 149.76
       },
       {
        "texto": "13",
-       "inicio": 134.085,
-       "fim": 134.335
+       "inicio": 149.76,
+       "fim": 150.16
       },
       {
        "texto": "mil",
-       "inicio": 134.385,
-       "fim": 134.51
+       "inicio": 150.16,
+       "fim": 150.48
       },
       {
        "texto": "repositórios",
-       "inicio": 134.535,
-       "fim": 135.16
+       "inicio": 150.56,
+       "fim": 151.36
       },
       {
        "texto": "tirados",
-       "inicio": 135.21,
-       "fim": 135.61
+       "inicio": 151.36,
+       "fim": 151.84
       },
       {
        "texto": "do",
-       "inicio": 135.635,
-       "fim": 135.735
+       "inicio": 151.84,
+       "fim": 152.08
       },
       {
        "texto": "ar.",
-       "inicio": 135.785,
-       "fim": 136.06
+       "inicio": 152.08,
+       "fim": 152.53
       }
      ]
     },
     {
      "id": "d6",
      "texto": "Hoje, quem procura esses projetos encontra isto.",
-     "falado": "Hoje, quem procura esses projetos encontra isto.",
-     "fonemas": "ˈoʒy, kˈAŋ prˌokˈuɾæ ˌesis prˌoʒˈɛtʊz ˌAŋkˈoŋtræ ˈistʊ.",
-     "velocidade": 1.06,
-     "tom": -0.6,
-     "inicio": 136.47,
-     "fim": 139.12,
+     "inicio": 152.53,
+     "fim": 155.76,
      "palavras": [
       {
        "texto": "Hoje,",
-       "inicio": 136.47,
-       "fim": 136.77
+       "inicio": 152.53,
+       "fim": 152.96
       },
       {
        "texto": "quem",
-       "inicio": 136.82,
-       "fim": 136.92
+       "inicio": 152.96,
+       "fim": 153.28
       },
       {
        "texto": "procura",
-       "inicio": 136.97,
-       "fim": 137.345
+       "inicio": 153.28,
+       "fim": 153.68
       },
       {
        "texto": "esses",
-       "inicio": 137.37,
-       "fim": 137.595
+       "inicio": 153.68,
+       "fim": 154.0
       },
       {
        "texto": "projetos",
-       "inicio": 137.645,
-       "fim": 138.145
+       "inicio": 154.0,
+       "fim": 154.48
       },
       {
        "texto": "encontra",
-       "inicio": 138.17,
-       "fim": 138.67
+       "inicio": 154.64,
+       "fim": 155.28
       },
       {
        "texto": "isto.",
-       "inicio": 138.72,
-       "fim": 139.12
+       "inicio": 155.28,
+       "fim": 155.76
       }
      ]
     }
    ],
-   "inicio": 116.3,
-   "fim": 139.86
+   "inicio": 128.71,
+   "fim": 155.82
   },
   {
    "id": "continuacao",
@@ -2398,229 +2337,213 @@
     {
      "id": "n1",
      "texto": "Mas o desafio não morreu ali.",
-     "falado": "Mas o desafio não morreu ali.",
-     "fonemas": "maz ʊ dˌezafˈiʊ nˌɐ̃ʊ̃ moxˈeʊ alˈi.",
-     "velocidade": 1.11,
-     "tom": 0.3,
-     "inicio": 139.86,
-     "fim": 141.535,
+     "inicio": 155.82,
+     "fim": 157.76,
      "palavras": [
       {
        "texto": "Mas",
-       "inicio": 139.86,
-       "fim": 140.01
+       "inicio": 155.82,
+       "fim": 156.0
       },
       {
        "texto": "o",
-       "inicio": 140.035,
-       "fim": 140.06
+       "inicio": 156.0,
+       "fim": 156.16
       },
       {
        "texto": "desafio",
-       "inicio": 140.11,
-       "fim": 140.635
+       "inicio": 156.16,
+       "fim": 156.72
       },
       {
        "texto": "não",
-       "inicio": 140.71,
-       "fim": 140.86
+       "inicio": 156.72,
+       "fim": 156.88
       },
       {
        "texto": "morreu",
-       "inicio": 140.885,
-       "fim": 141.21
+       "inicio": 156.88,
+       "fim": 157.36
       },
       {
        "texto": "ali.",
-       "inicio": 141.26,
-       "fim": 141.535
+       "inicio": 157.36,
+       "fim": 157.76
       }
      ]
     },
     {
      "id": "n2",
      "texto": "Um projeto se apresentava como uma continuação do Leonida.",
-     "falado": "Um projeto se apresentava como uma continuação do Leonida.",
-     "fonemas": "ũŋ prˌoʒˈɛtʊ sj ˌaprezAŋtˈavæ kˌomʊ ˌumæ kˌoŋʧinˌuasˈɐ̃ʊ̃ dʊ lˌeonˈidæ.",
-     "velocidade": 1.2,
-     "tom": 0.3,
-     "inicio": 141.95,
-     "fim": 145.05,
+     "inicio": 157.84,
+     "fim": 161.36,
      "palavras": [
       {
        "texto": "Um",
-       "inicio": 141.95,
-       "fim": 142.025
+       "inicio": 157.84,
+       "fim": 158.0
       },
       {
        "texto": "projeto",
-       "inicio": 142.075,
-       "fim": 142.575
+       "inicio": 158.0,
+       "fim": 158.48
       },
       {
        "texto": "se",
-       "inicio": 142.625,
-       "fim": 142.675
+       "inicio": 158.48,
+       "fim": 158.64
       },
       {
        "texto": "apresentava",
-       "inicio": 142.7,
-       "fim": 143.4
+       "inicio": 158.64,
+       "fim": 159.36
       },
       {
        "texto": "como",
-       "inicio": 143.45,
-       "fim": 143.6
+       "inicio": 159.36,
+       "fim": 159.6
       },
       {
        "texto": "uma",
-       "inicio": 143.625,
-       "fim": 143.775
+       "inicio": 159.6,
+       "fim": 159.76
       },
       {
        "texto": "continuação",
-       "inicio": 143.825,
-       "fim": 144.45
+       "inicio": 159.76,
+       "fim": 160.32
       },
       {
        "texto": "do",
-       "inicio": 144.475,
-       "fim": 144.525
+       "inicio": 160.32,
+       "fim": 160.48
       },
       {
        "texto": "Leonida.",
-       "inicio": 144.575,
-       "fim": 145.05
+       "inicio": 160.48,
+       "fim": 161.36
       }
      ]
     },
     {
      "id": "n3",
      "texto": "Outro creditava o próprio motor ao VIctory, que já tinha sido removido.",
-     "falado": "Outro creditava o próprio motor ao Víctori, que já tinha sido removido.",
-     "fonemas": "ˈowtrʊ krˌeʤitˈavæ ʊ prˈɔprjʊ motˈoɾ W vˈiktoɾi, ky ʒˈa ʧˌiɲæ sˈidʊ xˌemovˈidʊ.",
-     "velocidade": 1.2,
-     "tom": 0.3,
-     "inicio": 145.4,
-     "fim": 149.125,
+     "inicio": 161.4,
+     "fim": 165.68,
      "palavras": [
       {
        "texto": "Outro",
-       "inicio": 145.4,
-       "fim": 145.65
+       "inicio": 161.4,
+       "fim": 161.6
       },
       {
        "texto": "creditava",
-       "inicio": 145.7,
-       "fim": 146.225
+       "inicio": 161.84,
+       "fim": 162.4
       },
       {
        "texto": "o",
-       "inicio": 146.25,
-       "fim": 146.275
+       "inicio": 162.48,
+       "fim": 162.56
       },
       {
        "texto": "próprio",
-       "inicio": 146.325,
-       "fim": 146.625
+       "inicio": 162.56,
+       "fim": 162.88
       },
       {
        "texto": "motor",
-       "inicio": 146.65,
-       "fim": 146.95
+       "inicio": 162.88,
+       "fim": 163.2
       },
       {
        "texto": "ao",
-       "inicio": 147.0,
-       "fim": 147.05
+       "inicio": 163.2,
+       "fim": 163.44
       },
       {
        "texto": "VIctory,",
-       "inicio": 147.1,
-       "fim": 147.6
+       "inicio": 163.44,
+       "fim": 164.0
       },
       {
        "texto": "que",
-       "inicio": 147.7,
-       "fim": 147.775
+       "inicio": 164.0,
+       "fim": 164.16
       },
       {
        "texto": "já",
-       "inicio": 147.825,
-       "fim": 147.975
+       "inicio": 164.24,
+       "fim": 164.4
       },
       {
        "texto": "tinha",
-       "inicio": 148.025,
-       "fim": 148.225
+       "inicio": 164.4,
+       "fim": 164.64
       },
       {
        "texto": "sido",
-       "inicio": 148.275,
-       "fim": 148.5
+       "inicio": 164.64,
+       "fim": 164.88
       },
       {
        "texto": "removido.",
-       "inicio": 148.55,
-       "fim": 149.125
+       "inicio": 164.88,
+       "fim": 165.68
       }
      ]
     },
     {
      "id": "n4",
      "texto": "O desafio foi passando de mão em mão.",
-     "falado": "O desafio foi passando de mão em mão.",
-     "fonemas": "ʊ dˌezafˈiʊ foɪ pˌasˈɐ̃ŋdʊ ʤy mˈɐ̃ʊ̃ ˈAŋ mˈɐ̃ʊ̃.",
-     "velocidade": 1.11,
-     "tom": 0.3,
-     "inicio": 149.515,
-     "fim": 151.64,
+     "inicio": 165.73,
+     "fim": 168.04,
      "palavras": [
       {
        "texto": "O",
-       "inicio": 149.515,
-       "fim": 149.565
+       "inicio": 165.73,
+       "fim": 165.84
       },
       {
        "texto": "desafio",
-       "inicio": 149.615,
-       "fim": 150.115
+       "inicio": 165.84,
+       "fim": 166.48
       },
       {
        "texto": "foi",
-       "inicio": 150.19,
-       "fim": 150.34
+       "inicio": 166.48,
+       "fim": 166.72
       },
       {
        "texto": "passando",
-       "inicio": 150.39,
-       "fim": 150.84
+       "inicio": 166.72,
+       "fim": 167.2
       },
       {
        "texto": "de",
-       "inicio": 150.89,
-       "fim": 150.965
+       "inicio": 167.2,
+       "fim": 167.36
       },
       {
        "texto": "mão",
-       "inicio": 151.015,
-       "fim": 151.215
+       "inicio": 167.36,
+       "fim": 167.68
       },
       {
        "texto": "em",
-       "inicio": 151.24,
-       "fim": 151.315
+       "inicio": 167.68,
+       "fim": 167.84
       },
       {
        "texto": "mão.",
-       "inicio": 151.365,
-       "fim": 151.64
+       "inicio": 167.84,
+       "fim": 168.04
       }
      ]
     }
    ],
-   "inicio": 139.86,
-   "fim": 152.21
+   "inicio": 155.82,
+   "fim": 168.28
   },
   {
    "id": "final",
@@ -2629,343 +2552,319 @@
     {
      "id": "f1",
      "texto": "E o GTA 6 oficial no PC?",
-     "falado": "E o gê tê á seis oficial no pê cê?",
-     "fonemas": "i ʊ ʒˈe tˈe ˈa sˈAz ˌofisiˈW nʊ pˈe sˈe?",
-     "velocidade": 1.1,
-     "tom": 0.6,
-     "inicio": 152.21,
-     "fim": 154.235,
+     "inicio": 168.28,
+     "fim": 170.75,
      "palavras": [
       {
        "texto": "E",
-       "inicio": 152.21,
-       "fim": 152.26
+       "inicio": 168.28,
+       "fim": 168.32
       },
       {
        "texto": "o",
-       "inicio": 152.31,
-       "fim": 152.36
+       "inicio": 168.32,
+       "fim": 168.4
       },
       {
        "texto": "GTA",
-       "inicio": 152.41,
-       "fim": 152.91
+       "inicio": 168.48,
+       "fim": 168.96
       },
       {
        "texto": "6",
-       "inicio": 152.985,
-       "fim": 153.21
+       "inicio": 169.08,
+       "fim": 169.14
       },
       {
        "texto": "oficial",
-       "inicio": 153.235,
-       "fim": 153.66
+       "inicio": 169.36,
+       "fim": 169.92
       },
       {
        "texto": "no",
-       "inicio": 153.685,
-       "fim": 153.735
+       "inicio": 169.92,
+       "fim": 170.08
       },
       {
        "texto": "PC?",
-       "inicio": 153.785,
-       "fim": 154.235
+       "inicio": 170.08,
+       "fim": 170.75
       }
      ]
     },
     {
      "id": "f2",
      "texto": "Ainda sem anúncio.",
-     "falado": "Ainda sem anúncio.",
-     "fonemas": "ˌaˈiŋdæ sˈAŋ ˌænˈũŋsjʊ.",
-     "velocidade": 1.08,
-     "tom": 0.0,
-     "inicio": 154.55,
-     "fim": 155.75,
+     "inicio": 170.75,
+     "fim": 172.15,
      "palavras": [
       {
        "texto": "Ainda",
-       "inicio": 154.55,
-       "fim": 154.85
+       "inicio": 170.75,
+       "fim": 171.2
       },
       {
        "texto": "sem",
-       "inicio": 154.95,
-       "fim": 155.125
+       "inicio": 171.2,
+       "fim": 171.44
       },
       {
        "texto": "anúncio.",
-       "inicio": 155.15,
-       "fim": 155.75
+       "inicio": 171.44,
+       "fim": 172.15
       }
      ]
     },
     {
      "id": "f3",
      "texto": "Uma reportagem, com fontes anônimas, fala no começo de 2027, sem confirmação da Rockstar.",
-     "falado": "Uma reportagem, com fontes anônimas, fala no começo de dois mil e vinte e sete, sem confirmação da Róquistar.",
-     "fonemas": "ˌumæ xˌepoɾətˈaʒAŋ, koŋ fˈoŋʧyz ˌænˈonimæs, fˈalæ nʊ kˌomˈesʊ ʤy dˈoɪz mˈiʊ i vˈiŋʧj i sˈɛʧy, sˈAŋ kˌoŋfiɾəmasˈɐ̃ʊ̃ da xˈɔkistar.",
-     "velocidade": 1.18,
-     "tom": 0.0,
-     "inicio": 156.14,
-     "fim": 161.74,
+     "inicio": 172.15,
+     "fim": 178.56,
      "palavras": [
       {
        "texto": "Uma",
-       "inicio": 156.14,
-       "fim": 156.265
+       "inicio": 172.15,
+       "fim": 172.4
       },
       {
        "texto": "reportagem,",
-       "inicio": 156.29,
-       "fim": 156.915
+       "inicio": 172.4,
+       "fim": 173.04
       },
       {
        "texto": "com",
-       "inicio": 156.965,
-       "fim": 157.065
+       "inicio": 173.04,
+       "fim": 173.2
       },
       {
        "texto": "fontes",
-       "inicio": 157.115,
-       "fim": 157.415
+       "inicio": 173.2,
+       "fim": 173.68
       },
       {
        "texto": "anônimas,",
-       "inicio": 157.44,
-       "fim": 158.065
+       "inicio": 173.68,
+       "fim": 174.24
       },
       {
        "texto": "fala",
-       "inicio": 158.165,
-       "fim": 158.39
+       "inicio": 174.32,
+       "fim": 174.72
       },
       {
        "texto": "no",
-       "inicio": 158.415,
-       "fim": 158.465
+       "inicio": 174.72,
+       "fim": 174.88
       },
       {
        "texto": "começo",
-       "inicio": 158.515,
-       "fim": 158.84
+       "inicio": 174.88,
+       "fim": 175.36
       },
       {
        "texto": "de",
-       "inicio": 158.865,
-       "fim": 158.915
+       "inicio": 175.36,
+       "fim": 175.52
       },
       {
        "texto": "2027,",
-       "inicio": 158.965,
-       "fim": 160.215
+       "inicio": 175.52,
+       "fim": 176.72
       },
       {
        "texto": "sem",
-       "inicio": 160.315,
-       "fim": 160.44
+       "inicio": 176.72,
+       "fim": 176.96
       },
       {
        "texto": "confirmação",
-       "inicio": 160.465,
-       "fim": 161.065
+       "inicio": 177.04,
+       "fim": 177.6
       },
       {
        "texto": "da",
-       "inicio": 161.09,
-       "fim": 161.165
+       "inicio": 177.6,
+       "fim": 177.76
       },
       {
        "texto": "Rockstar.",
-       "inicio": 161.215,
-       "fim": 161.74
+       "inicio": 177.76,
+       "fim": 178.56
       }
      ]
     },
     {
      "id": "f4",
      "texto": "Mas, se a comunidade fez o jogo ligar no PC em menos de duas semanas...",
-     "falado": "Mas, se a comunidade fez o jogo ligar no pê cê em menos de duas semanas...",
-     "fonemas": "mas, sj a kˌomunidˈaʤy fˈez ʊ ʒˈoɡʊ liɡˈar nʊ pˈe sˈe ˈAŋ mˈenʊz ʤy dˈuæs sˌemˈɐ̃næs...",
-     "velocidade": 1.18,
-     "tom": 0.6,
-     "inicio": 162.2,
-     "fim": 166.0,
+     "inicio": 178.59,
+     "fim": 183.44,
      "palavras": [
       {
        "texto": "Mas,",
-       "inicio": 162.2,
-       "fim": 162.325
+       "inicio": 178.59,
+       "fim": 178.88
       },
       {
        "texto": "se",
-       "inicio": 162.375,
-       "fim": 162.425
+       "inicio": 179.04,
+       "fim": 179.2
       },
       {
        "texto": "a",
-       "inicio": 162.45,
-       "fim": 162.475
+       "inicio": 179.2,
+       "fim": 179.36
       },
       {
        "texto": "comunidade",
-       "inicio": 162.525,
-       "fim": 163.1
+       "inicio": 179.36,
+       "fim": 179.92
       },
       {
        "texto": "fez",
-       "inicio": 163.175,
-       "fim": 163.4
+       "inicio": 179.92,
+       "fim": 180.16
       },
       {
        "texto": "o",
-       "inicio": 163.425,
-       "fim": 163.475
+       "inicio": 180.16,
+       "fim": 180.24
       },
       {
        "texto": "jogo",
-       "inicio": 163.525,
-       "fim": 163.75
+       "inicio": 180.24,
+       "fim": 180.56
       },
       {
        "texto": "ligar",
-       "inicio": 163.775,
-       "fim": 164.2
+       "inicio": 180.56,
+       "fim": 180.88
       },
       {
        "texto": "no",
-       "inicio": 164.25,
-       "fim": 164.3
+       "inicio": 180.88,
+       "fim": 181.04
       },
       {
        "texto": "PC",
-       "inicio": 164.35,
-       "fim": 164.675
+       "inicio": 181.04,
+       "fim": 181.52
       },
       {
        "texto": "em",
-       "inicio": 164.7,
-       "fim": 164.775
+       "inicio": 181.52,
+       "fim": 181.68
       },
       {
        "texto": "menos",
-       "inicio": 164.825,
-       "fim": 165.075
+       "inicio": 181.68,
+       "fim": 181.92
       },
       {
        "texto": "de",
-       "inicio": 165.1,
-       "fim": 165.15
+       "inicio": 181.92,
+       "fim": 182.16
       },
       {
        "texto": "duas",
-       "inicio": 165.2,
-       "fim": 165.4
+       "inicio": 182.16,
+       "fim": 182.56
       },
       {
        "texto": "semanas...",
-       "inicio": 165.45,
-       "fim": 166.0
+       "inicio": 182.56,
+       "fim": 183.44
       }
      ]
     },
     {
      "id": "f5",
      "texto": "imagina o que vem por aí.",
-     "falado": "imagina o que vem por aí.",
-     "fonemas": "ˌimaʒˈinæ ʊ ky vˈAŋ poɾ aˈi.",
-     "velocidade": 1.08,
-     "tom": 0.6,
-     "inicio": 166.37,
-     "fim": 167.795,
+     "inicio": 183.44,
+     "fim": 185.19,
      "palavras": [
       {
        "texto": "imagina",
-       "inicio": 166.37,
-       "fim": 166.945
+       "inicio": 183.44,
+       "fim": 184.0
       },
       {
        "texto": "o",
-       "inicio": 166.97,
-       "fim": 166.995
+       "inicio": 184.16,
+       "fim": 184.32
       },
       {
        "texto": "que",
-       "inicio": 167.045,
-       "fim": 167.12
+       "inicio": 184.32,
+       "fim": 184.48
       },
       {
        "texto": "vem",
-       "inicio": 167.17,
-       "fim": 167.345
+       "inicio": 184.48,
+       "fim": 184.8
       },
       {
        "texto": "por",
-       "inicio": 167.395,
-       "fim": 167.52
+       "inicio": 184.8,
+       "fim": 184.88
       },
       {
        "texto": "aí.",
-       "inicio": 167.57,
-       "fim": 167.795
+       "inicio": 184.88,
+       "fim": 185.19
       }
      ]
     },
     {
      "id": "f6",
      "texto": "Segue o LPV pra acompanhar o próximo capítulo!",
-     "falado": "Segue o éle pê vê pra acompanhar o próximo capítulo!",
-     "fonemas": "sˈɛɡj u ˈɛly pˈe vˈe pra ˌakompɐ̃ɲˈaɾ ʊ prˈɔsimʊ kˌapˈitulʊ!",
-     "velocidade": 1.18,
-     "tom": 0.6,
-     "inicio": 168.33,
-     "fim": 171.08,
+     "inicio": 185.46,
+     "fim": 188.16,
      "palavras": [
       {
        "texto": "Segue",
-       "inicio": 168.33,
-       "fim": 168.555
+       "inicio": 185.46,
+       "fim": 185.68
       },
       {
        "texto": "o",
-       "inicio": 168.605,
-       "fim": 168.655
+       "inicio": 185.68,
+       "fim": 185.76
       },
       {
        "texto": "LPV",
-       "inicio": 168.705,
-       "fim": 169.28
+       "inicio": 185.76,
+       "fim": 186.32
       },
       {
        "texto": "pra",
-       "inicio": 169.33,
-       "fim": 169.405
+       "inicio": 186.32,
+       "fim": 186.48
       },
       {
        "texto": "acompanhar",
-       "inicio": 169.43,
-       "fim": 169.98
+       "inicio": 186.48,
+       "fim": 187.04
       },
       {
        "texto": "o",
-       "inicio": 170.005,
-       "fim": 170.03
+       "inicio": 187.04,
+       "fim": 187.2
       },
       {
        "texto": "próximo",
-       "inicio": 170.08,
-       "fim": 170.455
+       "inicio": 187.2,
+       "fim": 187.6
       },
       {
        "texto": "capítulo!",
-       "inicio": 170.505,
-       "fim": 171.08
+       "inicio": 187.6,
+       "fim": 188.16
       }
      ]
     }
    ],
-   "inicio": 152.21,
-   "fim": 171.35
+   "inicio": 168.28,
+   "fim": 188.2906
   }
  ]
 }

@@ -241,7 +241,7 @@ export const SceneGancho: React.FC<{ frame: number }> = ({ frame: f }) => {
   const s2 = shake(f, k.tt, 16);
   const p2 = ease(f, k.g3 - 4, 18);
   const p3 = ease(f, k.g4 - 6, 12);
-  const monIn = enter(f, -8);
+  const monIn = enter(f, at("g1") - 8);
   const bright = Math.max(1 - p2 * 0.85, ramp(f, k.ligar + 4, 10));
   const stream = ramp(f, k.ligar - 8, 10);
   const ok = pop(f, k.comp);

@@ -1,4 +1,6 @@
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { BRAND } from "../../config/brand";
+import { resolveAsset } from "../../lib/assets";
 import { LAYOUT } from "../../config/layout";
 import { THEME } from "../../config/theme";
 import { oscillate, useSpringIn } from "../../lib/motion";
@@ -8,32 +10,12 @@ type Props = {
   children: React.ReactNode;
 };
 
-/** Ícone do canal: rosto do robô simplificado. */
+/** Ícone do canal: mascote oficial do LPV. */
 const ChannelIcon: React.FC = () => (
-  <div
-    style={{
-      width: 36,
-      height: 36,
-      borderRadius: 10,
-      backgroundColor: THEME.colors.robotBody,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 6,
-    }}
-  >
-    {[0, 1].map((i) => (
-      <div
-        key={i}
-        style={{
-          width: 7,
-          height: 13,
-          borderRadius: 4,
-          backgroundColor: THEME.colors.robotGlow,
-        }}
-      />
-    ))}
-  </div>
+  <Img
+    src={resolveAsset(BRAND.mascot.src)}
+    style={{ height: LAYOUT.window.headerHeight - 16 }}
+  />
 );
 
 /** Janela de demonstração com cabeçalho próprio do canal; entra e "respira". */

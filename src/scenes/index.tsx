@@ -1,5 +1,6 @@
 import type { SceneSpec } from "../types/script";
 import { BulletsScene } from "./BulletsScene";
+import { LpvNewsScene } from "./LpvNewsScene";
 import { MediaScene } from "./MediaScene";
 import { PresenterExplainer } from "./PresenterExplainer";
 import { TitleScene } from "./TitleScene";
@@ -19,5 +20,7 @@ export const SceneRenderer: React.FC<{
       return <BulletsScene scene={scene} />;
     case "explainer":
       return <PresenterExplainer scene={scene} startFrame={startFrame} />;
+    case "lpv":
+      return <LpvNewsScene scene={scene} startFrame={startFrame} />;
   }
 };

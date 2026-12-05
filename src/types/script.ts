@@ -114,11 +114,100 @@ export type ExplainerSceneSpec = SceneBase & {
   stepTotal?: number;
 };
 
+/** Reações do mascote LPV (movimentos discretos do corpo). */
+export type MascotReaction =
+  | "idle"
+  | "wave"
+  | "surprised"
+  | "shrug"
+  | "sad"
+  | "cheer"
+  | "nod"
+  | "point";
+
+/**
+ * Origem de uma imagem, sempre exibida no selo da janela de mídia
+ * (STYLE_GUIDE.md §6: não apresentar ilustração como registro real).
+ */
+export type ShotSource =
+  | "captura" // captura do evento/jogo
+  | "gameplay" // partida real
+  | "teaser" // material oficial de divulgação
+  | "arte" // arte-chave oficial
+  | "arquivo" // imagem real de outro momento (contexto)
+  | "ilustracao"; // representação visual, não é registro
+
+/** Tempos (`at`) em segundos absolutos da narração/vídeo. */
+export type LpvShot = {
+  src: string;
+  at: number;
+  source: ShotSource;
+  camera?: CameraMove;
+  /** Legenda curta da imagem (ex.: "Mapa do Capítulo 1"). */
+  caption?: string;
+};
+
+/** Frase curta sincronizada com a fala; `accent` recebe destaque laranja. */
+export type LpvBeat = { text: string; at: number; accent?: string[] };
+
+export type LpvCard =
+  | { kind: "stamp"; text: string; at: number; until?: number }
+  | {
+      kind: "list";
+      at: number;
+      title?: string;
+      tone?: "negative" | "positive" | "neutral";
+      items: { text: string; at: number }[];
+    }
+  | {
+      kind: "meter";
+      at: number;
+      label: string;
+      from: number;
+      to: number;
+      note?: string;
+    }
+  | {
+      kind: "versus";
+      at: number;
+      left: { label: string; src: string; at: number };
+      right: { label: string; src: string; at: number };
+    }
+  | { kind: "glitch"; at: number; until?: number; label?: string }
+  | {
+      kind: "question";
+      at: number;
+      kicker: string;
+      lines: { text: string; accent?: string[] }[];
+      options: [string, string];
+      cta: string;
+    };
+
+/**
+ * Template LPV (STYLE_GUIDE.md): frase curta no topo, selo de categoria,
+ * janela com capturas reais em movimento, cartões e mascote oficial na base.
+ */
+export type LpvSceneSpec = SceneBase & {
+  type: "lpv";
+  /** Selo de categoria (ex.: "O MISTÉRIO"). */
+  badge?: string;
+  /** Título da barra da janela de mídia. */
+  windowTitle?: string;
+  beats: LpvBeat[];
+  shots: LpvShot[];
+  cards?: LpvCard[];
+  mascot?: { reaction: MascotReaction; at: number }[];
+  /** Início da cena e duração total do vídeo (preenchidos pela produção). */
+  startSeconds?: number;
+  videoSeconds?: number;
+};
+
 export type SceneSpec =
   | TitleSceneSpec
   | MediaSceneSpec
   | BulletsSceneSpec
-  | ExplainerSceneSpec;
+  | ExplainerSceneSpec
+  | LpvSceneSpec;
 export type SceneType = SceneSpec["type"];
 
 /**

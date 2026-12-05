@@ -9,7 +9,7 @@ e `src/config/layout.ts` (composição). Em caso de divergência, o código é a
 - **Moderno, tecnológico, educativo e dinâmico**, mantendo a simplicidade:
   um assunto por quadro, muito espaço vazio, poucas cores.
 - **A interface explica, o apresentador conduz.** O conteúdo é demonstrado em
-  janelas de aplicativo animadas; o robô dá ritmo e emoção.
+  janelas de aplicativo animadas; o mascote dá ritmo e emoção.
 - **Nada estático.** Todo quadro tem movimento perceptível: frase que avança,
   janela que respira, elementos que flutuam, apresentador que reage.
 - **Proibido:** vídeos só com slides, imagens estáticas ou texto sobre fundo genérico.
@@ -53,7 +53,7 @@ uma cor de destaque por elemento.
 | **Selo de etapa** | 460–530 | número + ação (“2 · cola o prompt”) |
 | **Janela de demonstração** | 580–1150 | 840px de largura, x = 70 |
 | Respiro / flutuantes | 1150–1360 | partículas, ícones, setas discretas |
-| **Apresentador** | 1360–1920 | robô da cintura para cima, centralizado |
+| **Apresentador** | 1400–1820 | mascote oficial do LPV, centralizado |
 
 - Textos e janela respeitam as zonas seguras (`SAFE_ZONE`: topo 220, base 420,
   esquerda 60, direita 160). A janela é centralizada na **área segura**
@@ -72,19 +72,36 @@ uma cor de destaque por elemento.
   Conteúdos: terminal/código, balão de prompt, lista de tarefas com status,
   celular com gráfico, gráficos de barra/linha, grade de cartões.
 
-## Apresentador: robô original
+## Apresentador: mascote oficial do LPV
 
-Personagem próprio. **Não deve lembrar** o personagem humano em low-poly das
-referências (sem rosto humano, barba, cabelo ou moletom).
+O robô grafite foi aposentado (ver `STYLE_GUIDE.md` §5). O apresentador é o
+mascote cúbico laranja com capelo preto, em `public/mascote/lpv-mascote.png`
+(fundo removido, arte original preservada) e configurado em `src/config/brand.ts`.
 
-- **Forma:** cabeça em cápsula grafite, superfícies **lisas e arredondadas**
-  (sem facetas), corpo compacto; aparece da cintura para cima.
-- **Rosto:** tela escura (`robotVisor`) com **olhos luminosos** (`robotGlow`) que
-  mudam de forma para expressar emoções: neutro, feliz, surpreso, pensando, piscando.
-- **Marca:** antena/“orelhas” com luz laranja que pulsam enquanto ele fala.
-- **Personalidade:** curioso, didático e bem-humorado; reage ao que aparece na janela.
-- **Movimento contínuo:** respiração, balanço leve, piscadas; inclina a cabeça e
-  gesticula (aponta para a janela, comemora) nos momentos-chave.
+- **Componente:** `src/components/presenter/Mascot.tsx`.
+- **Movimento contínuo:** respiração, balanço leve e flutuação, contínuos entre cenas.
+- **Reações discretas:** `wave`, `nod`, `point`, `surprised`, `shrug`, `sad`, `cheer`.
+- Fica na base do quadro e nunca cobre a frase, o selo ou a janela de mídia.
+
+## Template LPV (capturas reais)
+
+Para vídeos de notícia/análise com imagens reais (`type: "lpv"`):
+
+| Faixa | Y (px) | Conteúdo |
+| --- | --- | --- |
+| Frase curta | 250–450 | batidas de 2–5 palavras sincronizadas com a fala |
+| Selo de categoria | 480–536 | marca LPV + categoria + progresso do vídeo |
+| Janela de mídia | 566–1090 | cabeçalho com selo de origem + imagem 16:9 |
+| Cartões | 1116–1360 | listas, medidor, opções |
+| Mascote | 1400–1820 | reações discretas |
+
+- Toda imagem mostra a origem no selo da janela: captura do evento, gameplay,
+  teaser oficial, arte oficial, imagem de arquivo ou **representação ilustrativa**.
+  Ilustração nunca aparece como registro real.
+- Imagens recebem zoom/pan lento; cortes com deslize e clarão curto; o fundo é a
+  própria captura muito desfocada sob um véu escuro.
+- Efeitos sonoros automáticos (`src/config/sound.ts`) em cortes, carimbos, itens,
+  medidor, comparação e pergunta final; trilha muito baixa sob a narração.
 
 ## Movimento e ritmo
 

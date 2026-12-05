@@ -41,4 +41,35 @@ export const LAYOUT = {
   },
   floating: { top: 1150, bottom: 1360 },
   presenter: { top: 1360, bottom: VIDEO.height, width: 620 },
+
+  /**
+   * Template LPV (capturas reais): frase curta, selo de categoria,
+   * janela de mídia 16:9, faixa de cartões e mascote na base.
+   *
+   *   250 ┐ frase curta (até 2 linhas)
+   *   450 ┘
+   *   480 ┐ selo de categoria + progresso do vídeo
+   *   536 ┘
+   *   566 ┐ janela de mídia (cabeçalho + imagem 16:9)
+   *  1090 ┘
+   *  1116 ┐ cartões (listas, medidor, opções)
+   *  1360 ┘
+   *  1390 ┐ mascote (fora da informação principal)
+   *  1820 ┘
+   */
+  lpv: {
+    headline: { top: 250, bottom: 450, maxWidth: contentWidth },
+    badge: { top: 480, height: 56 },
+    media: {
+      top: 566,
+      width: 840,
+      left: contentCenterX - 840 / 2,
+      headerHeight: 52,
+      /** Altura da imagem: 16:9 da largura. */
+      imageHeight: Math.round((840 * 9) / 16), // 473
+    },
+    cards: { top: 1116, bottom: 1360, width: contentWidth },
+    mascot: { bottom: 1820, height: 420 },
+    question: { top: 560, bottom: 1340 },
+  },
 } as const;

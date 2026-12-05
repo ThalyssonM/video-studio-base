@@ -31,11 +31,11 @@ const palette = {
   textSpoken: "#6B6B66", // palavras já faladas na frase
   textMuted: "#A3A19B", // apoio
 
-  // Apresentador (robô)
-  robotBody: "#2B2D33", // grafite
-  robotBodyLight: "#3D4048", // realce das formas arredondadas
-  robotVisor: "#07090C", // tela do rosto
-  robotGlow: "#FF8A4C", // olhos e antena (luz laranja)
+  // Mídia (capturas reais) sobre o fundo escuro
+  scrim: "rgba(10, 9, 7, 0.72)", // véu escuro sobre o fundo desfocado
+  scrimStrong: "rgba(10, 9, 7, 0.9)",
+  flash: "rgba(255, 244, 236, 0.85)", // clarão curto nos cortes
+  tagText: "#16130F", // texto sobre selos claros
 
   // Gráficos: sequência para séries/cartões; laranja sempre primeiro
   chart: [
@@ -71,6 +71,11 @@ export const THEME = {
   /** Tamanhos em px para 1080x1920. */
   fontSizes: {
     headline: 92, // frase falada
+    lpvHeadline: 84, // frase curta das cenas LPV (até 2 linhas)
+    lpvStamp: 120, // carimbo de revelação sobre a mídia
+    lpvCard: 40, // itens dos cartões
+    lpvTag: 22, // selo de origem da imagem (captura, teaser, ilustração)
+    lpvQuestion: 82, // pergunta final
     title: 104, // títulos de abertura
     subtitle: 52,
     badge: 40, // selo de etapa
@@ -132,6 +137,13 @@ export const THEME = {
     floatPeriodSeconds: 3,
     /** Atraso entre itens em sequência, em frames. */
     staggerFrames: 6,
+    /** Cortes entre imagens: duração do deslize e do clarão, em frames. */
+    cutFrames: 7,
+    flashFrames: 4,
+    /** Intensidade do zoom/pan lento nas imagens (0.07 = 7%). */
+    kenBurns: 0.07,
+    /** Desfoque do fundo atrás da janela de mídia, em px. */
+    backdropBlur: 38,
   },
 } as const;
 

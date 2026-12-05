@@ -44,10 +44,46 @@ Não é preciso editar a timeline nem registrar a composição: toda pasta com
 }
 ```
 
-### Template principal: `explainer`
+### Template LPV: `lpv` (narração pronta + capturas reais)
+
+Para vídeos do canal LPV com uma narração única já gravada. A narração é a linha do
+tempo: cada segmento informa `startAtSeconds` (momento da fala em que a cena começa) e
+a duração vai até o próximo segmento; a última cena cobre o resto da fala +
+`tailSeconds`. Os limites são arredondados ao frame (sem deriva) e a produção falha se
+o vídeo terminasse antes da narração. Todos os tempos (`at`) são segundos da narração.
+
+```jsonc
+"narration": { "src": "productions/<slug>/narracao.mp3" },
+"tailSeconds": 4,                       // tempo extra para ler a pergunta final
+"soundEffects": [{ "src": "sfx/lpv/riser.wav", "atSeconds": 39.7, "volume": 0.16 }],
+"hook": {
+  "startAtSeconds": 0,
+  "text": "Fala do trecho (documentação)",
+  "visual": {
+    "type": "lpv",
+    "badge": "O MISTÉRIO",
+    "windowTitle": "Fortnite · Out of Time",
+    "beats": [{ "text": "Capitão X", "at": 16.28, "accent": ["Capitão", "X"] }],
+    "shots": [{ "src": "productions/<slug>/img/a.jpg", "at": 16.2,
+                "source": "teaser", "camera": "zoom-in" }],
+    "cards": [{ "kind": "stamp", "text": "DRAKE", "at": 42.9, "until": 44.2 }],
+    "mascot": [{ "reaction": "surprised", "at": 42.95 }]
+  }
+}
+```
+
+- `source` (selo obrigatório): `captura`, `gameplay`, `teaser`, `arte`, `arquivo`,
+  `ilustracao`.
+- `cards`: `stamp`, `list` (`tone`: negative/positive/neutral), `meter`, `versus`,
+  `glitch` (representação ilustrativa de falha) e `question` (pergunta final).
+- Efeitos sonoros dos cortes e cartões são gerados automaticamente
+  (`src/config/sound.ts`); sons quase simultâneos são agrupados.
+- Exemplo: `productions/fortnite-capitulo-7-capitao-x/production.json`.
+
+### Template `explainer`
 
 Segue `docs/DIRECAO_VISUAL.md`: frase falada (karaokê, gerada do `text`), selo de etapa,
-janela de demonstração e robô apresentador. Use em todas as novas produções.
+janela de demonstração e mascote apresentador (gestos viram reações do mascote).
 
 ```jsonc
 "visual": {
@@ -153,6 +189,9 @@ Renderizar qualquer composição: `npx remotion render <ID> out/<arquivo>.mp4`.
 public/                      Assets estáticos (referenciados por caminho relativo)
   demo/neural-network.svg    Imagem usada pela demo
   sfx/pop.wav                Efeito sonoro curto usado pela demo
+  sfx/lpv/                   Efeitos sonoros originais do template LPV (sintetizados)
+  audio/lpv-trilha-ambiente.wav  Trilha ambiente original (loop, volume muito baixo)
+  mascote/lpv-mascote.png    Mascote oficial com fundo removido
 productions/<slug>/production.json   Entrada de cada vídeo (assunto + roteiro)
 scripts/produce.mjs          Comando de render com saída versionada em out/<slug>/
 src/
@@ -161,6 +200,8 @@ src/
   config/
     video.ts                 Formato (1080x1920, 30fps) e zonas seguras dos apps
     theme.ts                 Identidade visual: cores, fontes, tamanhos, espaçamentos, movimento
+    brand.ts                 Canal LPV e mascote oficial
+    sound.ts                 Efeitos sonoros padrão e volumes
     layout.ts                Composição em faixas (frase, selo, janela, apresentador)
   types/
     script.ts                Modelo de dados do roteiro (cenas, mídia, áudio, legendas)
@@ -175,11 +216,13 @@ src/
     text/                    Title, Headline, BulletList (com animações de entrada)
     captions/CaptionTrack    Legendas sincronizadas pelo tempo global
     audio/AudioLayer.tsx     Narração, trilha (fade + ducking) e efeitos sonoros
-    presenter/Robot.tsx      Robô apresentador (SVG 3D simplificado, expressões, gestos)
+    presenter/Mascot.tsx     Mascote oficial do LPV (movimento contínuo e reações)
+    lpv/                     Template LPV: frase, selo, janela de mídia, cartões, pergunta
     explainer/               KineticHeadline, StepBadge, AppWindow, FloatingParticles
     demo/                    Terminal, PromptBubble, Checklist, BarChart, LineChart
   scenes/                    CENAS: combinam componentes para cada tipo de cena
-    PresenterExplainer       Template principal (frase, selo, janela, robô)
+    PresenterExplainer       Template explainer (frase, selo, janela, mascote)
+    LpvNewsScene             Template LPV (capturas reais, cartões, mascote)
     TitleScene, MediaScene, BulletsScene
     index.tsx                SceneRenderer: tipo da cena → componente
   assembly/                  LÓGICA DE MONTAGEM

@@ -1,0 +1,997 @@
+{
+  "title": "Capitão X era o Drake: o fim do Capítulo 7 de Fortnite dividiu a comunidade",
+  "topic": "Evento Out of Time (5/12/2026): revelação do Capitão X como Drake, apresentação musical, críticas e reação dividida da comunidade",
+  "sources": [
+    "https://www.fortnite.com/news/out-of-time-chapter-finale-event-or-december-5",
+    "https://www.ibtimes.co.uk/fortnite-out-time-finale-captain-x-infinite-season-1-1835842",
+    "https://gamerant.com/fortnite-out-of-time-event-chapter-8-teaser/",
+    "https://nile1.com/fortnite-infinite-follows-out-of-time-as-players-ask-about-skins-tokens-and-the-outage/",
+    "https://fortnite.fandom.com/wiki/Athena"
+  ],
+  "imageCredits": "Capturas e teasers: transmissões do evento e divulgação oficial da Epic Games (frames de vídeos públicos no YouTube); mapa do Capítulo 1: Fortnite Wiki. Ilustrações marcadas na tela.",
+  "narration": {
+    "src": "productions/fortnite-capitulo-7-capitao-x/narracao.mp3"
+  },
+  "tailSeconds": 4.2,
+  "music": {
+    "src": "audio/lpv-trilha-ambiente.wav",
+    "volume": 0.1,
+    "duckedVolume": 0.05,
+    "fadeSeconds": 1.5
+  },
+  "soundEffects": [
+    {
+      "src": "sfx/lpv/riser.wav",
+      "atSeconds": 39.75,
+      "volume": 0.16
+    },
+    {
+      "src": "sfx/lpv/reveal.wav",
+      "atSeconds": 42.92,
+      "volume": 0.2
+    },
+    {
+      "src": "sfx/lpv/reveal.wav",
+      "atSeconds": 103.96,
+      "volume": 0.14
+    }
+  ],
+  "captions": false,
+  "showSafeZones": false,
+  "hook": {
+    "startAtSeconds": 0,
+    "text": "Fortnite passou semanas criando um dos maiores mistérios da temporada, mas quando finalmente revelou quem era o Capitão X, a reação de muitos jogadores foi... era só isso.",
+    "visual": {
+      "type": "lpv",
+      "badge": "FORTNITE · CAPÍTULO 7",
+      "windowTitle": "Fortnite · Out of Time",
+      "beats": [
+        {
+          "text": "Semanas de mistério",
+          "at": 0.0,
+          "accent": ["mistério"]
+        },
+        {
+          "text": "Quem era o Capitão X?",
+          "at": 5.76,
+          "accent": ["Capitão", "X?"]
+        },
+        {
+          "text": "E a reação foi…",
+          "at": 7.7
+        }
+      ],
+      "shots": [
+        {
+          "src": "productions/fortnite-capitulo-7-capitao-x/img/captainx-mascara.jpg",
+          "at": 0.0,
+          "source": "teaser",
+          "camera": "zoom-in"
+        },
+        {
+          "src": "productions/fortnite-capitulo-7-capitao-x/img/captainx-teaser.jpg",
+          "at": 3.02,
+          "source": "teaser",
+          "camera": "pan-left"
+        },
+        {
+          "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-capitao.jpg",
+          "at": 6.76,
+          "source": "captura",
+          "camera": "zoom-in"
+        }
+      ],
+      "cards": [
+        {
+          "kind": "stamp",
+          "text": "ERA SÓ ISSO?",
+          "at": 9.94
+        }
+      ],
+      "mascot": [
+        {
+          "reaction": "wave",
+          "at": 0.3
+        },
+        {
+          "reaction": "shrug",
+          "at": 9.94
+        }
+      ]
+    }
+  },
+  "body": [
+    {
+      "startAtSeconds": 11.2,
+      "text": "E o evento que deveria encerrar o capítulo 7 acabou dividindo a comunidade.",
+      "visual": {
+        "type": "lpv",
+        "badge": "O FIM DO CAPÍTULO 7",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "O fim do Capítulo 7",
+            "at": 11.32,
+            "accent": ["Capítulo", "7"]
+          },
+          {
+            "text": "Comunidade dividida",
+            "at": 14.3,
+            "accent": ["dividida"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/out-of-time-arte.jpg",
+            "at": 11.2,
+            "source": "arte",
+            "camera": "zoom-in"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "versus",
+            "at": 14.3,
+            "left": {
+              "label": "ÉPICO",
+              "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-arcoiris.jpg",
+              "at": 14.3
+            },
+            "right": {
+              "label": "DECEPÇÃO",
+              "src": "productions/fortnite-capitulo-7-capitao-x/img/captainx-mascara.jpg",
+              "at": 15.3
+            }
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "nod",
+            "at": 14.3
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 16.2,
+      "text": "Tudo começou com o Capitão X, um personagem misterioso que aparecia ligado ao grande baú de tesouro da temporada.",
+      "visual": {
+        "type": "lpv",
+        "badge": "O MISTÉRIO",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "Capitão X",
+            "at": 16.28,
+            "accent": ["Capitão", "X"]
+          },
+          {
+            "text": "Um personagem misterioso",
+            "at": 18.5,
+            "accent": ["misterioso"]
+          },
+          {
+            "text": "Ligado ao grande baú",
+            "at": 20.44,
+            "accent": ["baú"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/captainx-teaser.jpg",
+            "at": 16.2,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/navio-fantasma.jpg",
+            "at": 18.5,
+            "source": "teaser",
+            "camera": "pan-right"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/mega-bau-teaser.jpg",
+            "at": 21.06,
+            "source": "teaser",
+            "camera": "zoom-in"
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "point",
+            "at": 16.4
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 23.3,
+      "text": "A Epic criou uma expectativa enorme. Quem estava por trás daquela máscara? O que tinha dentro do mega baú? E qual seria o destino do set?",
+      "visual": {
+        "type": "lpv",
+        "badge": "A EXPECTATIVA",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "Expectativa enorme",
+            "at": 23.44,
+            "accent": ["enorme"]
+          },
+          {
+            "text": "Quem está sob a máscara?",
+            "at": 25.6,
+            "accent": ["máscara?"]
+          },
+          {
+            "text": "O que tem no mega baú?",
+            "at": 28.06,
+            "accent": ["mega", "baú?"]
+          },
+          {
+            "text": "Qual seria o destino?",
+            "at": 30.1,
+            "accent": ["destino?"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/mega-bau-cristal.jpg",
+            "at": 23.3,
+            "source": "gameplay",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/captainx-mascara.jpg",
+            "at": 25.6,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/mega-bau-gameplay.jpg",
+            "at": 28.06,
+            "source": "gameplay",
+            "camera": "pan-left"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/tripulacao-navio.jpg",
+            "at": 30.1,
+            "source": "teaser",
+            "camera": "zoom-out"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "list",
+            "at": 25.6,
+            "title": "AS PERGUNTAS DA TEMPORADA",
+            "tone": "neutral",
+            "items": [
+              {
+                "text": "Quem é o Capitão X?",
+                "at": 25.6
+              },
+              {
+                "text": "O que há no mega baú?",
+                "at": 28.06
+              },
+              {
+                "text": "Qual seria o destino?",
+                "at": 30.1
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "nod",
+            "at": 25.7
+          },
+          {
+            "reaction": "surprised",
+            "at": 28.1
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 32.1,
+      "text": "A empresa anunciou que o evento Sem Tempo seria uma apresentação musical única, que revelaria a identidade do Capitão X e encerraria o capítulo 7.",
+      "visual": {
+        "type": "lpv",
+        "badge": "O ANÚNCIO",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "Evento Sem Tempo",
+            "at": 32.22,
+            "accent": ["Sem", "Tempo"]
+          },
+          {
+            "text": "Show musical único",
+            "at": 34.92,
+            "accent": ["único"]
+          },
+          {
+            "text": "Revelaria o Capitão X",
+            "at": 36.8,
+            "accent": ["Capitão", "X"]
+          },
+          {
+            "text": "E fecharia o capítulo",
+            "at": 38.78,
+            "accent": ["fecharia"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/silhueta-caixa.jpg",
+            "at": 32.1,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/silhueta-ovo.jpg",
+            "at": 36.8,
+            "source": "teaser",
+            "camera": "zoom-in"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "list",
+            "at": 32.6,
+            "title": "OUT OF TIME · 5 DE DEZEMBRO",
+            "tone": "neutral",
+            "items": [
+              {
+                "text": "Apresentação musical única",
+                "at": 34.92
+              },
+              {
+                "text": "Identidade do Capitão X",
+                "at": 37.42
+              },
+              {
+                "text": "Fim do Capítulo 7",
+                "at": 39.14
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "nod",
+            "at": 35.0
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 41.0,
+      "text": "Só que a grande revelação foi Drake. O rapper apareceu como Capitão X e participou de uma apresentação musical dentro do jogo.",
+      "visual": {
+        "type": "lpv",
+        "badge": "A REVELAÇÃO",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "A grande revelação…",
+            "at": 41.04,
+            "accent": ["revelação…"]
+          },
+          {
+            "text": "O rapper como Capitão X",
+            "at": 44.2,
+            "accent": ["Capitão", "X"]
+          },
+          {
+            "text": "Show dentro do jogo",
+            "at": 46.72,
+            "accent": ["jogo"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/captainx-mascara.jpg",
+            "at": 41.0,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-capitao.jpg",
+            "at": 42.9,
+            "source": "captura",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-vermelho.jpg",
+            "at": 44.2,
+            "source": "captura",
+            "camera": "pan-left"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-azul.jpg",
+            "at": 46.72,
+            "source": "captura",
+            "camera": "zoom-in"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "stamp",
+            "text": "DRAKE",
+            "at": 42.92,
+            "until": 44.2
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "surprised",
+            "at": 42.95
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 49.7,
+      "text": "E para alguns jogadores, foi aí que a expectativa começou a desabar. Depois de tanto mistério e de uma temporada inteira preparando essa revelação, parte da comunidade achou que a identidade do Capitão X não teve o impacto que esperavam.",
+      "visual": {
+        "type": "lpv",
+        "badge": "A REAÇÃO",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "Para alguns jogadores…",
+            "at": 49.82
+          },
+          {
+            "text": "A expectativa desabou",
+            "at": 51.84,
+            "accent": ["desabou"]
+          },
+          {
+            "text": "Tanto mistério…",
+            "at": 53.82,
+            "accent": ["mistério…"]
+          },
+          {
+            "text": "…sem o impacto esperado?",
+            "at": 58.46,
+            "accent": ["impacto"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-arcoiris.jpg",
+            "at": 49.7,
+            "source": "captura",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-palco.jpg",
+            "at": 53.82,
+            "source": "captura",
+            "camera": "pan-left"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-vermelho-2.jpg",
+            "at": 58.46,
+            "source": "captura",
+            "camera": "zoom-out"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "meter",
+            "at": 51.6,
+            "label": "Hype da comunidade",
+            "from": 96,
+            "to": 31,
+            "note": "Representação gráfica, não é uma medição"
+          },
+          {
+            "kind": "list",
+            "at": 58.46,
+            "title": "O QUE PARTE DOS JOGADORES CRITICOU",
+            "tone": "negative",
+            "items": [
+              {
+                "text": "Revelação sem impacto",
+                "at": 59.46
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "sad",
+            "at": 52.3
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 63.5,
+      "text": "Alguns também reclamaram que a apresentação musical foi curta demais para um evento tão importante.",
+      "visual": {
+        "type": "lpv",
+        "badge": "A REAÇÃO",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "Outra reclamação…",
+            "at": 63.64
+          },
+          {
+            "text": "Show curto demais",
+            "at": 65.84,
+            "accent": ["curto", "demais"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-amarelo.jpg",
+            "at": 63.5,
+            "source": "captura",
+            "camera": "zoom-in"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "list",
+            "at": 63.5,
+            "title": "O QUE PARTE DOS JOGADORES CRITICOU",
+            "tone": "negative",
+            "items": [
+              {
+                "text": "Revelação sem impacto",
+                "at": 63.5
+              },
+              {
+                "text": "Show curto demais",
+                "at": 66.12
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "shrug",
+            "at": 66.2
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 68.7,
+      "text": "Mas a polêmica não ficou só na história. Durante o evento, jogadores relataram problemas técnicos, como telas pretas, falhas visuais e momentos em que não conseguiam acompanhar direito o que estava acontecendo. Isso deixou ainda mais frustrados aqueles que esperavam assistir ao encerramento do capítulo ao vivo sem problemas.",
+      "visual": {
+        "type": "lpv",
+        "badge": "PROBLEMAS TÉCNICOS",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "A polêmica foi além",
+            "at": 68.84,
+            "accent": ["polêmica"]
+          },
+          {
+            "text": "Problemas técnicos",
+            "at": 71.42,
+            "accent": ["técnicos"]
+          },
+          {
+            "text": "Telas pretas",
+            "at": 74.64,
+            "accent": ["pretas"]
+          },
+          {
+            "text": "Falhas visuais",
+            "at": 75.8,
+            "accent": ["visuais"]
+          },
+          {
+            "text": "Difícil acompanhar",
+            "at": 76.9,
+            "accent": ["acompanhar"]
+          },
+          {
+            "text": "Ainda mais frustração",
+            "at": 80.4,
+            "accent": ["frustração"]
+          },
+          {
+            "text": "No fim do capítulo, ao vivo",
+            "at": 83.26,
+            "accent": ["vivo"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/jones-close.jpg",
+            "at": 68.7,
+            "source": "captura",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-capitao.jpg",
+            "at": 80.4,
+            "source": "captura",
+            "camera": "zoom-out"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "glitch",
+            "at": 71.42,
+            "until": 80.4,
+            "label": "tela preta…"
+          },
+          {
+            "kind": "list",
+            "at": 74.64,
+            "title": "RELATOS DE JOGADORES",
+            "tone": "negative",
+            "items": [
+              {
+                "text": "Telas pretas",
+                "at": 74.78
+              },
+              {
+                "text": "Falhas visuais",
+                "at": 75.8
+              },
+              {
+                "text": "Difícil acompanhar o evento",
+                "at": 77.68
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "surprised",
+            "at": 74.8
+          },
+          {
+            "reaction": "sad",
+            "at": 81.9
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 87.1,
+      "text": "Só que nem todo mundo odiou. Também teve jogador que gostou do final, das referências à história antiga de Fortnite e do retorno de elementos clássicos do jogo.",
+      "visual": {
+        "type": "lpv",
+        "badge": "O OUTRO LADO",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "Nem todo mundo odiou",
+            "at": 87.26,
+            "accent": ["odiou"]
+          },
+          {
+            "text": "Teve quem gostou",
+            "at": 89.26,
+            "accent": ["gostou"]
+          },
+          {
+            "text": "Referências à história",
+            "at": 91.54,
+            "accent": ["história"]
+          },
+          {
+            "text": "Clássicos de volta",
+            "at": 94.26,
+            "accent": ["Clássicos"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-azul.jpg",
+            "at": 87.1,
+            "source": "captura",
+            "camera": "pan-right"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/jones-fundacao.jpg",
+            "at": 89.26,
+            "source": "captura",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/tripulacao-praia.jpg",
+            "at": 94.26,
+            "source": "teaser",
+            "camera": "pan-left"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "list",
+            "at": 89.26,
+            "title": "O QUE AGRADOU",
+            "tone": "positive",
+            "items": [
+              {
+                "text": "O final do evento",
+                "at": 90.9
+              },
+              {
+                "text": "Referências à história antiga",
+                "at": 91.7
+              },
+              {
+                "text": "Retorno de elementos clássicos",
+                "at": 94.26
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "cheer",
+            "at": 87.8
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 96.4,
+      "text": "O evento ainda trouxe o confronto com Dino, o destino do set e uma sequência que levou os jogadores de volta à ilha original antes da chegada de Fortnite Infinite.",
+      "visual": {
+        "type": "lpv",
+        "badge": "O ENCERRAMENTO",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "Confronto final",
+            "at": 96.54,
+            "accent": ["final"]
+          },
+          {
+            "text": "Destinos decididos",
+            "at": 98.98,
+            "accent": ["Destinos"]
+          },
+          {
+            "text": "De volta à ilha original",
+            "at": 101.0,
+            "accent": ["original"]
+          },
+          {
+            "text": "E chega o Infinite",
+            "at": 103.96,
+            "accent": ["Infinite"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/tempestade-gigante.jpg",
+            "at": 96.4,
+            "source": "captura",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/vilao-roxo.jpg",
+            "at": 98.98,
+            "source": "captura",
+            "camera": "pan-right"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/ilha-original-arquivo.jpg",
+            "at": 101.0,
+            "source": "arquivo",
+            "camera": "zoom-in",
+            "caption": "Mapa original · Capítulo 1"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/infinite-arte.jpg",
+            "at": 103.96,
+            "source": "arte",
+            "camera": "zoom-out"
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "point",
+            "at": 101.2
+          },
+          {
+            "reaction": "surprised",
+            "at": 104.0
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 105.9,
+      "text": "Ou seja, para alguns foi uma despedida emocionante. Para outros, uma grande promessa que não entregou tudo o que parecia.",
+      "visual": {
+        "type": "lpv",
+        "badge": "OPINIÕES DIVIDIDAS",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "Para alguns…",
+            "at": 105.96
+          },
+          {
+            "text": "Despedida emocionante",
+            "at": 107.42,
+            "accent": ["emocionante"]
+          },
+          {
+            "text": "Para outros…",
+            "at": 109.22
+          },
+          {
+            "text": "Promessa não cumprida",
+            "at": 110.46,
+            "accent": ["Promessa"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/infinite-cometa.jpg",
+            "at": 105.9,
+            "source": "arte",
+            "camera": "zoom-in"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "versus",
+            "at": 107.2,
+            "left": {
+              "label": "DESPEDIDA EMOCIONANTE",
+              "src": "productions/fortnite-capitulo-7-capitao-x/img/jones-fundacao.jpg",
+              "at": 107.42
+            },
+            "right": {
+              "label": "PROMESSA NÃO CUMPRIDA",
+              "src": "productions/fortnite-capitulo-7-capitao-x/img/captainx-mascara.jpg",
+              "at": 110.46
+            }
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "nod",
+            "at": 107.5
+          },
+          {
+            "reaction": "shrug",
+            "at": 110.6
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 113.6,
+      "text": "Agora quero saber, a Epic realmente decepcionou ao revelar Drake como Capitão X ou os jogadores criaram uma expectativa tão absurda que nenhum final conseguiria agradar?",
+      "visual": {
+        "type": "lpv",
+        "badge": "E VOCÊ?",
+        "windowTitle": "Fortnite · Out of Time",
+        "beats": [
+          {
+            "text": "Agora quero saber",
+            "at": 113.72,
+            "accent": ["saber"]
+          },
+          {
+            "text": "A Epic decepcionou…",
+            "at": 114.82,
+            "accent": ["decepcionou…"]
+          },
+          {
+            "text": "…ao revelar Drake?",
+            "at": 116.58,
+            "accent": ["Drake?"]
+          },
+          {
+            "text": "Ou a expectativa…",
+            "at": 118.5
+          },
+          {
+            "text": "…era absurda demais?",
+            "at": 120.66,
+            "accent": ["absurda"]
+          },
+          {
+            "text": "Nenhum final agradaria?",
+            "at": 121.8,
+            "accent": ["agradaria?"]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/silhueta-ovo.jpg",
+            "at": 113.6,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-arcoiris.jpg",
+            "at": 116.58,
+            "source": "captura",
+            "camera": "pan-left"
+          },
+          {
+            "src": "productions/fortnite-capitulo-7-capitao-x/img/mega-bau-cristal.jpg",
+            "at": 118.9,
+            "source": "gameplay",
+            "camera": "zoom-in"
+          }
+        ],
+        "mascot": [
+          {
+            "reaction": "nod",
+            "at": 114.0
+          },
+          {
+            "reaction": "shrug",
+            "at": 118.6
+          }
+        ]
+      }
+    }
+  ],
+  "outro": {
+    "startAtSeconds": 123.8,
+    "text": "Comenta aí, o evento foi épico ou foi uma decepção?",
+    "visual": {
+      "type": "lpv",
+      "badge": "COMENTA AÍ",
+      "windowTitle": "Fortnite · Out of Time",
+      "beats": [
+        {
+          "text": "Comenta aí!",
+          "at": 123.92,
+          "accent": ["aí!"]
+        }
+      ],
+      "shots": [
+        {
+          "src": "productions/fortnite-capitulo-7-capitao-x/img/out-of-time-arte.jpg",
+          "at": 123.8,
+          "source": "arte",
+          "camera": "zoom-in"
+        }
+      ],
+      "cards": [
+        {
+          "kind": "question",
+          "at": 123.92,
+          "kicker": "A PERGUNTA FINAL",
+          "lines": [
+            {
+              "text": "O evento foi épico",
+              "accent": ["épico"]
+            },
+            {
+              "text": "ou foi uma decepção?",
+              "accent": ["decepção?"]
+            }
+          ],
+          "options": ["ÉPICO", "DECEPÇÃO"],
+          "cta": "Comenta de que lado você está"
+        }
+      ],
+      "mascot": [
+        {
+          "reaction": "cheer",
+          "at": 124.0
+        },
+        {
+          "reaction": "wave",
+          "at": 127.6
+        }
+      ]
+    }
+  }
+}

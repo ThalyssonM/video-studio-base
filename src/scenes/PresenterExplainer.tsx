@@ -4,11 +4,30 @@ import { AppWindow } from "../components/explainer/AppWindow";
 import { FloatingParticles } from "../components/explainer/FloatingParticles";
 import { KineticHeadline } from "../components/explainer/KineticHeadline";
 import { StepBadge } from "../components/explainer/StepBadge";
-import { Robot } from "../components/presenter/Robot";
+import { Mascot } from "../components/presenter/Mascot";
+import { BRAND } from "../config/brand";
 import { LAYOUT } from "../config/layout";
 import { THEME } from "../config/theme";
 import { secondsToFrames } from "../lib/time";
-import type { ExplainerSceneSpec } from "../types/script";
+import type {
+  ExplainerSceneSpec,
+  MascotReaction,
+  RobotExpression,
+  RobotGesture,
+} from "../types/script";
+
+/** Gesto/expressão do roteiro → reação do mascote oficial (STYLE_GUIDE.md §5). */
+const toReaction = (
+  gesture?: RobotGesture,
+  expression?: RobotExpression,
+): MascotReaction => {
+  if (gesture === "celebrate") return "cheer";
+  if (gesture === "point") return "point";
+  if (expression === "surprised") return "surprised";
+  if (expression === "thinking") return "nod";
+  if (expression === "happy") return "wave";
+  return "idle";
+};
 
 type Props = {
   scene: ExplainerSceneSpec;
@@ -59,16 +78,21 @@ export const PresenterExplainer: React.FC<Props> = ({
       <div
         style={{
           position: "absolute",
-          top: LAYOUT.presenter.top,
-          left: LAYOUT.frameCenterX - LAYOUT.presenter.width / 2,
+          top: LAYOUT.lpv.mascot.bottom - LAYOUT.lpv.mascot.height,
+          left:
+            LAYOUT.frameCenterX -
+            (LAYOUT.lpv.mascot.height * BRAND.mascot.aspect) / 2,
         }}
       >
-        <Robot
-          width={LAYOUT.presenter.width}
-          expression={scene.expression}
-          gesture={scene.gesture}
-          talkingUntilFrame={speechFrames}
+        <Mascot
+          height={LAYOUT.lpv.mascot.height}
           frameOffset={startFrame}
+          reactions={[
+            {
+              reaction: toReaction(scene.gesture, scene.expression),
+              atFrame: 4,
+            },
+          ]}
         />
       </div>
     </AbsoluteFill>

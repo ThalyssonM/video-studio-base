@@ -11,6 +11,9 @@ type Props = {
   move: CameraMove;
   /** Intensidade do movimento. 0.08 = 8% de zoom/deslocamento. */
   intensity?: number;
+  /** Área enquadrada (padrão: o quadro inteiro). Use para mídia em janela. */
+  width?: number;
+  height?: number;
   children: React.ReactNode;
 };
 
@@ -22,10 +25,15 @@ type Props = {
 export const CameraMotion: React.FC<Props> = ({
   move,
   intensity = 0.08,
+  width: areaWidth,
+  height: areaHeight,
   children,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames, width, height } = useVideoConfig();
+  const config = useVideoConfig();
+  const { durationInFrames } = config;
+  const width = areaWidth ?? config.width;
+  const height = areaHeight ?? config.height;
 
   const progress = interpolate(
     frame,

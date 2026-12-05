@@ -29,6 +29,8 @@ export const calculateProductionMetadata: CalculateMetadataFunction<
 > = async ({ props }) => {
   validateProduction(props.production, props.slug);
   const narrationSeconds: Record<string, number> = {};
+  const main = props.production.narration?.src;
+  if (main) narrationSeconds[main] = await getAudioSeconds(main);
   for (const { segment } of orderedSegments(props.production)) {
     if (segment.narration && !(segment.narration in narrationSeconds)) {
       narrationSeconds[segment.narration] = await getAudioSeconds(

@@ -1,5 +1,8 @@
+import { SOUND, type SfxName } from "../config/sound";
+import { VIDEO } from "../config/video";
 import type {
   Caption,
+  LpvSceneSpec,
   SceneSpec,
   SoundEffect,
   VideoScript,
@@ -38,12 +41,88 @@ export const validateProduction = (p: Production, slug: string): void => {
       `${where}: são obrigatórios "hook", "outro" e ao menos 1 item em "body".`,
     );
   }
+  let previousStart = -1;
   for (const { role, segment } of orderedSegments(p)) {
     if (!segment.text?.trim())
       throw new Error(`${where}: segmento "${role}" sem "text".`);
     if (!segment.visual?.type)
       throw new Error(`${where}: segmento "${role}" sem "visual.type".`);
+    if (p.narration) {
+      const start = segment.startAtSeconds;
+      if (start === undefined || !(start > previousStart)) {
+        throw new Error(
+          `${where}: com "narration" única, todo segmento precisa de "startAtSeconds" crescente (segmento "${role}").`,
+        );
+      }
+      if (previousStart < 0 && start !== 0) {
+        throw new Error(`${where}: o primeiro segmento deve começar em 0.`);
+      }
+      previousStart = start;
+    }
   }
+};
+
+/** Segundos arredondados ao frame: cenas sem deriva em relação à narração. */
+const snap = (seconds: number) => Math.round(seconds * VIDEO.fps) / VIDEO.fps;
+
+/**
+ * Efeitos sonoros automáticos de uma cena LPV (STYLE_GUIDE.md §8):
+ * cortes, carimbos, itens de lista, medidor, comparação e pergunta.
+ */
+const lpvSoundEffects = (
+  scene: LpvSceneSpec,
+  isFirstScene: boolean,
+): SoundEffect[] => {
+  const out: SoundEffect[] = [];
+  const add = (name: SfxName, at: number) =>
+    out.push({ ...SOUND.sfx[name], atSeconds: Math.max(0, at) });
+  const start = scene.startSeconds ?? 0;
+  if (!isFirstScene) add("sceneChange", start - 0.08);
+  scene.shots.forEach((shot, i) => {
+    if (i > 0) add("cut", shot.at - 0.06);
+  });
+  for (const beat of scene.beats) {
+    if (beat.accent?.length && beat.at - start > 0.2) add("headline", beat.at);
+  }
+  for (const card of scene.cards ?? []) {
+    switch (card.kind) {
+      case "stamp":
+        add("stamp", card.at);
+        break;
+      case "list":
+        card.items.forEach((item) => add("listItem", item.at));
+        break;
+      case "meter":
+        add("meter", card.at + 0.4);
+        break;
+      case "versus":
+        add("versus", card.left.at);
+        add("versus", card.right.at);
+        break;
+      case "glitch":
+        add("glitch", card.at);
+        break;
+      case "question":
+        add("question", card.at);
+        break;
+    }
+  }
+  return out;
+};
+
+/** Remove efeitos quase simultâneos (mantém o mais alto) para não empilhar sons. */
+const dedupeSoundEffects = (sfx: SoundEffect[]): SoundEffect[] => {
+  const sorted = [...sfx].sort((a, b) => a.atSeconds - b.atSeconds);
+  const out: SoundEffect[] = [];
+  for (const s of sorted) {
+    const last = out[out.length - 1];
+    if (last && s.atSeconds - last.atSeconds < 0.12) {
+      if ((s.volume ?? 1) > (last.volume ?? 1)) out[out.length - 1] = s;
+      continue;
+    }
+    out.push(s);
+  }
+  return out;
 };
 
 /** Divide o texto em blocos curtos e distribui o tempo proporcionalmente ao tamanho. */
@@ -94,14 +173,22 @@ export const buildScript = (
     ),
   );
 
-  for (const { role, segment } of segments) {
+  // Narração única: as cenas seguem a linha do tempo da fala, sem alterá-la.
+  const timeline = p.narration
+    ? narrationTimeline(p, narrationSeconds[p.narration.src])
+    : undefined;
+  const videoSeconds = timeline?.reduce((n, d) => n + d, 0);
+
+  segments.forEach(({ role, segment }, index) => {
     const speech = speechSeconds(segment, narrationSeconds);
     const duration =
+      timeline?.[index] ??
       segment.durationInSeconds ??
       Math.max(MIN_SCENE_SECONDS, speech + PADDING_SECONDS);
 
     const isExplainer = segment.visual.type === "explainer";
-    scenes.push({
+    const isLpv = segment.visual.type === "lpv";
+    const scene = {
       ...segment.visual,
       id: role,
       durationInSeconds: duration,
@@ -114,10 +201,15 @@ export const buildScript = (
             stepTotal,
           }
         : {}),
-    } as SceneSpec);
+      ...(isLpv ? { startSeconds: snap(startSeconds), videoSeconds } : {}),
+    } as SceneSpec;
+    scenes.push(scene);
+    if (scene.type === "lpv") {
+      soundEffects.push(...lpvSoundEffects(scene, index === 0));
+    }
 
-    // Cenas explainer já mostram a fala na frase principal: sem legenda duplicada.
-    if (p.captions !== false && !isExplainer) {
+    // Cenas explainer e LPV já mostram a fala em frases: sem legenda duplicada.
+    if (p.captions !== false && !isExplainer && !isLpv) {
       captions.push(
         ...segmentCaptions(
           segment.text,
@@ -134,16 +226,46 @@ export const buildScript = (
       });
     }
     startSeconds += duration;
-  }
+  });
+
+  soundEffects.push(...(p.soundEffects ?? []));
 
   return {
     title: p.title,
     scenes,
     captions,
-    soundEffects,
+    soundEffects: dedupeSoundEffects(soundEffects),
     music: p.music,
+    narration: p.narration
+      ? { volume: SOUND.narrationVolume, ...p.narration }
+      : undefined,
     showSafeZones: p.showSafeZones ?? false,
   };
+};
+
+/**
+ * Durações das cenas a partir de `startAtSeconds`, arredondadas ao frame.
+ * A última cena cobre o resto da narração + `tailSeconds`; o vídeo nunca
+ * termina antes da fala.
+ */
+const narrationTimeline = (p: Production, narrationLength?: number) => {
+  if (narrationLength === undefined) {
+    throw new Error(
+      `Duração da narração "${p.narration?.src}" não foi medida.`,
+    );
+  }
+  const segments = orderedSegments(p);
+  const starts = segments.map(({ segment }) => snap(segment.startAtSeconds!));
+  const end = snap(
+    Math.max(
+      narrationLength + (p.tailSeconds ?? 0),
+      starts[starts.length - 1] + MIN_SCENE_SECONDS,
+    ),
+  );
+  if (end < narrationLength) {
+    throw new Error("O vídeo terminaria antes do fim da narração.");
+  }
+  return starts.map((start, i) => snap((starts[i + 1] ?? end) - start));
 };
 
 const speechSeconds = (s: Segment, narration: Record<string, number>) =>

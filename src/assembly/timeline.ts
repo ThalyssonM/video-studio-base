@@ -51,6 +51,25 @@ export const validateScript = (script: VideoScript): void => {
         );
       }
     }
+    if (scene.type === "lpv") {
+      if (!scene.shots?.length || !scene.beats?.length) {
+        throw new Error(
+          `A cena "${scene.id}" (lpv) precisa de ao menos 1 item em "shots" e em "beats".`,
+        );
+      }
+      const start = scene.startSeconds ?? 0;
+      const end = start + scene.durationInSeconds;
+      const times = [
+        ...scene.shots.map((s) => s.at),
+        ...scene.beats.map((b) => b.at),
+      ];
+      const outside = times.find((t) => t < start - 0.01 || t >= end);
+      if (outside !== undefined) {
+        throw new Error(
+          `A cena "${scene.id}" (lpv) tem um tempo (${outside}s) fora do intervalo ${start.toFixed(2)}–${end.toFixed(2)}s.`,
+        );
+      }
+    }
     if (scene.type === "bullets" && scene.items.length === 0) {
       throw new Error(`A cena "${scene.id}" (bullets) não possui itens.`);
     }

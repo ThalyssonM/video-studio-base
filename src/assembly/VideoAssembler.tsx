@@ -34,13 +34,15 @@ export const VideoAssembler: React.FC<VideoProps> = ({ script }) => {
           timeline.transitionFrames,
           Math.floor(entry.durationInFrames / 2),
         );
+        // O mesmo vale para cenas "lpv": a janela e o mascote continuam e
+        // os cortes acontecem dentro da janela de mídia.
         const prev = timeline.entries[i - 1]?.scene.type;
         const next = timeline.entries[i + 1]?.scene.type;
-        const isExplainer = entry.scene.type === "explainer";
-        const fadeIn =
-          i === 0 || (isExplainer && prev === "explainer") ? 0 : fade;
+        const type = entry.scene.type;
+        const fixedLayout = type === "explainer" || type === "lpv";
+        const fadeIn = i === 0 || (fixedLayout && prev === type) ? 0 : fade;
         const fadeOut =
-          i === lastIndex || (isExplainer && next === "explainer") ? 0 : fade;
+          i === lastIndex || (fixedLayout && next === type) ? 0 : fade;
         return (
           <Sequence
             key={entry.scene.id}

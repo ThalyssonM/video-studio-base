@@ -10,6 +10,7 @@ import type {
   VideoScript,
 } from "../types/script";
 import type { Production, Segment } from "./types";
+import { BURST_SECONDS } from "../config/theme";
 
 /** Ritmo médio de fala em português usado para estimar durações. */
 const WORDS_PER_SECOND = 2.6;
@@ -117,6 +118,10 @@ const lpvSoundEffects = (
         break;
       case "glitch":
         add("glitch", card.at);
+        break;
+      case "burst":
+        add("burstRise", card.at);
+        add("burstHit", card.at + (card.seconds ?? BURST_SECONDS));
         break;
       case "question":
         add("question", card.at);

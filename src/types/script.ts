@@ -283,6 +283,17 @@ export type LpvCard =
     }
   | { kind: "glitch"; at: number; until?: number; label?: string }
   | {
+      /**
+       * Virada de revelação sobre a mídia (motion graphic, não é captura):
+       * raios de luz crescem a partir do centro até `at` + `seconds` e
+       * terminam num clarão branco que esconde o corte para a revelação.
+       */
+      kind: "burst";
+      at: number;
+      /** Duração do crescimento da luz até o clarão. Padrão: 1.2s. */
+      seconds?: number;
+    }
+  | {
       kind: "question";
       at: number;
       kicker: string;

@@ -80,7 +80,9 @@ o vídeo terminasse antes da narração. Todos os tempos (`at`) são segundos da
   `roster` (retratos que entram no nome falado), `quote` (citação noticiada sobre a
   imagem, com `strikeAt` + `replacement` para "antes → depois"), `meter`, `versus`
   (`connector: "arrow"` + `connectorLabel` para causa → efeito; `until`), `glitch`
-  (representação ilustrativa de falha) e `question` (pergunta final; `focus`
+  (representação ilustrativa de falha), `burst` (virada de revelação: a imagem treme, raios
+  de luz crescem e um clarão esconde o corte para a revelação; `seconds` até o clarão, padrão
+  1,2 s; é motion graphic, não captura) e `question` (pergunta final; `focus`
   destaca o lado para onde o mascote aponta; sem `options` e com
   `comment: { "text", "at" }` vira um chamado direto com caixa de comentário digitada,
   ex.: "Comenta EU QUERO!").
@@ -109,6 +111,7 @@ o vídeo terminasse antes da narração. Todos os tempos (`at`) são segundos da
   mostra todas as poses e expressões (cabeça, braços e rosto) lado a lado.
 - Exemplos: `productions/fortnite-capitulo-7-capitao-x/production.json`,
   `productions/zzz-polemica-evento-3-4/production.json` (rig completo, lip-sync) e
+  `productions/fortnite-pirate-token/production.json` (virada do baú com `burst`),
   `productions/lpv-video-com-ia/production.json` (tutorial de ferramentas com capturas
   reais, duração exata da narração e chamado "Comenta EU QUERO!").
 

@@ -166,6 +166,8 @@ export const THEME = {
     flashFrames: 4,
     /** Intensidade do zoom/pan lento nas imagens (0.07 = 7%). */
     kenBurns: 0.07,
+    /** Virada de revelação: número de raios, giro (graus/frame) e clarão (frames). */
+    burst: { rays: 14, spin: 0.9, flashFrames: 10 },
     /** Desfoque do fundo atrás da janela de mídia, em px. */
     backdropBlur: 38,
     /** Rig do mascote: transições e ritmos (frames / segundos). */
@@ -191,3 +193,6 @@ export const THEME = {
 } as const;
 
 export type Theme = typeof THEME;
+
+/** Duração padrão da virada de revelação (cartão `burst`), em segundos. */
+export const BURST_SECONDS = 1.2;

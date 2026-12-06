@@ -24,6 +24,9 @@ export const SOUND = {
     arrow: { src: "sfx/lpv/whoosh.wav", volume: 0.16 },
     focus: { src: "sfx/lpv/tick.wav", volume: 0.16 },
     comment: { src: "sfx/lpv/pop.wav", volume: 0.2 },
+    // Virada de revelação: subida antes do clarão e impacto no clarão
+    burstRise: { src: "sfx/lpv/riser.wav", volume: 0.16 },
+    burstHit: { src: "sfx/lpv/reveal.wav", volume: 0.24 },
     // Reações do mascote (sempre mais baixas que a voz)
     mascotExclaim: { src: "sfx/lpv/pop.wav", volume: 0.13 },
     mascotQuestion: { src: "sfx/lpv/tick.wav", volume: 0.12 },

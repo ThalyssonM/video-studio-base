@@ -10,7 +10,7 @@ import {
 } from "remotion";
 import { BRAND } from "../../config/brand";
 import { LAYOUT } from "../../config/layout";
-import { THEME } from "../../config/theme";
+import { BURST_SECONDS, THEME } from "../../config/theme";
 import { resolveAsset } from "../../lib/assets";
 import { oscillate } from "../../lib/motion";
 import type {
@@ -139,7 +139,7 @@ const Stamp: React.FC<{ text: string; from: number; until?: number }> = ({
           boxShadow: THEME.shadows.window,
           fontFamily: THEME.fonts.heading,
           fontWeight: THEME.fontWeights.heavy,
-          fontSize: THEME.fontSizes.lpvStamp * (text.length > 10 ? 0.6 : 1),
+          fontSize: THEME.fontSizes.lpvStamp * Math.min(1, 9 / text.length),
           letterSpacing: -2,
           whiteSpace: "nowrap",
         }}
@@ -235,6 +235,72 @@ const Glitch: React.FC<{ from: number; until?: number; label?: string }> = ({
           {label ?? "sem imagem…"}
         </div>
       </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+
+/**
+ * Virada de revelação (motion graphic, não é captura): a imagem treme,
+ * raios de luz crescem do centro e tudo termina num clarão branco que
+ * esconde o corte para a imagem revelada.
+ */
+const Burst: React.FC<{ from: number; seconds?: number }> = ({
+  from,
+  seconds,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { rays, spin, flashFrames } = THEME.motion.burst;
+  const peak = from + Math.round((seconds ?? BURST_SECONDS) * fps);
+  if (frame < from || frame >= peak + flashFrames) return null;
+  const grow = interpolate(frame, [from, peak], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const flash =
+    frame < peak
+      ? Math.pow(grow, 4) * 0.6
+      : interpolate(frame, [peak, peak + flashFrames], [1, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        });
+  const raysOpacity = frame < peak ? grow : 0;
+  const size = Math.max(IMAGE_W, IMAGE_H) * 1.6;
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+      <svg
+        width={size}
+        height={size}
+        viewBox="-100 -100 200 200"
+        style={{
+          position: "absolute",
+          opacity: raysOpacity,
+          transform: `rotate(${(frame - from) * spin}deg) scale(${0.4 + 0.8 * grow})`,
+          mixBlendMode: "screen",
+        }}
+      >
+        {Array.from({ length: rays }, (_, i) => {
+          const a = (i / rays) * Math.PI * 2;
+          const w = 0.11;
+          return (
+            <path
+              key={i}
+              d={`M0 0 L${Math.cos(a - w) * 100} ${Math.sin(a - w) * 100} L${Math.cos(a + w) * 100} ${Math.sin(a + w) * 100} Z`}
+              fill={i % 2 === 0 ? THEME.colors.orange : THEME.colors.flash}
+              opacity={0.85}
+            />
+          );
+        })}
+        <circle
+          r={10 + 16 * grow}
+          fill={THEME.colors.flash}
+          style={{ filter: `blur(${4 + 6 * grow}px)` }}
+        />
+      </svg>
+      <AbsoluteFill
+        style={{ backgroundColor: THEME.colors.flash, opacity: flash }}
+      />
     </AbsoluteFill>
   );
 };
@@ -655,6 +721,25 @@ export const MediaWindow: React.FC<Props> = ({
       frame >= toLocal(c.at) &&
       (c.until === undefined || frame < toLocal(c.until)),
   );
+  const burst = cards.find(
+    (c): c is Extract<LpvCard, { kind: "burst" }> =>
+      c.kind === "burst" &&
+      frame >= toLocal(c.at) &&
+      frame < toLocal(c.at) + Math.round((c.seconds ?? BURST_SECONDS) * fps),
+  );
+  const shakeAmp = burst
+    ? interpolate(
+        frame,
+        [
+          toLocal(burst.at),
+          toLocal(burst.at) + (burst.seconds ?? BURST_SECONDS) * fps,
+        ],
+        [0, 1],
+        { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+      ) * 10
+    : 0;
+  const shakeX = shakeAmp * (random(`bx-${frame}`) - 0.5) * 2;
+  const shakeY = shakeAmp * (random(`by-${frame}`) - 0.5) * 2;
   const tag = glitch
     ? SOURCE_LABEL.ilustracao
     : quote
@@ -669,7 +754,7 @@ export const MediaWindow: React.FC<Props> = ({
         top: media.top,
         left: media.left,
         width: media.width,
-        transform: `translateY(${(1 - enterP) * 50}px) scale(${(0.94 + 0.06 * enterP) * breath * (0.9 + 0.1 * exit)})`,
+        transform: `translate(${shakeX}px, ${(1 - enterP) * 50 + shakeY}px) scale(${(0.94 + 0.06 * enterP) * breath * (0.9 + 0.1 * exit)})`,
         opacity: enterP * exit,
         borderRadius: THEME.radii.lg,
         overflow: "hidden",
@@ -769,6 +854,14 @@ export const MediaWindow: React.FC<Props> = ({
               );
             if (card.kind === "versus")
               return <Versus key={i} card={card} toLocal={toLocal} />;
+            if (card.kind === "burst")
+              return (
+                <Burst
+                  key={i}
+                  from={toLocal(card.at)}
+                  seconds={card.seconds}
+                />
+              );
             if (card.kind === "quote")
               return <Quote key={i} card={card} toLocal={toLocal} />;
             return null;

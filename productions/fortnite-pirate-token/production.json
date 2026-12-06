@@ -1,0 +1,1490 @@
+{
+ "title": "Pirate Token × Mega Chest: a caça de Fortnite terminou num show do Drake",
+ "topic": "Caça ao Pirate Token (Pirate Shop Access, 1 em 137.500 por baú, 14 dias de loja grátis), o Mega Chest do Capítulo 7 e o evento Out of Time (5/12/2026), em que o baú revelou Captain X como Drake. A expectativa de tokens no baú foi teoria de parte da comunidade; a Epic nunca prometeu isso.",
+ "sources": [
+  "https://www.gamesradar.com/games/fortnite/fortnite-pirate-shop-token/",
+  "https://esports.gg/news/fortnite/fortnite-pirate-token-odds-confirmed-here-are-the-chances-you-will-find-it/",
+  "https://pro-gamer.gg/fortnite-pirate-shop-guide-best-chest-spots-access-token-free-item-shop-14-days/",
+  "https://www.fortnite.com/news/out-of-time-chapter-finale-event-or-december-5",
+  "https://beebom.com/fortnite-out-of-time-live-event-recap/",
+  "https://pro-gamer.gg/fortnite-world-record-18-million-players-drake-out-of-time-concert/"
+ ],
+ "imageCredits": "Capturas reais: banner 'You found Pirate Shop Access', tela 'Start your plundering!' e loja com itens FREE (pro-gamer.gg); baú pirata e gameplay de baú (GamesRadar, crédito Epic Games); quadros de gameplay de caça a baús e do evento Out of Time em vídeos públicos do YouTube (webcams de criadores desfocadas, avatar de criador recortado); teasers oficiais (Mega Chest, cadeado, tripulação com o mapa, Captain X); ícone do token a partir da arte oficial. Imagens do Mega Chest, Captain X e Drake reaproveitadas da produção fortnite-capitulo-7-capitao-x. A virada da abertura do baú é motion graphic (luz e clarão), não captura.",
+ "narration": {
+  "src": "productions/fortnite-pirate-token/narracao.mp3"
+ },
+ "lipSync": "productions/fortnite-pirate-token/narracao.envelope.json",
+ "tailSeconds": 0,
+ "music": {
+  "src": "audio/lpv-trilha-ambiente.wav",
+  "volume": 0.1,
+  "duckedVolume": 0.035,
+  "fadeSeconds": 1.5
+ },
+ "soundEffects": [
+  {
+   "src": "sfx/lpv/riser.wav",
+   "atSeconds": 53.4,
+   "volume": 0.12
+  }
+ ],
+ "captions": false,
+ "showSafeZones": false,
+ "hook": {
+  "startAtSeconds": 0.0,
+  "text": "O Fortnite fez os jogadores caçarem um Pirate Token praticamente impossível… e quando chegou a hora de abrir o maior baú da temporada, a recompensa foi um show do Drake!",
+  "visual": {
+   "type": "lpv",
+   "badge": "FORTNITE · PIRATE TOKEN",
+   "windowTitle": "Fortnite · Pirate Token",
+   "beats": [
+    {
+     "text": "Caçar o Pirate Token…",
+     "at": 0.0,
+     "accent": [
+      "Pirate",
+      "Token…"
+     ]
+    },
+    {
+     "text": "…praticamente impossível",
+     "at": 2.72,
+     "accent": [
+      "impossível"
+     ]
+    },
+    {
+     "text": "Abrir o maior baú",
+     "at": 4.54,
+     "accent": [
+      "baú"
+     ]
+    },
+    {
+     "text": "E a recompensa?",
+     "at": 7.76,
+     "accent": [
+      "recompensa?"
+     ]
+    },
+    {
+     "text": "Um show do Drake!",
+     "at": 8.8,
+     "accent": [
+      "Drake!"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "src": "productions/fortnite-pirate-token/img/token-encontrado.jpg",
+     "at": 0.0,
+     "source": "gameplay",
+     "camera": "zoom-in",
+     "caption": "“You found Pirate Shop Access”"
+    },
+    {
+     "src": "productions/fortnite-pirate-token/img/caca-baus-88.jpg",
+     "at": 2.72,
+     "source": "gameplay",
+     "camera": "pan-left",
+     "caption": "Caça aos baús"
+    },
+    {
+     "src": "productions/fortnite-capitulo-7-capitao-x/img/mega-bau-teaser.jpg",
+     "at": 4.54,
+     "source": "teaser",
+     "camera": "zoom-in",
+     "caption": "Mega Chest"
+    },
+    {
+     "src": "productions/fortnite-pirate-token/img/cadeado-caveira.jpg",
+     "at": 7.76,
+     "source": "teaser",
+     "camera": "zoom-in"
+    },
+    {
+     "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-capitao.jpg",
+     "at": 8.8,
+     "source": "captura",
+     "camera": "zoom-in",
+     "caption": "Out of Time"
+    }
+   ],
+   "cards": [
+    {
+     "kind": "stamp",
+     "text": "IMPOSSÍVEL",
+     "at": 3.24,
+     "until": 4.5
+    }
+   ],
+   "mascot": [
+    {
+     "at": 0.0,
+     "pose": "point",
+     "face": "indignant",
+     "look": "window"
+    },
+    {
+     "at": 1.42,
+     "pose": "talk",
+     "face": "skeptical",
+     "look": "viewer"
+    },
+    {
+     "at": 2.72,
+     "pose": "shake-no",
+     "face": "indignant",
+     "look": "viewer"
+    },
+    {
+     "at": 4.54,
+     "pose": "present",
+     "face": "curious",
+     "look": "window"
+    },
+    {
+     "at": 6.16,
+     "pose": "think",
+     "face": "curious",
+     "look": "up",
+     "symbol": "?"
+    },
+    {
+     "at": 7.76,
+     "pose": "shrug",
+     "face": "skeptical",
+     "look": "viewer"
+    },
+    {
+     "at": 8.8,
+     "pose": "facepalm",
+     "face": "indignant",
+     "look": "viewer",
+     "symbol": "anger"
+    }
+   ]
+  }
+ },
+ "body": [
+  {
+   "startAtSeconds": 10.0,
+   "text": "Durante semanas, a comunidade passou abrindo baús, procurando o Pirate Token. Um item que dava acesso gratuito à Pirate Shop por 14 dias.",
+   "visual": {
+    "type": "lpv",
+    "badge": "A CAÇA AO TOKEN",
+    "windowTitle": "Fortnite · Pirate Token",
+    "beats": [
+     {
+      "text": "Semanas abrindo baús",
+      "at": 10.1,
+      "accent": [
+       "baús"
+      ]
+     },
+     {
+      "text": "Atrás do Pirate Token",
+      "at": 13.04,
+      "accent": [
+       "Pirate",
+       "Token"
+      ]
+     },
+     {
+      "text": "Pirate Shop de graça",
+      "at": 15.52,
+      "accent": [
+       "graça"
+      ]
+     },
+     {
+      "text": "por 14 dias",
+      "at": 17.34,
+      "accent": [
+       "14",
+       "dias"
+      ]
+     }
+    ],
+    "shots": [
+     {
+      "src": "productions/fortnite-pirate-token/img/caca-baus-0.jpg",
+      "at": 10.0,
+      "source": "gameplay",
+      "camera": "zoom-in",
+      "caption": "Contador de baús: 0"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/caca-baus-55.jpg",
+      "at": 11.48,
+      "source": "gameplay",
+      "camera": "pan-right",
+      "caption": "Contador de baús: 55"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/baus-abertos-71.jpg",
+      "at": 12.68,
+      "source": "gameplay",
+      "camera": "zoom-in",
+      "caption": "Rota de baús"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/bau-gameplay.jpg",
+      "at": 13.82,
+      "source": "gameplay",
+      "camera": "pan-left"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/token-14-dias.jpg",
+      "at": 15.06,
+      "source": "tela",
+      "camera": "zoom-in",
+      "caption": "Ativação da Pirate Shop"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/loja-gratis.jpg",
+      "at": 16.7,
+      "source": "tela",
+      "camera": "pan-left",
+      "caption": "Loja liberada: FREE"
+     }
+    ],
+    "cards": [
+     {
+      "kind": "list",
+      "at": 13.04,
+      "title": "O PIRATE TOKEN",
+      "tone": "neutral",
+      "items": [
+       {
+        "text": "Achado em baús comuns",
+        "at": 13.88
+       },
+       {
+        "text": "Libera a Pirate Shop",
+        "at": 15.68,
+        "tone": "positive"
+       },
+       {
+        "text": "Itens da loja grátis por 14 dias",
+        "at": 17.64,
+        "tone": "positive"
+       }
+      ]
+     }
+    ],
+    "mascot": [
+     {
+      "at": 10.1,
+      "pose": "talk",
+      "face": "neutral",
+      "look": "viewer"
+     },
+     {
+      "at": 11.48,
+      "pose": "present",
+      "face": "curious",
+      "look": "window"
+     },
+     {
+      "at": 12.68,
+      "pose": "point",
+      "face": "neutral",
+      "look": "window"
+     },
+     {
+      "at": 13.82,
+      "pose": "count",
+      "face": "curious",
+      "look": "cards"
+     },
+     {
+      "at": 15.52,
+      "pose": "present",
+      "face": "excited",
+      "look": "window"
+     },
+     {
+      "at": 16.8,
+      "pose": "point",
+      "face": "excited",
+      "look": "cards"
+     },
+     {
+      "at": 17.64,
+      "pose": "finger-up",
+      "face": "excited",
+      "look": "viewer"
+     }
+    ]
+   }
+  },
+  {
+   "startAtSeconds": 18.8,
+   "text": "Só que a chance normal era de aproximadamente uma em 137 mil por baú!",
+   "visual": {
+    "type": "lpv",
+    "badge": "AS CHANCES",
+    "windowTitle": "Fortnite · Pirate Token",
+    "beats": [
+     {
+      "text": "Só que a chance…",
+      "at": 18.88,
+      "accent": [
+       "chance…"
+      ]
+     },
+     {
+      "text": "1 EM 137 MIL",
+      "at": 20.92,
+      "accent": [
+       "137",
+       "MIL"
+      ]
+     },
+     {
+      "text": "…por baú!",
+      "at": 23.34,
+      "accent": [
+       "baú!"
+      ]
+     }
+    ],
+    "shots": [
+     {
+      "src": "productions/fortnite-pirate-token/img/token-icone.jpg",
+      "at": 18.8,
+      "source": "arte",
+      "camera": "zoom-out",
+      "caption": "Pirate Shop Access"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/baus-abertos-162.jpg",
+      "at": 21.86,
+      "source": "gameplay",
+      "camera": "zoom-in",
+      "caption": "Baú após baú"
+     }
+    ],
+    "cards": [
+     {
+      "kind": "stamp",
+      "text": "1 EM 137 MIL",
+      "at": 21.86,
+      "until": 23.34
+     },
+     {
+      "kind": "list",
+      "at": 22.82,
+      "title": "CHANCE OFICIAL POR BAÚ (FORTNITE STATUS)",
+      "tone": "negative",
+      "items": [
+       {
+        "text": "1 em 137.500 · ≈ 0,0007%",
+        "at": 22.9
+       }
+      ]
+     }
+    ],
+    "mascot": [
+     {
+      "at": 18.88,
+      "pose": "finger-up",
+      "face": "skeptical",
+      "look": "viewer"
+     },
+     {
+      "at": 19.7,
+      "pose": "hands-hips",
+      "face": "skeptical",
+      "look": "window"
+     },
+     {
+      "at": 20.92,
+      "pose": "gasp",
+      "face": "surprised",
+      "look": "viewer",
+      "symbol": "!"
+     },
+     {
+      "at": 22.82,
+      "pose": "point",
+      "face": "indignant",
+      "look": "cards"
+     },
+     {
+      "at": 23.34,
+      "pose": "facepalm",
+      "face": "worried",
+      "look": "viewer",
+      "symbol": "sweat"
+     }
+    ]
+   }
+  },
+  {
+   "startAtSeconds": 23.9,
+   "text": "E enquanto os jogadores tentavam a sorte, a Epic mantinha aquele Mega Chest misterioso no mapa, soltando pistas e prometendo que ele seria aberto no evento final.",
+   "visual": {
+    "type": "lpv",
+    "badge": "O MEGA CHEST",
+    "windowTitle": "Fortnite · Pirate Token",
+    "beats": [
+     {
+      "text": "Enquanto tentavam a sorte…",
+      "at": 23.92,
+      "accent": [
+       "sorte…"
+      ]
+     },
+     {
+      "text": "…a Epic e o Mega Chest",
+      "at": 26.42,
+      "accent": [
+       "Mega",
+       "Chest"
+      ]
+     },
+     {
+      "text": "Misterioso no mapa",
+      "at": 28.22,
+      "accent": [
+       "misterioso"
+      ]
+     },
+     {
+      "text": "Soltando pistas",
+      "at": 29.68,
+      "accent": [
+       "pistas"
+      ]
+     },
+     {
+      "text": "Aberto no evento final",
+      "at": 30.9,
+      "accent": [
+       "final"
+      ]
+     }
+    ],
+    "shots": [
+     {
+      "src": "productions/fortnite-pirate-token/img/bau-pirata.jpg",
+      "at": 23.9,
+      "source": "gameplay",
+      "camera": "zoom-in"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/mega-chest-praia.jpg",
+      "at": 26.42,
+      "source": "gameplay",
+      "camera": "zoom-in",
+      "caption": "Mega Chest no mapa"
+     },
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/mega-bau-gameplay.jpg",
+      "at": 28.22,
+      "source": "gameplay",
+      "camera": "pan-left"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/captainx-meu-bau.jpg",
+      "at": 29.68,
+      "source": "teaser",
+      "camera": "zoom-in",
+      "caption": "Captain X: “You see my treasure chest.”"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/mega-chest-contagem.jpg",
+      "at": 30.9,
+      "source": "teaser",
+      "camera": "zoom-in",
+      "caption": "Contagem para o Out of Time"
+     }
+    ],
+    "cards": [
+     {
+      "kind": "list",
+      "at": 31.46,
+      "title": "O QUE A EPIC ANUNCIOU",
+      "tone": "neutral",
+      "items": [
+       {
+        "text": "O baú abre no evento final",
+        "at": 31.94
+       }
+      ]
+     }
+    ],
+    "mascot": [
+     {
+      "at": 23.92,
+      "pose": "talk",
+      "face": "neutral",
+      "look": "viewer"
+     },
+     {
+      "at": 25.24,
+      "pose": "shrug",
+      "face": "skeptical",
+      "look": "viewer"
+     },
+     {
+      "at": 26.42,
+      "pose": "point",
+      "face": "curious",
+      "look": "window"
+     },
+     {
+      "at": 28.22,
+      "pose": "think",
+      "face": "curious",
+      "look": "window"
+     },
+     {
+      "at": 29.68,
+      "pose": "point",
+      "face": "surprised",
+      "look": "window",
+      "symbol": "!"
+     },
+     {
+      "at": 30.9,
+      "pose": "present",
+      "face": "curious",
+      "look": "window"
+     },
+     {
+      "at": 32.4,
+      "pose": "nod",
+      "face": "neutral",
+      "look": "cards"
+     }
+    ]
+   }
+  },
+  {
+   "startAtSeconds": 33.4,
+   "text": "Aí começaram as teorias. Captain X seria o MrBeast? O baú estaria cheio de Pirate Tokens? Será que, depois de uma temporada inteira de caça, finalmente todo mundo receberia a recompensa?",
+   "visual": {
+    "type": "lpv",
+    "badge": "AS TEORIAS",
+    "windowTitle": "Fortnite · Pirate Token",
+    "beats": [
+     {
+      "text": "Aí vieram as teorias",
+      "at": 33.4,
+      "accent": [
+       "teorias"
+      ]
+     },
+     {
+      "text": "Captain X = MrBeast?",
+      "at": 35.2,
+      "accent": [
+       "MrBeast?"
+      ]
+     },
+     {
+      "text": "Baú cheio de tokens?",
+      "at": 37.28,
+      "accent": [
+       "tokens?"
+      ]
+     },
+     {
+      "text": "Depois de tanta caça…",
+      "at": 39.76,
+      "accent": [
+       "caça…"
+      ]
+     },
+     {
+      "text": "Recompensa pra todos?",
+      "at": 42.66,
+      "accent": [
+       "todos?"
+      ]
+     }
+    ],
+    "shots": [
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/captainx-mascara.jpg",
+      "at": 33.4,
+      "source": "teaser",
+      "camera": "zoom-in"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/captainx-tentador.jpg",
+      "at": 35.2,
+      "source": "teaser",
+      "camera": "zoom-in",
+      "caption": "Captain X: “Tempting, isn’t it?”"
+     },
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/mega-bau-cristal.jpg",
+      "at": 37.28,
+      "source": "captura",
+      "camera": "zoom-in"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/caca-baus-55.jpg",
+      "at": 39.76,
+      "source": "gameplay",
+      "camera": "pan-left"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/token-icone.jpg",
+      "at": 42.66,
+      "source": "arte",
+      "camera": "zoom-in"
+     }
+    ],
+    "cards": [
+     {
+      "kind": "list",
+      "at": 34.42,
+      "title": "TEORIAS DA COMUNIDADE (NÃO OFICIAIS)",
+      "tone": "neutral",
+      "items": [
+       {
+        "text": "Captain X seria o MrBeast?",
+        "at": 35.72
+       },
+       {
+        "text": "Baú cheio de Pirate Tokens?",
+        "at": 37.62
+       },
+       {
+        "text": "Recompensa pra todo mundo?",
+        "at": 43.08
+       }
+      ]
+     }
+    ],
+    "mascot": [
+     {
+      "at": 33.4,
+      "pose": "finger-up",
+      "face": "curious",
+      "look": "viewer"
+     },
+     {
+      "at": 34.52,
+      "pose": "think",
+      "face": "thinking",
+      "look": "up",
+      "symbol": "?"
+     },
+     {
+      "at": 35.72,
+      "pose": "point",
+      "face": "curious",
+      "look": "cards"
+     },
+     {
+      "at": 37.62,
+      "pose": "count",
+      "face": "excited",
+      "look": "cards"
+     },
+     {
+      "at": 39.14,
+      "pose": "gasp",
+      "face": "excited",
+      "look": "viewer"
+     },
+     {
+      "at": 40.44,
+      "pose": "talk",
+      "face": "curious",
+      "look": "viewer"
+     },
+     {
+      "at": 42.22,
+      "pose": "think",
+      "face": "curious",
+      "look": "up"
+     },
+     {
+      "at": 43.56,
+      "pose": "present",
+      "face": "excited",
+      "look": "viewer",
+      "symbol": "?"
+     }
+    ]
+   }
+  },
+  {
+   "startAtSeconds": 45.24,
+   "text": "A Epic nunca prometeu isso. Mas convenhamos: com um baú daquele tamanho e um token tão difícil de conseguir, muita gente começou a sonhar com essa possibilidade.",
+   "visual": {
+    "type": "lpv",
+    "badge": "A EPIC PROMETEU?",
+    "windowTitle": "Fortnite · Pirate Token",
+    "beats": [
+     {
+      "text": "A Epic nunca prometeu isso",
+      "at": 45.24,
+      "accent": [
+       "nunca"
+      ]
+     },
+     {
+      "text": "Mas convenhamos…",
+      "at": 47.28,
+      "accent": [
+       "convenhamos…"
+      ]
+     },
+     {
+      "text": "Um baú gigante…",
+      "at": 48.34,
+      "accent": [
+       "gigante…"
+      ]
+     },
+     {
+      "text": "…e um token raríssimo",
+      "at": 49.82,
+      "accent": [
+       "raríssimo"
+      ]
+     },
+     {
+      "text": "Muita gente sonhou",
+      "at": 52.0,
+      "accent": [
+       "sonhou"
+      ]
+     }
+    ],
+    "shots": [
+     {
+      "src": "productions/fortnite-pirate-token/img/mega-chest-praia.jpg",
+      "at": 45.24,
+      "source": "gameplay",
+      "camera": "zoom-out"
+     }
+    ],
+    "cards": [
+     {
+      "kind": "stamp",
+      "text": "NUNCA PROMETEU",
+      "at": 45.88,
+      "until": 47.4
+     },
+     {
+      "kind": "versus",
+      "at": 48.34,
+      "left": {
+       "label": "BAÚ GIGANTE",
+       "src": "productions/fortnite-pirate-token/img/mega-chest-contagem.jpg",
+       "at": 48.64
+      },
+      "right": {
+       "label": "TOKEN RARÍSSIMO",
+       "src": "productions/fortnite-pirate-token/img/token-icone.jpg",
+       "at": 50.16
+      },
+      "connector": "arrow",
+      "connectorLabel": "= SONHO"
+     }
+    ],
+    "mascot": [
+     {
+      "at": 45.24,
+      "pose": "shake-no",
+      "face": "skeptical",
+      "look": "viewer"
+     },
+     {
+      "at": 46.28,
+      "pose": "calm-down",
+      "face": "neutral",
+      "look": "viewer"
+     },
+     {
+      "at": 47.6,
+      "pose": "shrug",
+      "face": "skeptical",
+      "look": "viewer"
+     },
+     {
+      "at": 48.64,
+      "pose": "point",
+      "face": "curious",
+      "look": "left"
+     },
+     {
+      "at": 50.16,
+      "pose": "point",
+      "face": "excited",
+      "look": "right"
+     },
+     {
+      "at": 52.0,
+      "pose": "think",
+      "face": "happy",
+      "look": "up"
+     },
+     {
+      "at": 53.36,
+      "pose": "cheer",
+      "face": "excited",
+      "look": "viewer"
+     }
+    ]
+   }
+  },
+  {
+   "startAtSeconds": 55.2,
+   "text": "No evento Out of Time, Hope, Jonesy e The Order seguiram o mapa, ativaram estátuas misteriosas e revelaram o caminho até o Mega Chest.",
+   "visual": {
+    "type": "lpv",
+    "badge": "OUT OF TIME",
+    "windowTitle": "Fortnite · Pirate Token",
+    "beats": [
+     {
+      "text": "Evento Out of Time",
+      "at": 55.27,
+      "accent": [
+       "Out",
+       "of",
+       "Time"
+      ]
+     },
+     {
+      "text": "Hope, Jonesy e The Order",
+      "at": 56.13,
+      "accent": [
+       "Hope,",
+       "Jonesy",
+       "Order"
+      ]
+     },
+     {
+      "text": "Seguiram o mapa",
+      "at": 58.06,
+      "accent": [
+       "mapa"
+      ]
+     },
+     {
+      "text": "Ativaram as estátuas",
+      "at": 59.16,
+      "accent": [
+       "estátuas"
+      ]
+     },
+     {
+      "text": "O caminho até o baú",
+      "at": 61.22,
+      "accent": [
+       "baú"
+      ]
+     }
+    ],
+    "shots": [
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/out-of-time-arte.jpg",
+      "at": 55.2,
+      "source": "arte",
+      "camera": "zoom-in"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/equipe-evento.jpg",
+      "at": 56.13,
+      "source": "captura",
+      "camera": "pan-right"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/tripulacao-mapa.jpg",
+      "at": 58.06,
+      "source": "teaser",
+      "camera": "pan-left",
+      "caption": "O mapa do tesouro"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/estatuas-evento.jpg",
+      "at": 59.16,
+      "source": "captura",
+      "camera": "zoom-in",
+      "caption": "Estátuas no evento"
+     },
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/mega-bau-cristal.jpg",
+      "at": 61.22,
+      "source": "captura",
+      "camera": "zoom-in",
+      "caption": "A caminho do Mega Chest"
+     }
+    ],
+    "cards": [
+     {
+      "kind": "list",
+      "at": 58.06,
+      "title": "NO EVENTO",
+      "tone": "positive",
+      "items": [
+       {
+        "text": "Seguiram o mapa",
+        "at": 58.74
+       },
+       {
+        "text": "Ativaram as estátuas",
+        "at": 59.74
+       },
+       {
+        "text": "Revelaram o caminho",
+        "at": 61.86
+       }
+      ]
+     }
+    ],
+    "mascot": [
+     {
+      "at": 55.27,
+      "pose": "present",
+      "face": "excited",
+      "look": "window"
+     },
+     {
+      "at": 56.44,
+      "pose": "count",
+      "face": "happy",
+      "look": "window"
+     },
+     {
+      "at": 58.06,
+      "pose": "point",
+      "face": "curious",
+      "look": "window"
+     },
+     {
+      "at": 59.16,
+      "pose": "gasp",
+      "face": "surprised",
+      "look": "window",
+      "symbol": "!"
+     },
+     {
+      "at": 60.6,
+      "pose": "talk",
+      "face": "curious",
+      "look": "cards"
+     },
+     {
+      "at": 61.86,
+      "pose": "point",
+      "face": "excited",
+      "look": "window"
+     }
+    ]
+   }
+  },
+  {
+   "startAtSeconds": 63.3,
+   "text": "E quando o baú abriu… era o Drake! Captain X revelou a identidade e transformou o final da temporada em um grande show dentro do Fortnite.",
+   "visual": {
+    "type": "lpv",
+    "badge": "A REVELAÇÃO",
+    "windowTitle": "Fortnite · Pirate Token",
+    "beats": [
+     {
+      "text": "O baú abriu…",
+      "at": 63.44,
+      "accent": [
+       "abriu…"
+      ]
+     },
+     {
+      "text": "ERA O DRAKE",
+      "at": 64.82,
+      "accent": [
+       "DRAKE"
+      ]
+     },
+     {
+      "text": "Captain X se revelou",
+      "at": 66.08,
+      "accent": [
+       "revelou"
+      ]
+     },
+     {
+      "text": "O fim da temporada…",
+      "at": 68.18,
+      "accent": [
+       "temporada…"
+      ]
+     },
+     {
+      "text": "…virou um show",
+      "at": 69.84,
+      "accent": [
+       "show"
+      ]
+     }
+    ],
+    "shots": [
+     {
+      "src": "productions/fortnite-pirate-token/img/cadeado-caveira.jpg",
+      "at": 63.3,
+      "source": "teaser",
+      "camera": "zoom-in",
+      "caption": "Mega Chest"
+     },
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-capitao.jpg",
+      "at": 64.82,
+      "source": "captura",
+      "camera": "zoom-in",
+      "caption": "Captain X é o Drake"
+     },
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-vermelho.jpg",
+      "at": 66.08,
+      "source": "captura",
+      "camera": "pan-left"
+     },
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-arcoiris.jpg",
+      "at": 67.48,
+      "source": "captura",
+      "camera": "zoom-in"
+     },
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-palco.jpg",
+      "at": 69.84,
+      "source": "captura",
+      "camera": "zoom-out"
+     },
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-azul.jpg",
+      "at": 70.68,
+      "source": "captura",
+      "camera": "pan-right"
+     }
+    ],
+    "cards": [
+     {
+      "kind": "burst",
+      "at": 63.62,
+      "seconds": 1.2
+     },
+     {
+      "kind": "stamp",
+      "text": "ERA O DRAKE",
+      "at": 64.95,
+      "until": 66.08
+     }
+    ],
+    "mascot": [
+     {
+      "at": 63.44,
+      "pose": "gasp",
+      "face": "excited",
+      "look": "window"
+     },
+     {
+      "at": 64.82,
+      "pose": "facepalm",
+      "face": "surprised",
+      "look": "window",
+      "symbol": "!"
+     },
+     {
+      "at": 66.08,
+      "pose": "hands-hips",
+      "face": "indignant",
+      "look": "window"
+     },
+     {
+      "at": 67.48,
+      "pose": "point",
+      "face": "skeptical",
+      "look": "window"
+     },
+     {
+      "at": 68.76,
+      "pose": "shrug",
+      "face": "skeptical",
+      "look": "viewer"
+     },
+     {
+      "at": 70.3,
+      "pose": "arms-crossed",
+      "face": "indignant",
+      "look": "viewer"
+     }
+    ]
+   }
+  },
+  {
+   "startAtSeconds": 71.98,
+   "text": "Só que para quem passou semanas tentando conseguir o token, a sensação foi outra. O grande tesouro não era o Pirate Token. Não era uma recompensa para os jogadores. Era um show que muita gente nem estava esperando.",
+   "visual": {
+    "type": "lpv",
+    "badge": "E O TOKEN?",
+    "windowTitle": "Fortnite · Pirate Token",
+    "beats": [
+     {
+      "text": "E quem caçou o token?",
+      "at": 71.98,
+      "accent": [
+       "token?"
+      ]
+     },
+     {
+      "text": "A sensação foi outra",
+      "at": 75.06,
+      "accent": [
+       "outra"
+      ]
+     },
+     {
+      "text": "E O TOKEN?",
+      "at": 76.52,
+      "accent": [
+       "TOKEN?"
+      ]
+     },
+     {
+      "text": "Nada pros jogadores",
+      "at": 79.08,
+      "accent": [
+       "Nada"
+      ]
+     },
+     {
+      "text": "Um show inesperado",
+      "at": 81.32,
+      "accent": [
+       "inesperado"
+      ]
+     }
+    ],
+    "shots": [
+     {
+      "src": "productions/fortnite-pirate-token/img/caca-baus-88.jpg",
+      "at": 71.98,
+      "source": "gameplay",
+      "camera": "zoom-in",
+      "caption": "Semanas de baús"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/baus-abertos-162.jpg",
+      "at": 74.1,
+      "source": "gameplay",
+      "camera": "pan-left"
+     },
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-amarelo.jpg",
+      "at": 79.08,
+      "source": "captura",
+      "camera": "zoom-in"
+     },
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-vermelho-2.jpg",
+      "at": 81.32,
+      "source": "captura",
+      "camera": "pan-right"
+     }
+    ],
+    "cards": [
+     {
+      "kind": "versus",
+      "at": 76.52,
+      "until": 79.08,
+      "left": {
+       "label": "A ESPERANÇA",
+       "src": "productions/fortnite-pirate-token/img/token-icone.jpg",
+       "at": 76.82
+      },
+      "right": {
+       "label": "O QUE VEIO",
+       "src": "productions/fortnite-capitulo-7-capitao-x/img/drake-capitao.jpg",
+       "at": 77.74
+      }
+     },
+     {
+      "kind": "list",
+      "at": 78.28,
+      "title": "O QUE O BAÚ NÃO TROUXE",
+      "tone": "negative",
+      "items": [
+       {
+        "text": "Pirate Token",
+        "at": 78.6
+       },
+       {
+        "text": "Recompensa pros jogadores",
+        "at": 79.74
+       },
+       {
+        "text": "Só um show",
+        "at": 81.8,
+        "tone": "neutral"
+       }
+      ]
+     }
+    ],
+    "mascot": [
+     {
+      "at": 71.98,
+      "pose": "talk",
+      "face": "worried",
+      "look": "viewer"
+     },
+     {
+      "at": 73.56,
+      "pose": "think",
+      "face": "worried",
+      "look": "viewer"
+     },
+     {
+      "at": 75.28,
+      "pose": "shake-no",
+      "face": "indignant",
+      "look": "viewer"
+     },
+     {
+      "at": 76.52,
+      "pose": "hands-hips",
+      "face": "indignant",
+      "look": "window",
+      "symbol": "?"
+     },
+     {
+      "at": 77.74,
+      "pose": "stomp",
+      "face": "indignant",
+      "look": "viewer",
+      "symbol": "anger"
+     },
+     {
+      "at": 79.42,
+      "pose": "shake-no",
+      "face": "indignant",
+      "look": "cards"
+     },
+     {
+      "at": 81.32,
+      "pose": "arms-crossed",
+      "face": "skeptical",
+      "look": "viewer"
+     },
+     {
+      "at": 82.6,
+      "pose": "shrug",
+      "face": "skeptical",
+      "look": "viewer"
+     }
+    ]
+   }
+  },
+  {
+   "startAtSeconds": 83.9,
+   "text": "A Epic encerrou a caça, o baú abriu… e a esperança de encontrar o token ali ficou para trás.",
+   "visual": {
+    "type": "lpv",
+    "badge": "FIM DA CAÇA",
+    "windowTitle": "Fortnite · Pirate Token",
+    "beats": [
+     {
+      "text": "A Epic encerrou a caça",
+      "at": 83.92,
+      "accent": [
+       "encerrou"
+      ]
+     },
+     {
+      "text": "O baú abriu…",
+      "at": 86.06,
+      "accent": [
+       "abriu…"
+      ]
+     },
+     {
+      "text": "…e a esperança ficou pra trás",
+      "at": 87.2,
+      "accent": [
+       "esperança"
+      ]
+     }
+    ],
+    "shots": [
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/infinite-arte.jpg",
+      "at": 83.9,
+      "source": "arte",
+      "camera": "zoom-in",
+      "caption": "Fortnite Infinite"
+     },
+     {
+      "src": "productions/fortnite-capitulo-7-capitao-x/img/mega-bau-gameplay.jpg",
+      "at": 86.06,
+      "source": "gameplay",
+      "camera": "zoom-out"
+     },
+     {
+      "src": "productions/fortnite-pirate-token/img/token-encontrado.jpg",
+      "at": 87.2,
+      "source": "gameplay",
+      "camera": "pan-left"
+     }
+    ],
+    "cards": [
+     {
+      "kind": "meter",
+      "at": 87.2,
+      "label": "Esperança de achar o token no baú",
+      "from": 92,
+      "to": 4,
+      "note": "Representação gráfica, não é uma medição"
+     }
+    ],
+    "mascot": [
+     {
+      "at": 83.92,
+      "pose": "talk",
+      "face": "worried",
+      "look": "viewer"
+     },
+     {
+      "at": 85.58,
+      "pose": "calm-down",
+      "face": "neutral",
+      "look": "viewer"
+     },
+     {
+      "at": 86.56,
+      "pose": "point",
+      "face": "worried",
+      "look": "window"
+     },
+     {
+      "at": 87.36,
+      "pose": "shrug",
+      "face": "worried",
+      "look": "cards",
+      "symbol": "sweat"
+     },
+     {
+      "at": 89.06,
+      "pose": "facepalm",
+      "face": "worried",
+      "look": "viewer"
+     }
+    ]
+   }
+  }
+ ],
+ "outro": {
+  "startAtSeconds": 90.2,
+  "text": "Me conta: você conseguiu o Pirate Token ou também ficou esperando que ele estivesse dentro daquele baú?",
+  "visual": {
+   "type": "lpv",
+   "badge": "E VOCÊ?",
+   "windowTitle": "Fortnite · Pirate Token",
+   "beats": [
+    {
+     "text": "Me conta!",
+     "at": 90.28,
+     "accent": [
+      "conta!"
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "src": "productions/fortnite-pirate-token/img/token-icone.jpg",
+     "at": 90.2,
+     "source": "arte",
+     "camera": "zoom-in"
+    }
+   ],
+   "cards": [
+    {
+     "kind": "question",
+     "at": 90.28,
+     "kicker": "ME CONTA AÍ",
+     "lines": [
+      {
+       "text": "Você conseguiu",
+       "accent": []
+      },
+      {
+       "text": "seu Pirate Token?",
+       "accent": [
+        "Pirate",
+        "Token?"
+       ]
+      }
+     ],
+     "options": [
+      "CONSEGUI!",
+      "ESPEREI O BAÚ"
+     ],
+     "cta": "Responde nos comentários",
+     "focus": [
+      {
+       "at": 91.48,
+       "side": 0
+      },
+      {
+       "at": 93.3,
+       "side": 1
+      },
+      {
+       "at": 95.0,
+       "side": "both"
+      }
+     ]
+    }
+   ],
+   "mascot": [
+    {
+     "at": 90.28,
+     "pose": "cheer",
+     "face": "excited",
+     "look": "viewer",
+     "move": "center"
+    },
+    {
+     "at": 91.48,
+     "pose": "point",
+     "face": "happy",
+     "look": "left"
+    },
+    {
+     "at": 92.42,
+     "pose": "nod",
+     "face": "happy",
+     "look": "left"
+    },
+    {
+     "at": 93.3,
+     "pose": "point",
+     "face": "skeptical",
+     "look": "right"
+    },
+    {
+     "at": 94.28,
+     "pose": "shrug",
+     "face": "skeptical",
+     "look": "right"
+    },
+    {
+     "at": 95.0,
+     "pose": "present",
+     "face": "excited",
+     "look": "viewer"
+    }
+   ]
+  }
+ }
+}

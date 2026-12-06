@@ -65,7 +65,7 @@ const CUES: MascotCue[] = [
   { at: 9.0, pose: "cheer", face: "laugh", look: "up" },
 ];
 
-const Demo: React.FC = () => {
+const Demo: React.FC<{ cap: boolean }> = ({ cap }) => {
   const frame = useCurrentFrame();
   const stage = DEMO;
   const place: Placement = useMemo(
@@ -97,19 +97,36 @@ const Demo: React.FC = () => {
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         style={{ position: "absolute", inset: 0 }}
       >
-        <MascotRig state={state} symbolOffset={stage.symbolOffset} />
+        <MascotRig
+          state={state}
+          symbolOffset={stage.symbolOffset}
+          showCap={cap}
+        />
       </svg>
     </AbsoluteFill>
   );
 };
 
 export const MascotDemo: React.FC = () => (
-  <Composition
-    id="MascotDemo"
-    component={Demo}
-    width={SIZE}
-    height={SIZE}
-    fps={VIDEO.fps}
-    durationInFrames={VIDEO.fps * 10}
-  />
+  <>
+    <Composition
+      id="MascotDemo"
+      component={Demo}
+      width={SIZE}
+      height={SIZE}
+      fps={VIDEO.fps}
+      durationInFrames={VIDEO.fps * 10}
+      defaultProps={{ cap: true }}
+    />
+    {/* Variação sem o capelo (comparação de visual). */}
+    <Composition
+      id="MascotDemoSemChapeu"
+      component={Demo}
+      width={SIZE}
+      height={SIZE}
+      fps={VIDEO.fps}
+      durationInFrames={VIDEO.fps * 10}
+      defaultProps={{ cap: false }}
+    />
+  </>
 );

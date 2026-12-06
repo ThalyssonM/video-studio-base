@@ -546,7 +546,9 @@ const Symbol: React.FC<{ kind: string; t: number; x: number; y: number }> = ({
 export const MascotRig: React.FC<{
   state: RigState;
   symbolOffset?: Vec2;
-}> = ({ state, symbolOffset = { x: 120, y: -365 } }) => {
+  /** Desenhar o capelo (padrão: sim, como na arte oficial). */
+  showCap?: boolean;
+}> = ({ state, symbolOffset = { x: 120, y: -365 }, showCap = true }) => {
   const rawId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const ids: Ids = {
     front: `mf-${rawId}`,
@@ -845,72 +847,76 @@ export const MascotRig: React.FC<{
               <Face state={state} ids={ids} />
             </g>
           </g>
-          {/* Capelo */}
-          <clipPath id={ids.clipCap}>
-            <path d={capClip} clipRule="evenodd" />
-          </clipPath>
-          <g clipPath={`url(#${ids.clipCap})`}>
-            <path d={roundedPath(crownSide, 4)} fill={C.capCrownDark} />
-            <path d={roundedPath(crownFront, 4)} fill={C.capCrown} />
-            <path d={roundedPath(boardBottom, 3)} fill={C.capEdge} />
-            {/* Topo da tábua (ou o lado de baixo, se ela virou para longe da câmera) */}
-            <path
-              d={roundedPath(boardTop, 3)}
-              fill={boardTopVisible ? C.cap : C.capCrownDark}
-            />
-            <path
-              d={`M${fmt(boardTop[2].x + 4)} ${fmt(boardTop[2].y)} L${fmt(boardTop[1].x)} ${fmt(boardTop[1].y - 2)}`}
-              stroke={C.capEdge}
-              strokeWidth={1.6}
-              strokeLinecap="round"
-              opacity={0.6}
-            />
-            <ellipse
-              cx={button.x}
-              cy={button.y}
-              rx={6}
-              ry={3.2}
-              fill={C.capCrown}
-            />
-            <path
-              d={`M${fmt(button.x)} ${fmt(button.y)} Q${fmt((button.x + anchor.x) / 2)} ${fmt((button.y + anchor.y) / 2 - 3)} ${fmt(anchor.x)} ${fmt(anchor.y)}`}
-              stroke={C.tasselLight}
-              strokeWidth={2.4}
-              strokeLinecap="round"
-              fill="none"
-            />
-            <g
-              transform={`translate(${fmt(anchor.x)} ${fmt(anchor.y)}) rotate(${fmt(tasselRot)})`}
-            >
-              <path
-                d={`M0 0 L0 ${T.cord}`}
-                stroke={C.tasselLight}
-                strokeWidth={2.4}
-                strokeLinecap="round"
-              />
-              <rect
-                x={-3.4}
-                y={T.cord - 1}
-                width={6.8}
-                height={4.5}
-                rx={1.5}
-                fill={C.tasselRing}
-              />
-              <path
-                d={`M-2.6 ${T.cord + 3} L2.6 ${T.cord + 3} L${T.width / 2} ${T.cord + 3 + T.length} Q0 ${T.cord + 6 + T.length} ${-T.width / 2} ${T.cord + 3 + T.length} Z`}
-                fill={C.tassel}
-              />
-              {[-2.6, 0, 2.6].map((dx) => (
+          {/* Capelo (opcional) */}
+          {showCap ? (
+            <>
+              <clipPath id={ids.clipCap}>
+                <path d={capClip} clipRule="evenodd" />
+              </clipPath>
+              <g clipPath={`url(#${ids.clipCap})`}>
+                <path d={roundedPath(crownSide, 4)} fill={C.capCrownDark} />
+                <path d={roundedPath(crownFront, 4)} fill={C.capCrown} />
+                <path d={roundedPath(boardBottom, 3)} fill={C.capEdge} />
+                {/* Topo da tábua (ou o lado de baixo, se ela virou para longe da câmera) */}
                 <path
-                  key={dx}
-                  d={`M${dx * 0.5} ${T.cord + 6} L${dx * 1.6} ${T.cord + 1 + T.length}`}
-                  stroke={C.tasselLight}
-                  strokeWidth={1}
-                  opacity={0.7}
+                  d={roundedPath(boardTop, 3)}
+                  fill={boardTopVisible ? C.cap : C.capCrownDark}
                 />
-              ))}
-            </g>
-          </g>
+                <path
+                  d={`M${fmt(boardTop[2].x + 4)} ${fmt(boardTop[2].y)} L${fmt(boardTop[1].x)} ${fmt(boardTop[1].y - 2)}`}
+                  stroke={C.capEdge}
+                  strokeWidth={1.6}
+                  strokeLinecap="round"
+                  opacity={0.6}
+                />
+                <ellipse
+                  cx={button.x}
+                  cy={button.y}
+                  rx={6}
+                  ry={3.2}
+                  fill={C.capCrown}
+                />
+                <path
+                  d={`M${fmt(button.x)} ${fmt(button.y)} Q${fmt((button.x + anchor.x) / 2)} ${fmt((button.y + anchor.y) / 2 - 3)} ${fmt(anchor.x)} ${fmt(anchor.y)}`}
+                  stroke={C.tasselLight}
+                  strokeWidth={2.4}
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                <g
+                  transform={`translate(${fmt(anchor.x)} ${fmt(anchor.y)}) rotate(${fmt(tasselRot)})`}
+                >
+                  <path
+                    d={`M0 0 L0 ${T.cord}`}
+                    stroke={C.tasselLight}
+                    strokeWidth={2.4}
+                    strokeLinecap="round"
+                  />
+                  <rect
+                    x={-3.4}
+                    y={T.cord - 1}
+                    width={6.8}
+                    height={4.5}
+                    rx={1.5}
+                    fill={C.tasselRing}
+                  />
+                  <path
+                    d={`M-2.6 ${T.cord + 3} L2.6 ${T.cord + 3} L${T.width / 2} ${T.cord + 3 + T.length} Q0 ${T.cord + 6 + T.length} ${-T.width / 2} ${T.cord + 3 + T.length} Z`}
+                    fill={C.tassel}
+                  />
+                  {[-2.6, 0, 2.6].map((dx) => (
+                    <path
+                      key={dx}
+                      d={`M${dx * 0.5} ${T.cord + 6} L${dx * 1.6} ${T.cord + 1 + T.length}`}
+                      stroke={C.tasselLight}
+                      strokeWidth={1}
+                      opacity={0.7}
+                    />
+                  ))}
+                </g>
+              </g>
+            </>
+          ) : null}
           {/* Braços do lado visível (sobre a face lateral) */}
           {showLeft ? armL : null}
           {showRight ? armR : null}

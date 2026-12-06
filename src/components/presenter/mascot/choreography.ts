@@ -50,7 +50,13 @@ export type Placement = {
 
 type Key<T> = { frame: number; value: T };
 
-type Accent = { frame: number; strength: number; arm: -1 | 1; amp: number; kind: number };
+type Accent = {
+  frame: number;
+  strength: number;
+  arm: -1 | 1;
+  amp: number;
+  kind: number;
+};
 
 export type Choreography = {
   fps: number;
@@ -200,8 +206,7 @@ export const buildChoreography = (
     const bright = envelope.bright.map((v) => v / 100);
     speech = { level, bright };
     const sm = level.map(
-      (_, i) =>
-        ((level[i - 1] ?? 0) + 2 * level[i] + (level[i + 1] ?? 0)) / 4,
+      (_, i) => ((level[i - 1] ?? 0) + 2 * level[i] + (level[i + 1] ?? 0)) / 4,
     );
     let last = -100;
     let lastArm: -1 | 1 = 1;
@@ -225,7 +230,7 @@ export const buildChoreography = (
         frame: f - 2,
         strength: v,
         arm,
-        amp: 14 + 22 * random(`acc-amp-${n}`),
+        amp: 9 + 13 * random(`acc-amp-${n}`),
         kind: random(`acc-kind-${n}`),
       });
       last = f;
@@ -337,7 +342,7 @@ const bodyAt = (c: Choreography, f: number, place: Placement): Body => {
   pose.crouch += -0.012 * breath;
   pose.lift += 0.5 * breath;
   pose.roll += 1.5 * wobble(t * 1.05, 1);
-  pose.yaw += 3.2 * wobble(t * 0.62, 2);
+  pose.yaw += 2.4 * wobble(t * 0.62, 2);
   pose.lean += 1.8 * wobble(t * 0.8, 3);
   pose.pitch += 1.2 * wobble(t * 0.9, 9);
   const weight = wobble(t * 0.55, 4);
@@ -367,7 +372,15 @@ const bodyAt = (c: Choreography, f: number, place: Placement): Body => {
   pose.legL += delta.legL ?? 0;
   pose.legR += delta.legR ?? 0;
 
-  return { pose, delta, x, walking, walkPhase, poseIndex: i, poseProgress: progress };
+  return {
+    pose,
+    delta,
+    x,
+    walking,
+    walkPhase,
+    poseIndex: i,
+    poseProgress: progress,
+  };
 };
 
 /** Alvo do olhar em px (ou undefined para o público). */
@@ -386,8 +399,8 @@ const lookOffsets = (
   const dy = T.y - head.y;
   const len = Math.max(1, Math.hypot(dx, dy));
   return {
-    yaw: clamp(dx / 11, -22, 22),
-    pitch: clamp(dy / 55, -11, 6),
+    yaw: clamp(dx / 14, -12, 12),
+    pitch: clamp(dy / 60, -6, 4),
     gaze: { x: (6 * dx) / len, y: (4.5 * dy) / len },
   };
 };
@@ -482,11 +495,31 @@ export const evaluateRig = (
 
   // Braços: pose + movimento próprio + gestos da fala.
   const d = body.delta;
-  let armL = addArm(pose.armL, (d.lS ?? 0) + 0, (d.lE ?? 0) + (d.sE ?? 0), d.lW ?? 0);
-  let armR = addArm(pose.armR, (d.rS ?? 0) + 0, (d.rE ?? 0) + (d.sE ?? 0), d.rW ?? 0);
+  let armL = addArm(
+    pose.armL,
+    (d.lS ?? 0) + 0,
+    (d.lE ?? 0) + (d.sE ?? 0),
+    d.lW ?? 0,
+  );
+  let armR = addArm(
+    pose.armR,
+    (d.rS ?? 0) + 0,
+    (d.rE ?? 0) + (d.sE ?? 0),
+    d.rW ?? 0,
+  );
   const t = f / fps;
-  armL = addArm(armL, 2.5 * wobble(t * 1.3, 5), 4 * wobble(t * 1.5, 7), 5 * wobble(t * 1.1, 11));
-  armR = addArm(armR, 2.5 * wobble(t * 1.2, 6), 4 * wobble(t * 1.4, 8), 5 * wobble(t * 1.2, 12));
+  armL = addArm(
+    armL,
+    2.5 * wobble(t * 1.3, 5),
+    4 * wobble(t * 1.5, 7),
+    5 * wobble(t * 1.1, 11),
+  );
+  armR = addArm(
+    armR,
+    2.5 * wobble(t * 1.2, 6),
+    4 * wobble(t * 1.4, 8),
+    5 * wobble(t * 1.2, 12),
+  );
 
   const pi = body.poseIndex;
   const curPose = c.poses[pi].value;
@@ -502,7 +535,8 @@ export const evaluateRig = (
     const p = accentPulse(a, f) * tw;
     if (a.strength > 0.72) browFlash = Math.max(browFlash, accentPulse(a, f));
     if (a.kind < 0.5) {
-      if (a.arm === -1) armL = addArm(armL, a.amp * 0.3 * p, a.amp * p, a.amp * 0.5 * p);
+      if (a.arm === -1)
+        armL = addArm(armL, a.amp * 0.3 * p, a.amp * p, a.amp * 0.5 * p);
       else armR = addArm(armR, a.amp * 0.3 * p, a.amp * p, a.amp * 0.5 * p);
     } else if (a.kind < 0.8) {
       armL = addArm(armL, a.amp * 0.55 * p, a.amp * 0.3 * p, 0);
@@ -529,21 +563,33 @@ export const evaluateRig = (
     const T = lookTarget(lookKey, place);
     const shoulderY =
       place.groundY - (rig.leg.height + rig.arm.shoulderY + pose.lift) * s;
-    const side: -1 | 1 = T && T.x < body.x - 30 ? -1 : 1;
+    // Aponta com o braço do lado do alvo (em relação ao centro do corpo).
+    const side: -1 | 1 = T && T.x < body.x ? -1 : 1;
     let aim: ArmPose;
     if (!T) {
-      aim = { s: 62, e: 78, w: -10, open: 0, point: 1, fist: 0 };
-      if (side === 1) handScaleR = lerp(1, 1.3, aimW);
-      else handScaleL = lerp(1, 1.3, aimW);
+      aim = { s: 55, e: 60, w: -10, open: 0, point: 1, fist: 0 };
+      if (side === 1) handScaleR = lerp(1, 1.12, aimW);
+      else handScaleL = lerp(1, 1.12, aimW);
     } else {
       const S = { x: body.x + side * (rig.body.width / 2) * s, y: shoulderY };
       const dx = T.x - S.x;
       const dy = T.y - S.y;
-      const a = (Math.atan2(side * dx, dy) * 180) / Math.PI;
-      aim = { s: a - 8, e: 12, w: 4, open: 0, point: 1, fist: 0 };
+      // 0 = baixo, 90 = para fora, 180 = cima; acima e "para dentro" vira >180.
+      let a = (Math.atan2(side * dx, dy) * 180) / Math.PI;
+      if (a < -90) a += 360;
+      // Ombro mira o alvo; cotovelo levemente dobrado (gesto contido).
+      aim = {
+        s: clamp(a - 6, 20, 160),
+        e: 14,
+        w: 4,
+        open: 0,
+        point: 1,
+        fist: 0,
+      };
     }
     // pequena "estocada" ao apontar
-    const jab = 10 * pulse(f - c.poses[pi].frame, 5, 10) * (curPose === "point" ? 1 : 0);
+    const jab =
+      7 * pulse(f - c.poses[pi].frame, 5, 10) * (curPose === "point" ? 1 : 0);
     aim = { ...aim, e: aim.e - jab };
     const mix = (p: ArmPose): ArmPose => ({
       s: lerp(p.s, aim.s, aimW),
@@ -581,44 +627,29 @@ export const evaluateRig = (
     const b = bodyAt(c, k, place);
     const h = rig.body.height + rig.leg.height;
     return (
-      b.x +
-      (b.pose.lean + Math.sin((b.pose.roll * Math.PI) / 180) * h) * s
+      b.x + (b.pose.lean + Math.sin((b.pose.roll * Math.PI) / 180) * h) * s
     );
   };
-  const topY = (k: number) => bodyAt(c, k, place).pose.lift * s;
   const xs: number[] = [];
-  const ys: number[] = [];
   for (let k = f - HISTORY - 1; k <= f + 1; k++) {
     xs.push(topX(Math.max(0, k)));
-    ys.push(topY(Math.max(0, k)));
   }
-  const acc = (arr: number[], k: number) => arr[k + 1] - 2 * arr[k] + arr[k - 1];
+  const acc = (arr: number[], k: number) =>
+    arr[k + 1] - 2 * arr[k] + arr[k - 1];
   const tasselRad = oscillator(
     HISTORY,
     (k) => (-acc(xs, k + 1) / 38) * 1.5,
     (Math.PI * 2 * 1.25) / fps,
     0.11,
   );
-  const capTilt = oscillator(
-    HISTORY,
-    (k) => (-acc(xs, k + 1) / 90) * 1.0,
-    (Math.PI * 2 * 2.1) / fps,
-    0.22,
-  );
-  const capLift = oscillator(
-    HISTORY,
-    (k) => acc(ys, k + 1) * 0.35,
-    (Math.PI * 2 * 2.4) / fps,
-    0.25,
-  );
-
   // Símbolo acima da cabeça.
   let symbol: RigState["symbol"];
   if (c.symbols.length) {
     const si = indexAt(c.symbols, f);
     const sk = c.symbols[si];
     const st = (f - sk.frame) / fps;
-    if (sk.frame <= f && st < M.symbolSeconds) symbol = { kind: sk.value, t: st };
+    if (sk.frame <= f && st < M.symbolSeconds)
+      symbol = { kind: sk.value, t: st };
   }
 
   return {
@@ -632,9 +663,11 @@ export const evaluateRig = (
     chevron: face.chevron,
     mouth,
     gaze,
-    tassel: clamp((tasselRad * 180) / Math.PI, -42, 42),
-    capTilt: clamp((capTilt * 180) / Math.PI, -8, 8),
-    capLift: clamp(capLift, -10, 10),
+    // Borla: balanço secundário sutil, sem atravessar o corpo.
+    tassel: clamp((tasselRad * 180) / Math.PI, -22, 22),
+    // Capelo preso rigidamente à cabeça (sem deslocamento próprio).
+    capTilt: 0,
+    capLift: 0,
     symbol,
   };
 };

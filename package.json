@@ -30,7 +30,8 @@
     "render:demo": "remotion render DemoVertical out/demo.mp4",
     "still:demo": "remotion still DemoVertical out/demo.png --frame=100",
     "upgrade": "remotion upgrade",
-    "produce": "node scripts/produce.mjs"
+    "produce": "node scripts/produce.mjs",
+    "patch-mascot": "node scripts/patch-mascot.mjs"
   },
   "allowScripts": {
     "esbuild": false

@@ -94,6 +94,13 @@ o vídeo terminasse antes da narração. Todos os tempos (`at`) são segundos da
   e informe `"lipSync": "productions/<slug>/narracao.envelope.json"`.
 - Efeitos sonoros dos cortes e cartões são gerados automaticamente
   (`src/config/sound.ts`); sons quase simultâneos são agrupados.
+- **Corrigir só o mascote** de um vídeo já renderizado (sem refazer o vídeo):
+  ajuste o rig e rode `npm run patch-mascot -- <slug> out/<slug>/<video>.mp4`.
+  O script renderiza apenas a faixa inferior (composição `patch-<slug>`, a partir de
+  `LAYOUT.mascotStage.patchTop`) e a sobrepõe ao vídeo original, copiando o áudio.
+  Só use se nada além do mascote mudou desde o render original.
+- **Revisar o rig:** `npx remotion still MascotPoseSheet out/poses.png --frame=45`
+  mostra todas as poses e expressões (braços, capelo e rosto) lado a lado.
 - Exemplos: `productions/fortnite-capitulo-7-capitao-x/production.json` e
   `productions/zzz-polemica-evento-3-4/production.json` (rig completo, lip-sync).
 

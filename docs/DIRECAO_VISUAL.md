@@ -84,6 +84,14 @@ mascote cúbico laranja com capelo preto, em `public/mascote/lpv-mascote.png`
   lip-sync, bochechas, olhos `><` da arte original), braços com ombro/cotovelo/mão,
   pernas e pés, capelo 3D e borla com movimento secundário. Cores em
   `THEME.colors.mascot`, medidas em `BRAND.rig`, tempos em `THEME.motion.mascot`.
+- **Regras do modelo (não quebrar a identidade):** braços curtos e grossos presos
+  na lateral do cubo, abaixo dos olhos, girando a partir do ombro; uma trava
+  geométrica impede braço ou mão de entrar na zona do rosto (`BRAND.rig.faceZone`).
+  O capelo é rígido na cabeça (mesma transformação 3D); só a borla balança, de
+  leve. Giro, inclinação e rolagem da cabeça são limitados
+  (`BRAND.rig.camera.*Range`) para a aba nunca cobrir os olhos e o cubo não
+  deformar. Símbolos (!, ?, raiva) ficam acima do capelo, nunca sobre o rosto.
+  Gesto simples e bonito vale mais que gesto exagerado.
 - **Nunca parado:** respiração, peso, micro‑inclinações, piscadas e sacadas sempre
   ativas; os picos da narração geram gestos de fala, acenos e sobrancelhas.
 - **Direção por cues** (`pose`, `face`, `look`, `move`, `symbol`): aponta para a

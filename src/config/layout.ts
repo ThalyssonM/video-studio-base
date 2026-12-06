@@ -82,10 +82,15 @@ export const LAYOUT = {
   mascotStage: {
     groundY: 1812,
     centerX: VIDEO.width / 2,
+    /**
+     * Topo da faixa do remendo do mascote (scripts/patch-mascot.mjs): acima do
+     * ponto mais alto do mascote (capelo, braços erguidos e símbolos).
+     */
+    patchTop: 1250,
     scale: 2.25,
     moveOffset: 235,
-    /** Símbolos (!, ?) aparecem acima e à direita da cabeça. */
-    symbolOffset: { x: 70, y: -205 },
+    /** Símbolos (!, ?, raiva) aparecem acima do capelo, nunca sobre o rosto. */
+    symbolOffset: { x: 120, y: -365 },
     targets: {
       window: { x: contentCenterX, y: 828 },
       cards: { x: contentCenterX, y: 1238 },

@@ -82,7 +82,8 @@ const arm = (
   hand: Partial<Pick<ArmPose, "open" | "point" | "fist">> = {},
 ): ArmPose => ({ s, e, w, open: 0, point: 0, fist: 0, ...hand });
 
-const REST = arm(13, 7);
+/** Braços relaxados junto ao corpo (como na arte original). */
+const REST = arm(10, 6);
 
 const base: RigPose = {
   yaw: 0,
@@ -102,95 +103,103 @@ const base: RigPose = {
 
 const pose = (p: Partial<RigPose>): RigPose => ({ ...base, ...p });
 
+/**
+ * Poses pensadas para braços curtos presos na lateral: as mãos trabalham
+ * ao lado do rosto ou na altura da barriga, nunca sobre olhos e boca
+ * (MascotRig ainda garante isso geometricamente).
+ */
 export const POSES: Record<MascotPose, RigPose> = {
   idle: pose({}),
   talk: pose({
-    armL: arm(28, 44, 14, { open: 0.7 }),
-    armR: arm(18, -92, 8, { open: 0.5 }),
+    armL: arm(30, 28, 10, { open: 0.7 }),
+    armR: arm(20, -30, 6, { open: 0.5 }),
   }),
   wave: pose({
-    roll: -4,
-    armL: arm(16, 12),
-    armR: arm(148, 20, 0, { open: 1 }),
+    roll: -3,
+    armL: arm(12, 8),
+    armR: arm(140, 22, 0, { open: 1 }),
   }),
   point: pose({
-    armL: arm(16, -48, 0, { open: 0.3 }),
-    armR: arm(16, -48, 0, { open: 0.3 }),
+    armL: arm(14, -20, 0, { open: 0.3 }),
+    armR: arm(14, -20, 0, { open: 0.3 }),
   }),
   present: pose({
-    pitch: -3,
-    armL: arm(58, 30, 22, { open: 1 }),
-    armR: arm(58, 30, 22, { open: 1 }),
+    pitch: -2,
+    armL: arm(55, 25, 18, { open: 1 }),
+    armR: arm(55, 25, 18, { open: 1 }),
   }),
   count: pose({
-    pitch: 3,
-    armL: arm(22, -72, 0, { open: 0.5 }),
-    armR: arm(50, 102, -6, { point: 1 }),
+    pitch: 2,
+    armL: arm(20, -45, 0, { open: 0.5 }),
+    armR: arm(42, 82, -6, { point: 1 }),
   }),
   "finger-up": pose({
-    pitch: 5,
+    pitch: 3,
     lean: -2,
-    armL: arm(14, -46, 0, { open: 0.3 }),
-    armR: arm(34, 128, 0, { point: 1 }),
+    armL: arm(12, -30, 0, { open: 0.3 }),
+    armR: arm(32, 112, 0, { point: 1 }),
   }),
   "hands-hips": pose({
-    crouch: 0.06,
+    crouch: 0.04,
     stance: 4,
-    pitch: -3,
-    armL: arm(46, -122, -24, { fist: 1 }),
-    armR: arm(46, -122, -24, { fist: 1 }),
+    pitch: -2,
+    armL: arm(42, -105, -20, { fist: 1 }),
+    armR: arm(42, -105, -20, { fist: 1 }),
   }),
   "arms-crossed": pose({
-    pitch: -4,
-    roll: 3,
-    armL: arm(12, -112, 0, { fist: 0.8 }),
-    armR: arm(12, -106, 0, { fist: 0.8 }),
+    pitch: -3,
+    roll: 2,
+    armL: arm(-18, -32, 0, { fist: 0.8 }),
+    armR: arm(-14, -38, 0, { fist: 0.8 }),
   }),
   facepalm: pose({
-    pitch: 10,
-    roll: -7,
-    crouch: 0.05,
-    armL: arm(12, 8),
-    armR: arm(8, -168, -10, { open: 1 }),
+    pitch: 6,
+    roll: -5,
+    crouch: 0.04,
+    armL: arm(10, 6),
+    // mão na quina da testa (fora da zona do rosto)
+    armR: arm(158, 36, 0, { open: 1 }),
   }),
   shrug: pose({
-    lift: 3,
-    roll: 5,
-    armL: arm(30, 74, 32, { open: 1 }),
-    armR: arm(30, 74, 32, { open: 1 }),
+    lift: 2,
+    roll: 4,
+    armL: arm(32, 66, 28, { open: 1 }),
+    armR: arm(32, 66, 28, { open: 1 }),
   }),
   "calm-down": pose({
     pitch: 2,
-    armL: arm(34, 52, -42, { open: 1 }),
-    armR: arm(34, 52, -42, { open: 1 }),
+    armL: arm(34, 46, -38, { open: 1 }),
+    armR: arm(34, 46, -38, { open: 1 }),
   }),
   think: pose({
-    roll: 7,
-    pitch: -6,
-    armL: arm(18, -96, 0, { open: 0.3 }),
-    armR: arm(6, -160, 26, { fist: 0.6 }),
+    roll: 5,
+    pitch: -4,
+    armL: arm(-12, -40, 0, { open: 0.3 }),
+    // mão no canto do queixo
+    armR: arm(16, -78, 20, { fist: 0.6 }),
   }),
   cheer: pose({
-    armL: arm(164, 6, 0, { fist: 1 }),
-    armR: arm(164, 6, 0, { fist: 1 }),
+    armL: arm(158, 8, 0, { fist: 1 }),
+    armR: arm(158, 8, 0, { fist: 1 }),
   }),
   gasp: pose({
     lift: 2,
-    armL: arm(24, -150, 0, { open: 1 }),
-    armR: arm(24, -150, 0, { open: 1 }),
+    // mãos sobem ao lado das bochechas
+    armL: arm(48, -100, 0, { open: 1 }),
+    armR: arm(48, -100, 0, { open: 1 }),
   }),
   stomp: pose({
-    crouch: 0.04,
-    armL: arm(46, -122, -24, { fist: 1 }),
-    armR: arm(46, -122, -24, { fist: 1 }),
+    crouch: 0.03,
+    armL: arm(42, -105, -20, { fist: 1 }),
+    armR: arm(42, -105, -20, { fist: 1 }),
   }),
   "shake-no": pose({
-    armL: arm(18, -40, 0, { open: 0.4 }),
-    armR: arm(18, -40, 0, { open: 0.4 }),
+    armL: arm(16, -24, 0, { open: 0.4 }),
+    armR: arm(16, -24, 0, { open: 0.4 }),
   }),
   nod: pose({
-    armL: arm(28, 44, 14, { open: 0.7 }),
-    armR: arm(18, -92, 8, { open: 0.5 }),
+    armL: arm(30, 28, 10, { open: 0.7 }),
+    armR: arm(20, -30, 6, { open: 0.5 }),
   }),
 };
 
@@ -218,17 +227,17 @@ export const poseDynamics = (p: MascotPose, t: number): PoseDelta => {
   switch (p) {
     case "wave":
       return {
-        rE: 24 * Math.sin(t * tau * 2.4),
+        rE: 18 * Math.sin(t * tau * 2.4),
         rW: 16 * Math.sin(t * tau * 2.4 + 0.8),
         roll: 2 * Math.sin(t * tau * 1.2),
       };
     case "cheer": {
       const b = Math.abs(Math.sin(t * tau * 1.6));
       return {
-        lift: 7 * b * Math.exp(-t * 0.5),
+        lift: 5 * b * Math.exp(-t * 0.5),
         crouch: 0.05 * (1 - b),
-        lS: 10 * Math.sin(t * tau * 1.6),
-        rS: 10 * Math.sin(t * tau * 1.6 + Math.PI),
+        lS: 7 * Math.sin(t * tau * 1.6),
+        rS: 7 * Math.sin(t * tau * 1.6 + Math.PI),
       };
     }
     case "count":
@@ -242,7 +251,10 @@ export const poseDynamics = (p: MascotPose, t: number): PoseDelta => {
         rS: 6 * pulse(f, 5, 14),
       };
     case "calm-down":
-      return { sE: 8 * Math.sin(t * tau * 1.8), pitch: 2 * Math.sin(t * tau * 1.8) };
+      return {
+        sE: 8 * Math.sin(t * tau * 1.8),
+        pitch: 2 * Math.sin(t * tau * 1.8),
+      };
     case "gasp":
       return {
         lift: 6 * pulse(f, 4, 10),
@@ -252,19 +264,24 @@ export const poseDynamics = (p: MascotPose, t: number): PoseDelta => {
       const a = pulse(f, 4, 6);
       const b = pulse(f - 12, 4, 6);
       return {
-        legL: 9 * a,
-        legR: 9 * b,
+        legL: 7 * a,
+        legR: 7 * b,
         lift: 2 * (a + b),
         roll: 3 * (a - b),
         crouch: 0.06 * (pulse(f - 9, 2, 6) + pulse(f - 21, 2, 6)),
       };
     }
     case "shake-no":
-      return { yaw: 15 * Math.sin(t * tau * 2.5) * Math.exp(-t * 1.1) };
+      return { yaw: 10 * Math.sin(t * tau * 2.5) * Math.exp(-t * 1.1) };
     case "nod":
-      return { pitch: 8 * Math.abs(Math.sin(t * tau * 1.9)) * Math.exp(-t * 0.9) };
+      return {
+        pitch: 5 * Math.abs(Math.sin(t * tau * 1.9)) * Math.exp(-t * 0.9),
+      };
     case "facepalm":
-      return { pitch: 3 * Math.sin(t * tau * 0.6), roll: -1.5 * Math.sin(t * tau * 0.6) };
+      return {
+        pitch: 3 * Math.sin(t * tau * 0.6),
+        roll: -1.5 * Math.sin(t * tau * 0.6),
+      };
     case "think":
       return { rW: 6 * Math.sin(t * tau * 0.5) };
     case "point":
@@ -405,7 +422,12 @@ export const FACES: Record<MascotFace, FaceState> = {
 /** Tradução das reações legadas (Fortnite, explainer) para o rig. */
 export const REACTIONS: Record<
   MascotReaction,
-  { pose: MascotPose; face: MascotFace; look?: MascotLook; symbol?: MascotSymbol }
+  {
+    pose: MascotPose;
+    face: MascotFace;
+    look?: MascotLook;
+    symbol?: MascotSymbol;
+  }
 > = {
   idle: { pose: "talk", face: "neutral" },
   wave: { pose: "wave", face: "happy", look: "viewer" },

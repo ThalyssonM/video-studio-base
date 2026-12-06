@@ -41,8 +41,14 @@ const roundedPath = (pts: Vec2[], radius: number) => {
     const ln = Math.hypot(next.x - p.x, next.y - p.y) || 1;
     const r1 = Math.min(radius, lp / 2);
     const r2 = Math.min(radius, ln / 2);
-    const a = { x: p.x + ((prev.x - p.x) / lp) * r1, y: p.y + ((prev.y - p.y) / lp) * r1 };
-    const b = { x: p.x + ((next.x - p.x) / ln) * r2, y: p.y + ((next.y - p.y) / ln) * r2 };
+    const a = {
+      x: p.x + ((prev.x - p.x) / lp) * r1,
+      y: p.y + ((prev.y - p.y) / lp) * r1,
+    };
+    const b = {
+      x: p.x + ((next.x - p.x) / ln) * r2,
+      y: p.y + ((next.y - p.y) / ln) * r2,
+    };
     parts.push(
       `${i === 0 ? "M" : "L"}${a.x.toFixed(2)} ${a.y.toFixed(2)} Q${p.x.toFixed(2)} ${p.y.toFixed(2)} ${b.x.toFixed(2)} ${b.y.toFixed(2)}`,
     );
@@ -52,83 +58,224 @@ const roundedPath = (pts: Vec2[], radius: number) => {
 
 const fmt = (n: number) => n.toFixed(2);
 
-type Ids = { front: string; side: string; ao: string; shadow: string; clipFront: string; clipMouth: string };
+type Ids = {
+  front: string;
+  side: string;
+  ao: string;
+  shadow: string;
+  clipFront: string;
+  clipMouth: string;
+};
 
-/** Um braço: ombro → cotovelo → mão, com volume (sombra, base e brilho). */
-const Arm: React.FC<{ shoulder: Vec2; arm: ArmState; side: -1 | 1 }> = ({
-  shoulder,
-  arm,
-  side,
-}) => {
+/** Distância de um ponto a um polígono convexo (0 se estiver dentro). */
+const distToPoly = (poly: Vec2[], q: Vec2) => {
+  let inside = true;
+  let best = Infinity;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i];
+    const b = poly[(i + 1) % poly.length];
+    const cross = (b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x);
+    if (cross < 0) inside = false;
+    const lx = b.x - a.x;
+    const ly = b.y - a.y;
+    const t = clamp(
+      ((q.x - a.x) * lx + (q.y - a.y) * ly) / (lx * lx + ly * ly || 1),
+    );
+    best = Math.min(best, Math.hypot(a.x + lx * t - q.x, a.y + ly * t - q.y));
+  }
+  return inside ? 0 : best;
+};
+
+/** Garante sentido horário (para o teste de "dentro" de distToPoly). */
+const clockwise = (poly: Vec2[]) => {
+  let area = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i];
+    const b = poly[(i + 1) % poly.length];
+    area += a.x * b.y - b.x * a.y;
+  }
+  return area >= 0 ? poly : [...poly].reverse();
+};
+
+type ArmGeo = {
+  elbow: Vec2;
+  wrist: Vec2;
+  hand: Vec2;
+  dir: Vec2;
+  s: number;
+  a2: number;
+  w: number;
+};
+
+const armGeometry = (
+  shoulder: Vec2,
+  s: number,
+  a2: number,
+  w: number,
+  side: -1 | 1,
+  handLen: number,
+): ArmGeo => {
+  const d1 = armDir(s, side);
+  const elbow = {
+    x: shoulder.x + d1.x * R.arm.upper,
+    y: shoulder.y + d1.y * R.arm.upper,
+  };
+  const d2 = armDir(a2, side);
+  const wrist = {
+    x: elbow.x + d2.x * R.arm.fore,
+    y: elbow.y + d2.y * R.arm.fore,
+  };
+  const dir = armDir(a2 + w, side);
+  const hand = {
+    x: wrist.x + dir.x * handLen * 0.3,
+    y: wrist.y + dir.y * handLen * 0.3,
+  };
+  return { elbow, wrist, hand, dir, s, a2, w };
+};
+
+/**
+ * Resolve o braço respeitando o corpo: o ombro gira só para fora/baixo/cima
+ * e, se o antebraço ou a mão invadirem a zona do rosto, o braço é girado
+ * para fora até ficar livre (nunca atravessa olhos, sobrancelhas ou boca).
+ */
+const solveArm = (
+  shoulder: Vec2,
+  arm: ArmState,
+  side: -1 | 1,
+  zone: Vec2[],
+  handLen: number,
+): ArmGeo => {
+  const half = R.arm.thickness / 2;
+  let s = clamp(arm.s, -35, 168);
+  let a2 = clamp(s + arm.e, -120, 200);
+  let w = clamp(arm.w, -45, 45);
+  const hits = (g: ArmGeo) => {
+    const samples: [Vec2, number][] = [
+      [g.elbow, half],
+      [
+        { x: (g.elbow.x + g.wrist.x) / 2, y: (g.elbow.y + g.wrist.y) / 2 },
+        half,
+      ],
+      [g.wrist, half],
+      [g.hand, handLen * 0.62],
+      [
+        { x: (shoulder.x + g.elbow.x) / 2, y: (shoulder.y + g.elbow.y) / 2 },
+        half * 0.8,
+      ],
+    ];
+    return samples.some(([q, r]) => distToPoly(zone, q) < r);
+  };
+  let g = armGeometry(shoulder, s, a2, w, side, handLen);
+  for (let k = 0; k < 40 && hits(g); k++) {
+    // primeiro abre o antebraço em direção a "para fora" (90°); depois o ombro
+    if (Math.abs(90 - a2) > 6) a2 += Math.sign(90 - a2) * 6;
+    else s += Math.sign(90 - s) * 6;
+    w *= 0.85;
+    g = armGeometry(shoulder, s, a2, w, side, handLen);
+  }
+  return g;
+};
+
+/**
+ * Braço curto e arredondado (remo da arte original): ombro preso na lateral,
+ * cotovelo suave e mão-luva na ponta. Volume com sombra, base e brilho.
+ */
+const Arm: React.FC<{
+  shoulder: Vec2;
+  arm: ArmState;
+  side: -1 | 1;
+  zone: Vec2[];
+}> = ({ shoulder, arm, side, zone }) => {
   const t = R.arm.thickness;
-  const d1 = armDir(arm.s, side);
-  const elbow = { x: shoulder.x + d1.x * R.arm.upper, y: shoulder.y + d1.y * R.arm.upper };
-  const d2 = armDir(arm.s + arm.e, side);
-  const wrist = { x: elbow.x + d2.x * R.arm.fore, y: elbow.y + d2.y * R.arm.fore };
-  const handAngle = arm.s + arm.e + arm.w;
-  const d3 = armDir(handAngle, side);
   const hs = arm.handScale;
   const fist = clamp(arm.fist);
   const open = clamp(arm.open);
   const point = clamp(arm.point);
-  const handLen = R.arm.hand * hs * (1 + 0.12 * open - 0.18 * fist);
-  const handW = R.arm.hand * hs * (0.92 + 0.12 * open - 0.05 * fist);
-  const hc = { x: wrist.x + d3.x * handLen * 0.55, y: wrist.y + d3.y * handLen * 0.55 };
-  const rot = (Math.atan2(d3.y, d3.x) * 180) / Math.PI;
-  const line = `M${fmt(shoulder.x)} ${fmt(shoulder.y)} L${fmt(elbow.x)} ${fmt(elbow.y)} L${fmt(wrist.x)} ${fmt(wrist.y)}`;
-  // dedo indicador (apontar) e polegar (mão aberta) saem da luva
-  const tip = { x: hc.x + d3.x * (handLen * 0.55 + 9 * point * hs), y: hc.y + d3.y * (handLen * 0.55 + 9 * point * hs) };
-  const thumbSide = -side; // polegar para o lado de dentro
-  const perp = { x: -d3.y * thumbSide, y: d3.x * thumbSide };
+  const handLen = R.arm.hand * hs * (1 + 0.1 * open - 0.12 * fist);
+  const handW = R.arm.hand * hs * (0.95 + 0.08 * open);
+  const g = solveArm(shoulder, arm, side, zone, handLen);
+  const { elbow, wrist, hand, dir } = g;
+  const rot = (Math.atan2(dir.y, dir.x) * 180) / Math.PI;
+  const line = `M${fmt(shoulder.x)} ${fmt(shoulder.y)} Q${fmt(elbow.x)} ${fmt(elbow.y)} ${fmt(wrist.x)} ${fmt(wrist.y)}`;
+  const tip = {
+    x: hand.x + dir.x * (handLen * 0.55 + 6 * point * hs),
+    y: hand.y + dir.y * (handLen * 0.55 + 6 * point * hs),
+  };
+  const perp = { x: -dir.y * -side, y: dir.x * -side };
   const thumb = {
-    x: hc.x + perp.x * handW * 0.62 - d3.x * handLen * 0.05,
-    y: hc.y + perp.y * handW * 0.62 - d3.y * handLen * 0.05,
+    x: hand.x + perp.x * handW * 0.5,
+    y: hand.y + perp.y * handW * 0.5,
   };
   return (
     <g>
-      <path d={line} stroke={C.limbShade} strokeWidth={t} strokeLinecap="round" strokeLinejoin="round" fill="none" />
       <path
         d={line}
-        transform={`translate(${-t * 0.09} ${-t * 0.11})`}
-        stroke={C.limb}
-        strokeWidth={t * 0.72}
+        stroke={C.limbShade}
+        strokeWidth={t}
         strokeLinecap="round"
-        strokeLinejoin="round"
         fill="none"
       />
       <path
         d={line}
-        transform={`translate(${-t * 0.18} ${-t * 0.22})`}
-        stroke={C.limbLight}
-        strokeWidth={t * 0.24}
+        transform={`translate(${-t * 0.07} ${-t * 0.09})`}
+        stroke={C.limb}
+        strokeWidth={t * 0.76}
         strokeLinecap="round"
-        strokeLinejoin="round"
         fill="none"
-        opacity={0.55}
+      />
+      <path
+        d={line}
+        transform={`translate(${-t * 0.16} ${-t * 0.2})`}
+        stroke={C.limbLight}
+        strokeWidth={t * 0.22}
+        strokeLinecap="round"
+        fill="none"
+        opacity={0.45}
       />
       {point > 0.02 ? (
         <path
-          d={`M${fmt(hc.x)} ${fmt(hc.y)} L${fmt(tip.x)} ${fmt(tip.y)}`}
+          d={`M${fmt(hand.x)} ${fmt(hand.y)} L${fmt(tip.x)} ${fmt(tip.y)}`}
           stroke={C.limbShade}
-          strokeWidth={7.5 * hs}
+          strokeWidth={8 * hs}
           strokeLinecap="round"
           opacity={clamp(point * 1.5)}
         />
       ) : null}
-      <g transform={`translate(${fmt(hc.x)} ${fmt(hc.y)}) rotate(${fmt(rot)})`}>
-        <ellipse rx={handLen * 0.62} ry={handW * 0.62} fill={C.limbShade} />
-        <ellipse cx={-1} cy={-1.2} rx={handLen * 0.5} ry={handW * 0.48} fill={C.limb} />
-        <ellipse cx={-2} cy={-2.4} rx={handLen * 0.22} ry={handW * 0.16} fill={C.limbLight} opacity={0.5} />
+      <g
+        transform={`translate(${fmt(hand.x)} ${fmt(hand.y)}) rotate(${fmt(rot)})`}
+      >
+        <ellipse rx={handLen * 0.6} ry={handW * 0.6} fill={C.limbShade} />
+        <ellipse
+          cx={-1}
+          cy={-1.2}
+          rx={handLen * 0.48}
+          ry={handW * 0.47}
+          fill={C.limb}
+        />
+        <ellipse
+          cx={-2}
+          cy={-2.6}
+          rx={handLen * 0.2}
+          ry={handW * 0.15}
+          fill={C.limbLight}
+          opacity={0.5}
+        />
       </g>
       {point > 0.02 ? (
-        <circle cx={tip.x} cy={tip.y} r={3.2 * hs} fill={C.limb} opacity={clamp(point * 1.5)} />
+        <circle
+          cx={tip.x}
+          cy={tip.y}
+          r={3.4 * hs}
+          fill={C.limb}
+          opacity={clamp(point * 1.5)}
+        />
       ) : null}
       {open > 0.05 && point < 0.5 ? (
         <ellipse
           cx={thumb.x}
           cy={thumb.y}
-          rx={4.6 * hs}
-          ry={3.4 * hs}
+          rx={4.8 * hs}
+          ry={3.6 * hs}
           transform={`rotate(${fmt(rot)} ${fmt(thumb.x)} ${fmt(thumb.y)})`}
           fill={C.limb}
           stroke={C.limbShade}
@@ -177,18 +324,20 @@ const Eye: React.FC<{
   return (
     <g>
       <path d={pathFrom(poly)} fill={C.feature} />
-      {shineVisible ? <circle cx={shine.x} cy={shine.y} r={1.7 * size} fill={C.eyeShine} /> : null}
+      {shineVisible ? (
+        <circle cx={shine.x} cy={shine.y} r={1.7 * size} fill={C.eyeShine} />
+      ) : null}
     </g>
   );
 };
 
 /** Olho >< da arte original (expressões felizes). */
-const Chevron: React.FC<{ cx: number; cy: number; inner: 1 | -1; amount: number }> = ({
-  cx,
-  cy,
-  inner,
-  amount,
-}) => {
+const Chevron: React.FC<{
+  cx: number;
+  cy: number;
+  inner: 1 | -1;
+  amount: number;
+}> = ({ cx, cy, inner, amount }) => {
   const w = 5.5;
   const h = 6.4 * clamp(amount);
   return (
@@ -216,7 +365,13 @@ const Face: React.FC<{ state: RigState; ids: Ids }> = ({ state, ids }) => {
     const cy = eyeY + g.y;
     const open = sideSign === -1 ? f.eyeOpenL : f.eyeOpenR;
     return chev >= 0.5 ? (
-      <Chevron key={sideSign} cx={cx} cy={cy} inner={inner} amount={factor * blinkMul} />
+      <Chevron
+        key={sideSign}
+        cx={cx}
+        cy={cy}
+        inner={inner}
+        amount={factor * blinkMul}
+      />
     ) : (
       <Eye
         key={sideSign}
@@ -287,7 +442,13 @@ const Face: React.FC<{ state: RigState; ids: Ids }> = ({ state, ids }) => {
           fill={C.tongue}
           clipPath={`url(#${ids.clipMouth})`}
         />
-        <path d={d} fill="none" stroke={C.feature} strokeWidth={2.2} strokeLinejoin="round" />
+        <path
+          d={d}
+          fill="none"
+          stroke={C.feature}
+          strokeWidth={2.2}
+          strokeLinejoin="round"
+        />
       </g>
     );
   }
@@ -314,12 +475,21 @@ const Face: React.FC<{ state: RigState; ids: Ids }> = ({ state, ids }) => {
 };
 
 /** Símbolos rápidos acima da cabeça (!, ?, bronca, gota de suor). */
-const Symbol: React.FC<{ kind: string; t: number; x: number; y: number }> = ({ kind, t, x, y }) => {
+const Symbol: React.FC<{ kind: string; t: number; x: number; y: number }> = ({
+  kind,
+  t,
+  x,
+  y,
+}) => {
   const pop = clamp(t / 0.16);
-  const scale = pop < 1 ? 0.4 + 0.8 * pop : 1 + 0.06 * Math.sin(t * 9) * Math.exp(-t * 2);
+  const scale =
+    pop < 1 ? 0.4 + 0.8 * pop : 1 + 0.06 * Math.sin(t * 9) * Math.exp(-t * 2);
   const fade = clamp((THEME.motion.mascot.symbolSeconds - t) / 0.3);
   const float = -t * 10;
-  const common = { opacity: fade, transform: `translate(${fmt(x)} ${fmt(y + float)}) scale(${fmt(scale)})` };
+  const common = {
+    opacity: fade,
+    transform: `translate(${fmt(x)} ${fmt(y + float)}) scale(${fmt(scale)})`,
+  };
   if (kind === "!" || kind === "?") {
     return (
       <g {...common}>
@@ -345,14 +515,28 @@ const Symbol: React.FC<{ kind: string; t: number; x: number; y: number }> = ({ k
       `M${-r} ${-6} Q${-6} ${-6} ${-6} ${-r} M${r} ${-6} Q${6} ${-6} ${6} ${-r} M${-r} ${6} Q${-6} ${6} ${-6} ${r} M${r} ${6} Q${6} ${6} ${6} ${r}`;
     return (
       <g {...common}>
-        <path d={arc(20)} stroke={C.anger} strokeWidth={7} strokeLinecap="round" fill="none" />
+        <path
+          d={arc(20)}
+          stroke={C.anger}
+          strokeWidth={7}
+          strokeLinecap="round"
+          fill="none"
+        />
       </g>
     );
   }
   // gota de suor escorrendo
   return (
-    <g opacity={fade} transform={`translate(${fmt(x - 10)} ${fmt(y + 70 + t * 26)}) scale(${fmt(scale)})`}>
-      <path d="M0 -22 C 9 -8 14 0 14 7 A 14 14 0 0 1 -14 7 C -14 0 -9 -8 0 -22 Z" fill={C.sweat} stroke={THEME.colors.background} strokeWidth={3} />
+    <g
+      opacity={fade}
+      transform={`translate(${fmt(x + 45)} ${fmt(y + 150 + t * 26)}) scale(${fmt(scale)})`}
+    >
+      <path
+        d="M0 -22 C 9 -8 14 0 14 7 A 14 14 0 0 1 -14 7 C -14 0 -9 -8 0 -22 Z"
+        fill={C.sweat}
+        stroke={THEME.colors.background}
+        strokeWidth={3}
+      />
       <ellipse cx={-4} cy={4} rx={3} ry={5} fill={C.eyeShine} opacity={0.7} />
     </g>
   );
@@ -361,7 +545,7 @@ const Symbol: React.FC<{ kind: string; t: number; x: number; y: number }> = ({ k
 export const MascotRig: React.FC<{
   state: RigState;
   symbolOffset?: Vec2;
-}> = ({ state, symbolOffset = { x: 70, y: -205 } }) => {
+}> = ({ state, symbolOffset = { x: 120, y: -365 } }) => {
   const rawId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const ids: Ids = {
     front: `mf-${rawId}`,
@@ -376,15 +560,19 @@ export const MascotRig: React.FC<{
   const H = R.body.height;
   const D = R.body.depth;
   const rad = R.body.radius;
-  const yaw = R.camera.baseYaw + p.yaw;
-  const pitch = R.camera.pitch + p.pitch;
+  // Limites de giro/inclinação: o cubo não deforma e a aba nunca cobre o rosto.
+  const cam = R.camera;
+  const yaw = cam.baseYaw + clamp(p.yaw, cam.yawRange[0], cam.yawRange[1]);
+  const pitch =
+    cam.pitch + clamp(p.pitch, cam.pitchRange[0], cam.pitchRange[1]);
+  const roll = clamp(p.roll, cam.rollRange[0], cam.rollRange[1]);
   const P = (v: Vec3) => project(v, yaw, pitch);
 
   // Pulo: pés só saem do chão em pulos de verdade (não na respiração).
   const feetLift = Math.max(0, p.lift - 2.5);
   const hipY = -R.leg.height - p.lift;
-  const sx = 1 + clamp(p.crouch, -0.2, 0.3) * 0.5;
-  const sy = 1 - clamp(p.crouch, -0.2, 0.3);
+  const sx = 1 + clamp(p.crouch, -0.08, 0.1) * 0.5;
+  const sy = 1 - clamp(p.crouch, -0.08, 0.1);
 
   // Cubo: faces com tamanho cheio e cantos arredondados.
   const hx = W / 2;
@@ -451,25 +639,37 @@ export const MascotRig: React.FC<{
         P({ x: -cw, y: crownBase, z: -cd + zo }),
       ];
   const bh = cap.board / Math.SQRT2;
+  // Tábua levemente inclinada para trás (o topo aparece, como na arte original).
+  const tilt = cap.boardTilt * DEG;
+  const boardPoint = (x: number, y: number, z: number) =>
+    P({ x, y: y + z * Math.sin(tilt), z: zo + z * Math.cos(tilt) });
   const boardAt = (y: number) => [
-    P({ x: bh, y, z: zo }),
-    P({ x: 0, y, z: bh + zo }),
-    P({ x: -bh, y, z: zo }),
-    P({ x: 0, y, z: -bh + zo }),
+    boardPoint(bh, y, 0),
+    boardPoint(0, y, bh),
+    boardPoint(-bh, y, 0),
+    boardPoint(0, y, -bh),
   ];
   const boardTopY = crownTop + cap.boardThickness;
   const boardTop = boardAt(boardTopY);
   const boardBottom = boardAt(crownTop);
   const button = P({ x: 0, y: boardTopY, z: zo });
   const anchor = boardTop[0]; // canto direito: onde a borla pendura
-  const pivot = P({ x: 0, y: crownBase, z: zo });
-  const capTransform = `translate(0 ${fmt(-state.capLift)}) rotate(${fmt(state.capTilt)} ${fmt(pivot.x)} ${fmt(pivot.y)})`;
-  const tasselRot = state.tassel - p.roll - state.capTilt;
+  // Capelo rígido na cabeça: mesma transformação 3D do cubo (sem deslocamento próprio).
+  const tasselRot = state.tassel - roll;
   const T = R.tassel;
 
-  // Ombros (nas faces laterais).
-  const shoulderL = P({ x: -hx + 2, y: R.arm.shoulderY, z: 4 });
-  const shoulderR = P({ x: hx - 2, y: R.arm.shoulderY, z: 4 });
+  // Ombros: pivô fixo na face lateral, perto da aresta frontal.
+  const shoulderZ = hz - R.arm.shoulderInset;
+  const shoulderL = P({ x: -hx, y: R.arm.shoulderY, z: shoulderZ });
+  const shoulderR = P({ x: hx, y: R.arm.shoulderY, z: shoulderZ });
+  // Zona do rosto projetada (os braços nunca entram nela).
+  const fz = R.faceZone;
+  const faceZone = clockwise([
+    P({ x: -fz.halfWidth, y: H - fz.top, z: hz }),
+    P({ x: fz.halfWidth, y: H - fz.top, z: hz }),
+    P({ x: fz.halfWidth, y: H - fz.bottom, z: hz }),
+    P({ x: -fz.halfWidth, y: H - fz.bottom, z: hz }),
+  ]);
 
   // Pernas: quadris presos ao corpo, pés no chão (ou no ar no pulo).
   const legOffset = (R.leg.gap + R.leg.width) / 2 + p.stance / 2;
@@ -497,12 +697,24 @@ export const MascotRig: React.FC<{
       <g key={sideSign}>
         <path d={roundedPath(legQuad, 6)} fill={C.limbShade} />
         <path
-          d={roundedPath(legQuad.map((q, i) => ({ x: i === 1 || i === 2 ? q.x - w * 0.55 : q.x + 1, y: q.y })), 5)}
+          d={roundedPath(
+            legQuad.map((q, i) => ({
+              x: i === 1 || i === 2 ? q.x - w * 0.55 : q.x + 1,
+              y: q.y,
+            })),
+            5,
+          )}
           fill={C.limb}
         />
         <path d={roundedPath(footQuad, 5)} fill={C.limbShade} />
         <path
-          d={roundedPath(footQuad.map((q, i) => ({ x: i === 1 || i === 2 ? q.x - fw * 0.5 : q.x + 1, y: i < 2 ? q.y + 1 : q.y - 2.5 })), 4)}
+          d={roundedPath(
+            footQuad.map((q, i) => ({
+              x: i === 1 || i === 2 ? q.x - fw * 0.5 : q.x + 1,
+              y: i < 2 ? q.y + 1 : q.y - 2.5,
+            })),
+            4,
+          )}
           fill={C.limb}
         />
       </g>
@@ -532,15 +744,31 @@ export const MascotRig: React.FC<{
           <stop offset="1" stopColor={C.shadow} stopOpacity={0} />
         </radialGradient>
       </defs>
-      <g transform={`translate(${fmt(state.x)} ${fmt(state.groundY)}) scale(${fmt(state.scale)})`}>
-        <ellipse cx={p.lean * 0.4} cy={2} rx={shadowRx} ry={9} fill={`url(#${ids.shadow})`} />
+      <g
+        transform={`translate(${fmt(state.x)} ${fmt(state.groundY)}) scale(${fmt(state.scale)})`}
+      >
+        <ellipse
+          cx={p.lean * 0.4}
+          cy={2}
+          rx={shadowRx}
+          ry={9}
+          fill={`url(#${ids.shadow})`}
+        />
         {legs}
-        <g transform={`translate(${fmt(p.lean)} ${fmt(hipY)}) rotate(${fmt(p.roll)}) scale(${fmt(sx)} ${fmt(sy)})`}>
+        <g
+          transform={`translate(${fmt(p.lean)} ${fmt(hipY)}) rotate(${fmt(roll)}) scale(${fmt(sx)} ${fmt(sy)})`}
+        >
           {/* Cubo */}
           <path d={roundedPath(hull, rad)} fill={C.sideDark} />
-          {showTop ? <path d={roundedPath(top, rad * 0.8)} fill={C.sideDark} /> : null}
-          {showRight ? <path d={roundedPath(right, rad)} fill={`url(#${ids.side})`} /> : null}
-          {showLeft ? <path d={roundedPath(left, rad)} fill={`url(#${ids.side})`} /> : null}
+          {showTop ? (
+            <path d={roundedPath(top, rad * 0.8)} fill={C.bodyLight} />
+          ) : null}
+          {showRight ? (
+            <path d={roundedPath(right, rad)} fill={`url(#${ids.side})`} />
+          ) : null}
+          {showLeft ? (
+            <path d={roundedPath(left, rad)} fill={`url(#${ids.side})`} />
+          ) : null}
           <path d={frontPath} fill={`url(#${ids.front})`} />
           <clipPath id={ids.clipFront}>
             <path d={frontPath} />
@@ -564,7 +792,7 @@ export const MascotRig: React.FC<{
             </g>
           </g>
           {/* Capelo */}
-          <g transform={capTransform}>
+          <g>
             <path d={roundedPath(crownSide, 4)} fill={C.capCrownDark} />
             <path d={roundedPath(crownFront, 4)} fill={C.capCrown} />
             <path d={roundedPath(boardBottom, 3)} fill={C.capEdge} />
@@ -576,7 +804,13 @@ export const MascotRig: React.FC<{
               strokeLinecap="round"
               opacity={0.6}
             />
-            <ellipse cx={button.x} cy={button.y} rx={6} ry={3.2} fill={C.capCrown} />
+            <ellipse
+              cx={button.x}
+              cy={button.y}
+              rx={6}
+              ry={3.2}
+              fill={C.capCrown}
+            />
             <path
               d={`M${fmt(button.x)} ${fmt(button.y)} Q${fmt((button.x + anchor.x) / 2)} ${fmt((button.y + anchor.y) / 2 - 3)} ${fmt(anchor.x)} ${fmt(anchor.y)}`}
               stroke={C.tasselLight}
@@ -584,9 +818,23 @@ export const MascotRig: React.FC<{
               strokeLinecap="round"
               fill="none"
             />
-            <g transform={`translate(${fmt(anchor.x)} ${fmt(anchor.y)}) rotate(${fmt(tasselRot)})`}>
-              <path d={`M0 0 L0 ${T.cord}`} stroke={C.tasselLight} strokeWidth={2.4} strokeLinecap="round" />
-              <rect x={-3.4} y={T.cord - 1} width={6.8} height={4.5} rx={1.5} fill={C.tasselRing} />
+            <g
+              transform={`translate(${fmt(anchor.x)} ${fmt(anchor.y)}) rotate(${fmt(tasselRot)})`}
+            >
+              <path
+                d={`M0 0 L0 ${T.cord}`}
+                stroke={C.tasselLight}
+                strokeWidth={2.4}
+                strokeLinecap="round"
+              />
+              <rect
+                x={-3.4}
+                y={T.cord - 1}
+                width={6.8}
+                height={4.5}
+                rx={1.5}
+                fill={C.tasselRing}
+              />
               <path
                 d={`M-2.6 ${T.cord + 3} L2.6 ${T.cord + 3} L${T.width / 2} ${T.cord + 3 + T.length} Q0 ${T.cord + 6 + T.length} ${-T.width / 2} ${T.cord + 3 + T.length} Z`}
                 fill={C.tassel}
@@ -603,8 +851,13 @@ export const MascotRig: React.FC<{
             </g>
           </g>
           {/* Braços na frente do corpo */}
-          <Arm shoulder={shoulderL} arm={state.armL} side={-1} />
-          <Arm shoulder={shoulderR} arm={state.armR} side={1} />
+          <Arm
+            shoulder={shoulderL}
+            arm={state.armL}
+            side={-1}
+            zone={faceZone}
+          />
+          <Arm shoulder={shoulderR} arm={state.armR} side={1} zone={faceZone} />
         </g>
       </g>
       {state.symbol ? (

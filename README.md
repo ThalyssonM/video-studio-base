@@ -95,8 +95,6 @@ o vídeo terminasse antes da narração. Todos os tempos (`at`) são segundos da
   cenas (poses nunca "pulam" nos cortes). Use um cue a cada ~1,5–3 s.
 - `tailSeconds: 0`: o vídeo termina junto com a narração (fim arredondado para cima ao
   frame, nunca corta a fala).
-- `mascotCap: true` (opcional): desenha o capelo, rígido na cabeça, só nessa produção.
-  O padrão continua sendo a versão oficial sem capelo; use apenas a pedido do usuário.
 - `lipSync` (opcional): envelope da narração para a boca e os gestos de fala do
   mascote. Gere com `node scripts/narration-envelope.mjs public/productions/<slug>/narracao.mp3`
   e informe `"lipSync": "productions/<slug>/narracao.envelope.json"`.
@@ -108,11 +106,11 @@ o vídeo terminasse antes da narração. Todos os tempos (`at`) são segundos da
   `LAYOUT.mascotStage.patchTop`) e a sobrepõe ao vídeo original, copiando o áudio.
   Só use se nada além do mascote mudou desde o render original.
 - **Revisar o rig:** `npx remotion still MascotPoseSheet out/poses.png --frame=45`
-  mostra todas as poses e expressões (braços, capelo e rosto) lado a lado.
+  mostra todas as poses e expressões (cabeça, braços e rosto) lado a lado.
 - Exemplos: `productions/fortnite-capitulo-7-capitao-x/production.json`,
   `productions/zzz-polemica-evento-3-4/production.json` (rig completo, lip-sync) e
   `productions/lpv-video-com-ia/production.json` (tutorial de ferramentas com capturas
-  reais, duração exata da narração, capelo ligado a pedido e chamado "Comenta EU QUERO!").
+  reais, duração exata da narração e chamado "Comenta EU QUERO!").
 
 ### Template `explainer`
 
@@ -225,7 +223,7 @@ public/                      Assets estáticos (referenciados por caminho relati
   sfx/pop.wav                Efeito sonoro curto usado pela demo
   sfx/lpv/                   Efeitos sonoros originais do template LPV (sintetizados)
   audio/lpv-trilha-ambiente.wav  Trilha ambiente original (loop, volume muito baixo)
-  mascote/lpv-mascote.png    Mascote oficial com fundo removido
+  mascote/lpv-mascote.png    Retrato do mascote (sem chapéu), gerado pela composição MascotAvatar
 productions/<slug>/production.json   Entrada de cada vídeo (assunto + roteiro)
 scripts/produce.mjs          Comando de render com saída versionada em out/<slug>/
 src/

@@ -75,28 +75,27 @@ uma cor de destaque por elemento.
 ## Apresentador: mascote oficial do LPV
 
 O robô grafite foi aposentado (ver `STYLE_GUIDE.md` §5). O apresentador é o
-mascote cúbico laranja, em `public/mascote/lpv-mascote.png` (fundo removido,
-arte de referência) e configurado em `src/config/brand.ts`.
+mascote cúbico laranja, desenhado pelo rig e configurado em
+`src/config/brand.ts`; o retrato estático (`public/mascote/lpv-mascote.png`,
+fundo transparente) é gerado pelo próprio rig (composição `MascotAvatar`).
 
-> **Versão oficial: mascote SEM capelo** (aprovada pelo usuário). O capelo e a
-> borla da arte original não são desenhados (`BRAND.rig.showCap: false`). Use
-> essa versão no vídeo principal e em todas as produções futuras; não religue o
-> capelo sem pedido explícito. Referência em movimento: composição
-> `MascotDemoSemChapeu` (pasta Revisao).
+> **Aparência atual: mascote SEM chapéu** e sem nenhum acessório na cabeça. O
+> capelo e a borla da arte antiga foram removidos do rig (a referência antiga
+> está desatualizada). Use essa versão em todas as produções. Referência em
+> movimento: composição `MascotDemo` (pasta Revisao).
 
-- **Rig por partes** (`src/components/presenter/mascot/`): o PNG é a referência de
-  desenho; o mascote é redesenhado em SVG com cubo pseudo‑3D (gira e inclina),
+- **Rig por partes** (`src/components/presenter/mascot/`): o mascote é desenhado
+  em SVG com cubo pseudo‑3D de arestas arredondadas (gira e inclina),
   rosto mapeado na face frontal (olhos com pálpebras, sobrancelhas, boca com
   lip-sync, bochechas, olhos `><` da arte original), braços com ombro/cotovelo/mão,
-  pernas e pés (capelo 3D e borla existem no rig, mas ficam desligados). Cores em
+  pernas e pés; nada na cabeça. Cores em
   `THEME.colors.mascot`, medidas em `BRAND.rig`, tempos em `THEME.motion.mascot`.
 - **Regras do modelo (não quebrar a identidade):** braços curtos e grossos presos
   na lateral do cubo, abaixo dos olhos, girando a partir do ombro; uma trava
   geométrica impede braço ou mão de entrar na zona do rosto (`BRAND.rig.faceZone`).
-  Se o capelo for religado, ele é rígido na cabeça (mesma transformação 3D) e
-  só a borla balança, de leve. Giro, inclinação e rolagem da cabeça são limitados
-  (`BRAND.rig.camera.*Range`) para a aba nunca cobrir os olhos e o cubo não
-  deformar. Símbolos (!, ?, raiva) ficam acima do capelo, nunca sobre o rosto.
+  Giro, inclinação e rolagem da cabeça são limitados (`BRAND.rig.camera.*Range`)
+  para o rosto ficar sempre legível e o cubo não deformar. Símbolos (!, ?, raiva)
+  ficam acima da cabeça, nunca sobre o rosto.
   Gesto simples e bonito vale mais que gesto exagerado.
 - **Nunca parado:** respiração, peso, micro‑inclinações, piscadas e sacadas sempre
   ativas; os picos da narração geram gestos de fala, acenos e sobrancelhas.

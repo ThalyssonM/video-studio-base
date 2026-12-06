@@ -16,6 +16,7 @@ import type { MascotCue } from "../types/script";
  * quadrado), andando, olhando e gesticulando em várias direções. Os alvos
  * ficam nas mesmas direções relativas dos vídeos LPV.
  * Renderize com `remotion render MascotDemo out/mascote-demo.mp4`.
+ * É a referência em movimento da aparência atual: sem acessório na cabeça.
  */
 const SIZE = 1080;
 const DEMO = {
@@ -65,7 +66,7 @@ const CUES: MascotCue[] = [
   { at: 9.0, pose: "cheer", face: "laugh", look: "up" },
 ];
 
-const Demo: React.FC<{ cap: boolean }> = ({ cap }) => {
+const Demo: React.FC = () => {
   const frame = useCurrentFrame();
   const stage = DEMO;
   const place: Placement = useMemo(
@@ -97,13 +98,55 @@ const Demo: React.FC<{ cap: boolean }> = ({ cap }) => {
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         style={{ position: "absolute", inset: 0 }}
       >
-        <MascotRig
-          state={state}
-          symbolOffset={stage.symbolOffset}
-          showCap={cap}
-        />
+        <MascotRig state={state} symbolOffset={stage.symbolOffset} />
       </svg>
     </AbsoluteFill>
+  );
+};
+
+/**
+ * Retrato estático do mascote (acenando, olhos `><`), fundo transparente:
+ * origem de `public/mascote/lpv-mascote.png` (ícone das janelas e avatar).
+ * `npx remotion still MascotAvatar <saida.png> --frame=40 --image-format=png`
+ * e recorte as bordas transparentes.
+ */
+const AVATAR = {
+  width: 900,
+  height: 900,
+  centerX: 450,
+  groundY: 830,
+  scale: 3.6,
+};
+const AVATAR_CUES: MascotCue[] = [
+  { at: 0, pose: "wave", face: "happy", look: "viewer" },
+];
+
+const Avatar: React.FC = () => {
+  const frame = useCurrentFrame();
+  const place: Placement = useMemo(
+    () => ({
+      centerX: AVATAR.centerX,
+      groundY: AVATAR.groundY,
+      scale: AVATAR.scale,
+      moveOffset: 0,
+      targets: DEMO.targets,
+    }),
+    [],
+  );
+  const choreo = useMemo(
+    () => buildChoreography(AVATAR_CUES, VIDEO.fps, place.moveOffset),
+    [place],
+  );
+  const state = evaluateRig(choreo, frame, place);
+  return (
+    <svg
+      width={AVATAR.width}
+      height={AVATAR.height}
+      viewBox={`0 0 ${AVATAR.width} ${AVATAR.height}`}
+      style={{ position: "absolute", inset: 0 }}
+    >
+      <MascotRig state={state} />
+    </svg>
   );
 };
 
@@ -116,17 +159,14 @@ export const MascotDemo: React.FC = () => (
       height={SIZE}
       fps={VIDEO.fps}
       durationInFrames={VIDEO.fps * 10}
-      defaultProps={{ cap: true }}
     />
-    {/* Versão oficial (sem capelo). MascotDemo mantém a antiga, com capelo, só para comparação. */}
     <Composition
-      id="MascotDemoSemChapeu"
-      component={Demo}
-      width={SIZE}
-      height={SIZE}
+      id="MascotAvatar"
+      component={Avatar}
+      width={AVATAR.width}
+      height={AVATAR.height}
       fps={VIDEO.fps}
-      durationInFrames={VIDEO.fps * 10}
-      defaultProps={{ cap: false }}
+      durationInFrames={VIDEO.fps * 3}
     />
   </>
 );

@@ -14,7 +14,6 @@
   },
   "lipSync": "productions/lpv-video-com-ia/narracao.envelope.json",
   "tailSeconds": 0,
-  "mascotCap": true,
   "music": {
     "src": "audio/lpv-trilha-ambiente.wav",
     "volume": 0.1,

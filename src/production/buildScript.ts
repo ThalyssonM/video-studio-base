@@ -277,7 +277,7 @@ export const buildScript = (
       ? { volume: SOUND.narrationVolume, ...p.narration }
       : undefined,
     presenter: globalMascot
-      ? { cues: presenterCues, envelope, showCap: p.mascotCap }
+      ? { cues: presenterCues, envelope }
       : undefined,
     showSafeZones: p.showSafeZones ?? false,
   };

@@ -9,7 +9,6 @@
  *    piscadas e micro-olhares — o mascote nunca fica parado.
  * 4. Fala: lip-sync pelo volume, gestos de mão e acenos de cabeça nos acentos.
  * 5. Mira: o braço aponta para o alvo do olhar (IK de direção).
- * 6. Movimento secundário: borla (pêndulo) e capelo respondem ao corpo.
  *
  * Tudo é função pura do frame (renderização paralela do Remotion).
  */
@@ -89,10 +88,6 @@ export type RigState = {
   /** Abertura final da boca (expressão + fala), 0..1+. */
   mouth: number;
   gaze: Vec2;
-  /** Ângulo da borla em relação à vertical da tela, em graus. */
-  tassel: number;
-  capTilt: number;
-  capLift: number;
   symbol?: { kind: MascotSymbol; t: number };
 };
 
@@ -300,7 +295,7 @@ type Body = {
   poseProgress: number;
 };
 
-/** Corpo (sem rosto): usado também no histórico da borla/capelo. */
+/** Corpo (sem rosto) no frame `f`. */
 const bodyAt = (c: Choreography, f: number, place: Placement): Body => {
   const { fps } = c;
   const t = f / fps;
@@ -441,25 +436,6 @@ const saccadeAt = (c: Choreography, f: number): Vec2 => {
   const p = smoothstep((t - k * SACCADE) / 0.1);
   return { x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p) };
 };
-
-/** Simula um oscilador amortecido a partir do repouso, dirigido por `drive`. */
-const oscillator = (
-  frames: number,
-  drive: (k: number) => number,
-  omega: number,
-  damping: number,
-) => {
-  let x = 0;
-  let v = 0;
-  for (let k = 0; k < frames; k++) {
-    const a = -omega * omega * x - damping * v + drive(k);
-    v += a;
-    x += v;
-  }
-  return x;
-};
-
-const HISTORY = 34;
 
 /** Estado completo do rig no frame `f`. */
 export const evaluateRig = (
@@ -622,26 +598,6 @@ export const evaluateRig = (
   face.mouthWidth *= 1 + 0.22 * (speech.bright - 0.35) * talk;
   face.mouthRound = clamp(face.mouthRound + (1 - speech.bright) * 0.35 * talk);
 
-  // Movimento secundário: borla (pêndulo) e capelo.
-  const topX = (k: number) => {
-    const b = bodyAt(c, k, place);
-    const h = rig.body.height + rig.leg.height;
-    return (
-      b.x + (b.pose.lean + Math.sin((b.pose.roll * Math.PI) / 180) * h) * s
-    );
-  };
-  const xs: number[] = [];
-  for (let k = f - HISTORY - 1; k <= f + 1; k++) {
-    xs.push(topX(Math.max(0, k)));
-  }
-  const acc = (arr: number[], k: number) =>
-    arr[k + 1] - 2 * arr[k] + arr[k - 1];
-  const tasselRad = oscillator(
-    HISTORY,
-    (k) => (-acc(xs, k + 1) / 38) * 1.5,
-    (Math.PI * 2 * 1.25) / fps,
-    0.11,
-  );
   // Símbolo acima da cabeça.
   let symbol: RigState["symbol"];
   if (c.symbols.length) {
@@ -663,11 +619,6 @@ export const evaluateRig = (
     chevron: face.chevron,
     mouth,
     gaze,
-    // Borla: balanço secundário sutil, sem atravessar o corpo.
-    tassel: clamp((tasselRad * 180) / Math.PI, -22, 22),
-    // Capelo preso rigidamente à cabeça (sem deslocamento próprio).
-    capTilt: 0,
-    capLift: 0,
     symbol,
   };
 };

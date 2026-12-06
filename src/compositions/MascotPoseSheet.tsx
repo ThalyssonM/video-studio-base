@@ -15,7 +15,7 @@ import type { MascotCue } from "../types/script";
  * Folha de revisão do rig do mascote: todas as poses e expressões lado a lado,
  * com olhares para cima, para os lados e para a janela. Use com
  * `remotion still MascotPoseSheet <saida.png> --frame=<n>` para conferir
- * braços, capelo e rosto antes de renderizar uma produção.
+ * cabeça, braços e rosto antes de renderizar uma produção.
  */
 const CELLS: (Omit<MascotCue, "at"> & { label: string })[] = [
   { label: "idle", pose: "idle", face: "neutral" },

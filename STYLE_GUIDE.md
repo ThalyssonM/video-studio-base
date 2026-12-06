@@ -71,9 +71,10 @@ O apresentador oficial do LPV é o novo mascote anexado pelo usuário:
 personagem cúbico laranja/marrom, braços e pernas curtos, olhos
 angulares escuros, aparência 3D com bordas suavizadas.
 
-**Versão oficial: sem capelo.** A arte original tem capelo preto e borla,
-mas o usuário aprovou o mascote sem o chapéu; essa é a versão a usar em
-todos os vídeos (`BRAND.rig.showCap: false`).
+**Aparência atual: sem nenhum acessório na cabeça.** A arte antiga tinha
+capelo preto e borla; essa referência está desatualizada e o chapéu foi
+removido do personagem. Use o mascote arredondado, sem chapéu, em todos os
+vídeos.
 
 O robô grafite usado nos vídeos antigos não deve mais ser utilizado como
 apresentador principal.
@@ -82,7 +83,8 @@ apresentador principal.
 
 -   Remover o fundo branco da imagem original para integrá-lo aos fundos
     escuros.
--   Preservar proporções, cores e características faciais (sem capelo).
+-   Preservar o formato arredondado, as proporções, as cores e as
+    características faciais (sem chapéu ou outro acessório).
 -   Usar movimentos sutis de balanço, inclinação, gestos e pequenas
     reações.
 -   Pode apontar, reagir, demonstrar surpresa ou enfatizar momentos

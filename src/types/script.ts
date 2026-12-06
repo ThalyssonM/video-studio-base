@@ -190,11 +190,6 @@ export type NarrationEnvelope = { fps: number; level: number[]; bright: number[]
 export type PresenterTrack = {
   cues: MascotCue[];
   envelope?: NarrationEnvelope;
-  /**
-   * Desenhar o capelo (rígido na cabeça). Padrão: `BRAND.rig.showCap`
-   * (desligado na versão oficial); ligar só quando o usuário pedir.
-   */
-  showCap?: boolean;
 };
 
 /**

@@ -1,8 +1,9 @@
 /**
  * Desenho do mascote oficial do LPV por partes (SVG), a partir do estado do rig.
- * Preserva a identidade da arte original (public/mascote/lpv-mascote.png):
- * cubo laranja com arestas arredondadas, capelo preto com borla cinza,
- * braços e pernas curtos e olhos escuros (os >< originais na expressão feliz).
+ * Preserva a identidade da arte original do personagem:
+ * cubo laranja com arestas arredondadas, braços e pernas curtos e olhos
+ * escuros (os >< originais na expressão feliz). Sem nenhum acessório na cabeça:
+ * o capelo e a borla da arte antiga não fazem mais parte do personagem.
  *
  * Coordenadas: o grupo raiz fica no chão, no centro do mascote, em unidades do rig
  * (x para a direita, y para baixo). O corpo gira em 3D (yaw/pitch) e rola em 2D.
@@ -65,7 +66,6 @@ type Ids = {
   shadow: string;
   clipFront: string;
   clipMouth: string;
-  clipCap: string;
 };
 
 /** Distância de um ponto a um polígono convexo (0 se estiver dentro). */
@@ -546,9 +546,7 @@ const Symbol: React.FC<{ kind: string; t: number; x: number; y: number }> = ({
 export const MascotRig: React.FC<{
   state: RigState;
   symbolOffset?: Vec2;
-  /** Desenhar o capelo (padrão: `BRAND.rig.showCap`, desligado na versão oficial). */
-  showCap?: boolean;
-}> = ({ state, symbolOffset = { x: 120, y: -365 }, showCap = BRAND.rig.showCap }) => {
+}> = ({ state, symbolOffset = { x: 120, y: -365 } }) => {
   const rawId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const ids: Ids = {
     front: `mf-${rawId}`,
@@ -557,14 +555,13 @@ export const MascotRig: React.FC<{
     shadow: `msh-${rawId}`,
     clipFront: `mcf-${rawId}`,
     clipMouth: `mcm-${rawId}`,
-    clipCap: `mcc-${rawId}`,
   };
   const p = state.pose;
   const W = R.body.width;
   const H = R.body.height;
   const D = R.body.depth;
   const rad = R.body.radius;
-  // Limites de giro/inclinação: o cubo não deforma e a aba nunca cobre o rosto.
+  // Limites de giro/inclinação: o cubo não deforma e o rosto fica sempre de frente.
   const cam = R.camera;
   const yaw = cam.baseYaw + clamp(p.yaw, cam.yawRange[0], cam.yawRange[1]);
   const pitch =
@@ -616,82 +613,6 @@ export const MascotRig: React.FC<{
   const [TL, TR, , BL] = front;
   const faceMatrix = `matrix(${fmt((TR.x - TL.x) / W)} ${fmt((TR.y - TL.y) / W)} ${fmt((BL.x - TL.x) / H)} ${fmt((BL.y - TL.y) / H)} ${fmt(TL.x)} ${fmt(TL.y)})`;
 
-  // Capelo 3D (copa + tábua girada 45°), com atraso/quique em 2D.
-  const cap = R.cap;
-  const crownBase = H - cap.sink;
-  const crownTop = crownBase + cap.crownHeight;
-  const zo = -4;
-  const cw = cap.crownWidth / 2;
-  const cd = cap.crownDepth / 2;
-  // Olhar para cima: a cabeça inclina para trás e o capelo vai junto
-  // (gira para trás em torno da borda traseira do topo, descobrindo a testa).
-  const lookUp = clamp((-p.pitch - 1) / 6);
-  const back = cap.lookUpTilt * DEG * lookUp;
-  const pivotY = H;
-  const pivotZ = -hz * 0.5;
-  const CP = (v: Vec3) => {
-    const dy = v.y - pivotY;
-    const dz = v.z - pivotZ;
-    return P({
-      x: v.x,
-      y: pivotY + dy * Math.cos(back) + dz * Math.sin(back),
-      z: pivotZ + dz * Math.cos(back) - dy * Math.sin(back),
-    });
-  };
-  const crownFront = [
-    CP({ x: -cw, y: crownTop, z: cd + zo }),
-    CP({ x: cw, y: crownTop, z: cd + zo }),
-    CP({ x: cw, y: crownBase, z: cd + zo }),
-    CP({ x: -cw, y: crownBase, z: cd + zo }),
-  ];
-  const crownSide = showRight
-    ? [
-        CP({ x: cw, y: crownTop, z: cd + zo }),
-        CP({ x: cw, y: crownTop, z: -cd + zo }),
-        CP({ x: cw, y: crownBase, z: -cd + zo }),
-        CP({ x: cw, y: crownBase, z: cd + zo }),
-      ]
-    : [
-        CP({ x: -cw, y: crownTop, z: -cd + zo }),
-        CP({ x: -cw, y: crownTop, z: cd + zo }),
-        CP({ x: -cw, y: crownBase, z: cd + zo }),
-        CP({ x: -cw, y: crownBase, z: -cd + zo }),
-      ];
-  const bh = cap.board / Math.SQRT2;
-  // Tábua levemente inclinada para trás (o topo aparece, como na arte original).
-  const tilt = cap.boardTilt * (1 - 0.5 * lookUp) * DEG;
-  const boardPoint = (x: number, y: number, z: number) =>
-    CP({ x, y: y + z * Math.sin(tilt), z: zo + z * Math.cos(tilt) });
-  const boardAt = (y: number) => [
-    boardPoint(bh, y, 0),
-    boardPoint(0, y, bh),
-    boardPoint(-bh, y, 0),
-    boardPoint(0, y, -bh),
-  ];
-  const boardTopY = crownTop + cap.boardThickness;
-  const boardTop = boardAt(boardTopY);
-  const boardBottom = boardAt(crownTop);
-  const button = CP({ x: 0, y: boardTopY, z: zo });
-  const signedArea = (q: Vec2[]) =>
-    q.reduce((acc, a, i) => {
-      const b = q[(i + 1) % q.length];
-      return acc + a.x * b.y - b.x * a.y;
-    }, 0);
-  // Mesmo sentido do topo em repouso (visto de cima) = topo visível.
-  const restTop = [
-    P({ x: bh, y: boardTopY, z: zo }),
-    P({ x: 0, y: boardTopY, z: zo + bh }),
-    P({ x: -bh, y: boardTopY, z: zo }),
-    P({ x: 0, y: boardTopY, z: zo - bh }),
-  ];
-  const boardTopVisible =
-    Math.sign(signedArea(boardTop)) === Math.sign(signedArea(restTop)) &&
-    facingZ({ x: 0, y: 1, z: 0 }, yaw, pitch) > 0;
-  const anchor = boardTop[0]; // canto direito: onde a borla pendura
-  // Capelo rígido na cabeça: mesma transformação 3D do cubo (sem deslocamento próprio).
-  const tasselRot = state.tassel - roll;
-  const T = R.tassel;
-
   // Ombros fixos nas laterais. Lado visível: no meio da face lateral, com o
   // braço sobre ela e fora da face frontal. Lado oculto: na aresta da silhueta,
   // atrás do corpo, com pelo menos metade do braço sempre visível.
@@ -720,9 +641,6 @@ export const MascotRig: React.FC<{
       margin={showRight ? 0.7 : 0}
     />
   );
-  // Recorte do capelo: nunca é pintado sobre as faces do cubo (o que fica
-  // atrás da cabeça, como a aba traseira ao olhar para cima, some atrás dela).
-  const capClip = `M-600 -900 H600 V600 H-600 Z ${pathFrom(front)} ${showRight ? pathFrom(right) : ""} ${showLeft ? pathFrom(left) : ""}`;
 
   // Pernas: quadris presos ao corpo, pés no chão (ou no ar no pulo).
   const legOffset = (R.leg.gap + R.leg.width) / 2 + p.stance / 2;
@@ -847,76 +765,6 @@ export const MascotRig: React.FC<{
               <Face state={state} ids={ids} />
             </g>
           </g>
-          {/* Capelo (opcional) */}
-          {showCap ? (
-            <>
-              <clipPath id={ids.clipCap}>
-                <path d={capClip} clipRule="evenodd" />
-              </clipPath>
-              <g clipPath={`url(#${ids.clipCap})`}>
-                <path d={roundedPath(crownSide, 4)} fill={C.capCrownDark} />
-                <path d={roundedPath(crownFront, 4)} fill={C.capCrown} />
-                <path d={roundedPath(boardBottom, 3)} fill={C.capEdge} />
-                {/* Topo da tábua (ou o lado de baixo, se ela virou para longe da câmera) */}
-                <path
-                  d={roundedPath(boardTop, 3)}
-                  fill={boardTopVisible ? C.cap : C.capCrownDark}
-                />
-                <path
-                  d={`M${fmt(boardTop[2].x + 4)} ${fmt(boardTop[2].y)} L${fmt(boardTop[1].x)} ${fmt(boardTop[1].y - 2)}`}
-                  stroke={C.capEdge}
-                  strokeWidth={1.6}
-                  strokeLinecap="round"
-                  opacity={0.6}
-                />
-                <ellipse
-                  cx={button.x}
-                  cy={button.y}
-                  rx={6}
-                  ry={3.2}
-                  fill={C.capCrown}
-                />
-                <path
-                  d={`M${fmt(button.x)} ${fmt(button.y)} Q${fmt((button.x + anchor.x) / 2)} ${fmt((button.y + anchor.y) / 2 - 3)} ${fmt(anchor.x)} ${fmt(anchor.y)}`}
-                  stroke={C.tasselLight}
-                  strokeWidth={2.4}
-                  strokeLinecap="round"
-                  fill="none"
-                />
-                <g
-                  transform={`translate(${fmt(anchor.x)} ${fmt(anchor.y)}) rotate(${fmt(tasselRot)})`}
-                >
-                  <path
-                    d={`M0 0 L0 ${T.cord}`}
-                    stroke={C.tasselLight}
-                    strokeWidth={2.4}
-                    strokeLinecap="round"
-                  />
-                  <rect
-                    x={-3.4}
-                    y={T.cord - 1}
-                    width={6.8}
-                    height={4.5}
-                    rx={1.5}
-                    fill={C.tasselRing}
-                  />
-                  <path
-                    d={`M-2.6 ${T.cord + 3} L2.6 ${T.cord + 3} L${T.width / 2} ${T.cord + 3 + T.length} Q0 ${T.cord + 6 + T.length} ${-T.width / 2} ${T.cord + 3 + T.length} Z`}
-                    fill={C.tassel}
-                  />
-                  {[-2.6, 0, 2.6].map((dx) => (
-                    <path
-                      key={dx}
-                      d={`M${dx * 0.5} ${T.cord + 6} L${dx * 1.6} ${T.cord + 1 + T.length}`}
-                      stroke={C.tasselLight}
-                      strokeWidth={1}
-                      opacity={0.7}
-                    />
-                  ))}
-                </g>
-              </g>
-            </>
-          ) : null}
           {/* Braços do lado visível (sobre a face lateral) */}
           {showLeft ? armL : null}
           {showRight ? armR : null}

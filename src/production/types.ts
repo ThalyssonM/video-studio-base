@@ -18,7 +18,10 @@ type ExplainerVisual = Omit<
 >;
 
 /** Campos do template LPV preenchidos automaticamente pela produção. */
-type LpvVisual = Omit<VisualOf<LpvSceneSpec>, "startSeconds" | "videoSeconds">;
+type LpvVisual = Omit<
+  VisualOf<LpvSceneSpec>,
+  "startSeconds" | "videoSeconds" | "globalMascot"
+>;
 
 /** Recurso visual de um segmento: um dos tipos de cena existentes. */
 export type SegmentVisual =
@@ -66,6 +69,11 @@ export type Production = {
   narration?: AudioClip;
   /** Segundos de vídeo após o fim da narração (leitura da pergunta final). */
   tailSeconds?: number;
+  /**
+   * Envelope da narração para o lip-sync do mascote (relativo a public/),
+   * gerado por `node scripts/narration-envelope.mjs <narracao.mp3>`.
+   */
+  lipSync?: string;
   /** Efeitos sonoros extras em segundos absolutos. */
   soundEffects?: SoundEffect[];
   /** Gerar legendas a partir do texto dos segmentos. Padrão: true. */

@@ -3,6 +3,8 @@ import { VIDEO } from "../config/video";
 import type {
   Caption,
   LpvSceneSpec,
+  MascotCue,
+  NarrationEnvelope,
   SceneSpec,
   SoundEffect,
   VideoScript,
@@ -92,19 +94,43 @@ const lpvSoundEffects = (
       case "list":
         card.items.forEach((item) => add("listItem", item.at));
         break;
+      case "roster":
+        card.items.forEach((item) => add("rosterItem", item.at));
+        break;
+      case "quote":
+        add("quote", card.at);
+        if (card.strikeAt !== undefined) add("strike", card.strikeAt);
+        if (card.replacement) add("replacement", card.replacement.at);
+        break;
       case "meter":
         add("meter", card.at + 0.4);
         break;
       case "versus":
-        add("versus", card.left.at);
-        add("versus", card.right.at);
+        if (card.connector === "arrow") {
+          add("versus", card.left.at);
+          add("arrow", card.right.at - 0.15);
+          add("versus", card.right.at);
+        } else {
+          add("versus", card.left.at);
+          add("versus", card.right.at);
+        }
         break;
       case "glitch":
         add("glitch", card.at);
         break;
       case "question":
         add("question", card.at);
+        (card.focus ?? []).forEach((f) => add("focus", f.at));
         break;
+    }
+  }
+  // Reações do mascote: sons curtos e baixos, só nos momentos marcantes.
+  for (const cue of scene.mascot ?? []) {
+    if (cue.symbol === "!") add("mascotExclaim", cue.at);
+    if (cue.symbol === "?") add("mascotQuestion", cue.at);
+    if (cue.pose === "stomp") {
+      add("mascotStomp", cue.at + 0.3);
+      add("mascotStomp", cue.at + 0.7);
     }
   }
   return out;
@@ -158,6 +184,7 @@ const segmentCaptions = (
 export const buildScript = (
   p: Production,
   narrationSeconds: Record<string, number> = {},
+  envelope?: NarrationEnvelope,
 ): VideoScript => {
   const scenes: SceneSpec[] = [];
   const captions: Caption[] = [];
@@ -178,6 +205,12 @@ export const buildScript = (
     ? narrationTimeline(p, narrationSeconds[p.narration.src])
     : undefined;
   const videoSeconds = timeline?.reduce((n, d) => n + d, 0);
+  // Narração única + cenas LPV: um mascote contínuo sobre o vídeo inteiro
+  // (tempos dos cues já estão no relógio da narração = relógio do vídeo).
+  const globalMascot =
+    Boolean(p.narration) &&
+    segments.every(({ segment }) => segment.visual.type === "lpv");
+  const presenterCues: MascotCue[] = [];
 
   segments.forEach(({ role, segment }, index) => {
     const speech = speechSeconds(segment, narrationSeconds);
@@ -201,11 +234,14 @@ export const buildScript = (
             stepTotal,
           }
         : {}),
-      ...(isLpv ? { startSeconds: snap(startSeconds), videoSeconds } : {}),
+      ...(isLpv
+        ? { startSeconds: snap(startSeconds), videoSeconds, globalMascot }
+        : {}),
     } as SceneSpec;
     scenes.push(scene);
     if (scene.type === "lpv") {
       soundEffects.push(...lpvSoundEffects(scene, index === 0));
+      presenterCues.push(...(scene.mascot ?? []));
     }
 
     // Cenas explainer e LPV já mostram a fala em frases: sem legenda duplicada.
@@ -239,6 +275,7 @@ export const buildScript = (
     narration: p.narration
       ? { volume: SOUND.narrationVolume, ...p.narration }
       : undefined,
+    presenter: globalMascot ? { cues: presenterCues, envelope } : undefined,
     showSafeZones: p.showSafeZones ?? false,
   };
 };

@@ -57,16 +57,19 @@ export const LpvNewsScene: React.FC<Props> = ({ scene, startFrame = 0 }) => {
 
   const mascotHeight = LAYOUT.lpv.mascot.height;
   const mascotWidth = mascotHeight * BRAND.mascot.aspect;
+  // Com a camada global (VideoAssembler), o mascote e seu brilho ficam lá.
+  const localMascot = !scene.globalMascot;
 
   return (
     <AbsoluteFill style={{ backgroundColor: THEME.colors.background }}>
       <LpvBackdrop shots={backdrop} />
-      {/* Brilho quente atrás do mascote */}
-      <AbsoluteFill
-        style={{
-          background: `radial-gradient(circle at 50% ${LAYOUT.lpv.mascot.bottom - mascotHeight / 2}px, ${THEME.colors.glow} 0%, transparent 28%)`,
-        }}
-      />
+      {localMascot ? (
+        <AbsoluteFill
+          style={{
+            background: `radial-gradient(circle at 50% ${LAYOUT.lpv.mascot.bottom - mascotHeight / 2}px, ${THEME.colors.glow} 0%, transparent 28%)`,
+          }}
+        />
+      ) : null}
       <LpvHeadline beats={scene.beats} sceneStart={sceneStart} />
       {scene.badge ? (
         <LpvBadge
@@ -90,23 +93,31 @@ export const LpvNewsScene: React.FC<Props> = ({ scene, startFrame = 0 }) => {
       {frame < questionFrom ? (
         <LpvCards cards={cards} sceneStart={sceneStart} />
       ) : null}
-      {question ? <QuestionCard card={question} from={questionFrom} /> : null}
-      <div
-        style={{
-          position: "absolute",
-          top: LAYOUT.lpv.mascot.bottom - mascotHeight,
-          left: LAYOUT.frameCenterX - mascotWidth / 2,
-        }}
-      >
-        <Mascot
-          height={mascotHeight}
-          frameOffset={startFrame}
-          reactions={(scene.mascot ?? []).map((r) => ({
-            reaction: r.reaction,
-            atFrame: toLocal(r.at),
-          }))}
+      {question ? (
+        <QuestionCard
+          card={question}
+          from={questionFrom}
+          toLocal={toLocal}
         />
-      </div>
+      ) : null}
+      {localMascot ? (
+        <div
+          style={{
+            position: "absolute",
+            top: LAYOUT.lpv.mascot.bottom - mascotHeight,
+            left: LAYOUT.frameCenterX - mascotWidth / 2,
+          }}
+        >
+          <Mascot
+            height={mascotHeight}
+            frameOffset={startFrame}
+            cues={(scene.mascot ?? []).map(({ at, ...cue }) => ({
+              ...cue,
+              atFrame: toLocal(at),
+            }))}
+          />
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

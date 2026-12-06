@@ -74,11 +74,28 @@ o vídeo terminasse antes da narração. Todos os tempos (`at`) são segundos da
 
 - `source` (selo obrigatório): `captura`, `gameplay`, `teaser`, `arte`, `arquivo`,
   `ilustracao`.
-- `cards`: `stamp`, `list` (`tone`: negative/positive/neutral), `meter`, `versus`,
-  `glitch` (representação ilustrativa de falha) e `question` (pergunta final).
+- `cards`: `stamp`, `list` (`tone` na lista ou por item: negative/positive/neutral),
+  `roster` (retratos que entram no nome falado), `quote` (citação noticiada sobre a
+  imagem, com `strikeAt` + `replacement` para "antes → depois"), `meter`, `versus`
+  (`connector: "arrow"` + `connectorLabel` para causa → efeito; `until`), `glitch`
+  (representação ilustrativa de falha) e `question` (pergunta final; `focus`
+  destaca o lado para onde o mascote aponta).
+- `mascot`: cues `{ "at", "pose", "face", "look", "move", "symbol" }` (ou o atalho
+  legado `reaction`). Poses: `talk`, `idle`, `wave`, `point`, `present`, `count`,
+  `finger-up`, `hands-hips`, `arms-crossed`, `facepalm`, `shrug`, `calm-down`,
+  `think`, `cheer`, `gasp`, `stomp`, `shake-no`, `nod`. Rostos: `neutral`, `happy`,
+  `excited`, `surprised`, `indignant`, `curious`, `skeptical`, `worried`, `thinking`,
+  `laugh`. `look`: `viewer`, `window`, `cards`, `left`, `right`, `up` (o braço aponta
+  para o alvo). `move`: `left`/`center`/`right` (anda). `symbol`: `!`, `?`, `anger`,
+  `sweat`. Com narração única, o mascote vira uma camada contínua sobre todas as
+  cenas (poses nunca "pulam" nos cortes). Use um cue a cada ~1,5–3 s.
+- `lipSync` (opcional): envelope da narração para a boca e os gestos de fala do
+  mascote. Gere com `node scripts/narration-envelope.mjs public/productions/<slug>/narracao.mp3`
+  e informe `"lipSync": "productions/<slug>/narracao.envelope.json"`.
 - Efeitos sonoros dos cortes e cartões são gerados automaticamente
   (`src/config/sound.ts`); sons quase simultâneos são agrupados.
-- Exemplo: `productions/fortnite-capitulo-7-capitao-x/production.json`.
+- Exemplos: `productions/fortnite-capitulo-7-capitao-x/production.json` e
+  `productions/zzz-polemica-evento-3-4/production.json` (rig completo, lip-sync).
 
 ### Template `explainer`
 
@@ -216,7 +233,10 @@ src/
     text/                    Title, Headline, BulletList (com animações de entrada)
     captions/CaptionTrack    Legendas sincronizadas pelo tempo global
     audio/AudioLayer.tsx     Narração, trilha (fade + ducking) e efeitos sonoros
-    presenter/Mascot.tsx     Mascote oficial do LPV (movimento contínuo e reações)
+    presenter/Mascot.tsx     Mascote oficial do LPV (usa o rig; API de reações)
+    presenter/MascotLayer    Camada global contínua do mascote (cues + lip-sync)
+    presenter/mascot/        Rig por partes: rigMath, library (poses/rostos),
+                             choreography (frame → estado), MascotRig (SVG)
     lpv/                     Template LPV: frase, selo, janela de mídia, cartões, pergunta
     explainer/               KineticHeadline, StepBadge, AppWindow, FloatingParticles
     demo/                    Terminal, PromptBubble, Checklist, BarChart, LineChart

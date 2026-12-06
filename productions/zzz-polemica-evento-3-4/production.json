@@ -1,0 +1,1482 @@
+{
+  "title": "Zenless Zone Zero pediu desculpas: a polêmica do evento da versão 3.4",
+  "topic": "Evento de combate da versão 3.4 (Lighter, Hugo, Banyue e Severian): título original 'There's Really a Void Hunter Like This?', efeitos ligados às Caçadoras do Vazio, reação da comunidade, desculpas da HoYoverse e novo nome 'A New Approach to Combat'.",
+  "sources": [
+    "https://www.gamesradar.com/games/action-rpg/zenless-zone-zero-devs-sincerely-apologize-to-fans-of-male-characters-make-urgent-revisions-to-event-accused-of-mocking-husbando-defenders/",
+    "https://pro-gamer.gg/zenless-zone-zero-3-4-hoyoverse-apologizes-urgently-revises-event-male-characters/",
+    "https://otakukart.com/zenless-zone-zero-devs-sincerely-apologize-to-male-character-fans-and-make-urgent-changes-to-version-3-4-combat-event-after-void-hunter-backlash/",
+    "https://happygamer.com/zenless-zone-zero-event-apology-male-characters-192565/",
+    "https://jokingjoystick.com/news/industry/zenless-zone-zero-revises-combat-event-after-fans-object-to-male-character-framing/"
+  ],
+  "imageCredits": "Frames e miniaturas de vídeos oficiais de Zenless Zone Zero (HoYoverse) no YouTube: teaser 3.4 (-S4Odrc-0BM), Sunbringer (L4_ml1A08eA), Lighter (wKByj5l5HKQ, TvjqNlGV7K0), Hugo (foB6feaSCrs), Banyue (HUymJ5QYCAk), Severian (aEq4rW2KbPM, xa6kNBO6znE), Yixuan (ffubdFPFlS8), Miyabi (N23qZPwFrJc, fi5zoRMIjxc), Ye Shunguang (rewTMAi4xqQ). Títulos e pedido de desculpas: texto citado pela imprensa, exibido como citação (não captura).",
+  "narration": {
+    "src": "productions/zzz-polemica-evento-3-4/narracao.mp3"
+  },
+  "lipSync": "productions/zzz-polemica-evento-3-4/narracao.envelope.json",
+  "tailSeconds": 4,
+  "music": {
+    "src": "audio/lpv-trilha-ambiente.wav",
+    "volume": 0.1,
+    "duckedVolume": 0.05,
+    "fadeSeconds": 1.5
+  },
+  "soundEffects": [
+    {
+      "src": "sfx/lpv/riser.wav",
+      "atSeconds": 67.6,
+      "volume": 0.14
+    }
+  ],
+  "captions": false,
+  "showSafeZones": false,
+  "hook": {
+    "startAtSeconds": 0.0,
+    "text": "Zenless Zone Zero conseguiu irritar os próprios fãs e depois teve que pedir desculpas.",
+    "visual": {
+      "type": "lpv",
+      "badge": "ZZZ · VERSÃO 3.4",
+      "windowTitle": "ZZZ · Versão 3.4",
+      "beats": [
+        {
+          "text": "Fãs irritados",
+          "at": 1.68,
+          "accent": [
+            "irritados"
+          ]
+        },
+        {
+          "text": "…e um pedido de desculpas",
+          "at": 4.42,
+          "accent": [
+            "desculpas"
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "src": "productions/zzz-polemica-evento-3-4/img/v34-teaser.jpg",
+          "at": 0.0,
+          "source": "teaser",
+          "camera": "zoom-in"
+        },
+        {
+          "src": "productions/zzz-polemica-evento-3-4/img/sunbringer.jpg",
+          "at": 2.38,
+          "source": "teaser",
+          "camera": "pan-left"
+        }
+      ],
+      "cards": [
+        {
+          "kind": "stamp",
+          "text": "DESCULPAS",
+          "at": 4.66
+        }
+      ],
+      "mascot": [
+        {
+          "at": 0.0,
+          "pose": "wave",
+          "face": "happy",
+          "look": "viewer"
+        },
+        {
+          "at": 1.68,
+          "pose": "hands-hips",
+          "face": "indignant",
+          "look": "viewer",
+          "symbol": "anger"
+        },
+        {
+          "at": 3.44,
+          "pose": "talk",
+          "face": "worried",
+          "look": "window"
+        },
+        {
+          "at": 4.42,
+          "pose": "shrug",
+          "face": "skeptical",
+          "look": "viewer"
+        }
+      ]
+    }
+  },
+  "body": [
+    {
+      "startAtSeconds": 5.7667,
+      "text": "Tudo começou na atualização 3 .4, quando a HoYoverse lançou um evento de combate envolvendo quatro personagens masculinos, Lighter, Hugo, Banyue e Severian.",
+      "visual": {
+        "type": "lpv",
+        "badge": "ATUALIZAÇÃO 3.4",
+        "windowTitle": "ZZZ · Versão 3.4",
+        "beats": [
+          {
+            "text": "Atualização 3.4",
+            "at": 5.8,
+            "accent": [
+              "3.4"
+            ]
+          },
+          {
+            "text": "Um evento de combate",
+            "at": 8.92,
+            "accent": [
+              "combate"
+            ]
+          },
+          {
+            "text": "4 personagens masculinos",
+            "at": 11.36,
+            "accent": [
+              "masculinos"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/v34-novo-evento.jpg",
+            "at": 5.7667,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/sunbringer-combate.jpg",
+            "at": 9.92,
+            "source": "teaser",
+            "camera": "pan-right"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/lighter.jpg",
+            "at": 13.6,
+            "source": "teaser",
+            "camera": "zoom-in",
+            "caption": "Lighter"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/hugo-acao.jpg",
+            "at": 14.24,
+            "source": "teaser",
+            "camera": "pan-left",
+            "caption": "Hugo"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/banyue.jpg",
+            "at": 14.84,
+            "source": "teaser",
+            "camera": "zoom-in",
+            "caption": "Banyue"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/severian.jpg",
+            "at": 15.54,
+            "source": "teaser",
+            "camera": "pan-right",
+            "caption": "Severian"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "roster",
+            "at": 11.36,
+            "title": "OS 4 DO EVENTO",
+            "items": [
+              {
+                "src": "productions/zzz-polemica-evento-3-4/img/retrato-lighter.jpg",
+                "label": "LIGHTER",
+                "at": 13.6
+              },
+              {
+                "src": "productions/zzz-polemica-evento-3-4/img/retrato-hugo.jpg",
+                "label": "HUGO",
+                "at": 14.24
+              },
+              {
+                "src": "productions/zzz-polemica-evento-3-4/img/retrato-banyue.jpg",
+                "label": "BANYUE",
+                "at": 14.84
+              },
+              {
+                "src": "productions/zzz-polemica-evento-3-4/img/retrato-severian.jpg",
+                "label": "SEVERIAN",
+                "at": 15.54
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "at": 5.8,
+            "pose": "present",
+            "face": "excited",
+            "look": "window"
+          },
+          {
+            "at": 7.22,
+            "pose": "finger-up",
+            "face": "excited",
+            "look": "viewer"
+          },
+          {
+            "at": 8.92,
+            "pose": "point",
+            "face": "neutral",
+            "look": "window"
+          },
+          {
+            "at": 10.44,
+            "pose": "talk",
+            "face": "curious",
+            "look": "viewer"
+          },
+          {
+            "at": 11.36,
+            "pose": "count",
+            "face": "excited",
+            "look": "cards"
+          },
+          {
+            "at": 13.6,
+            "pose": "point",
+            "face": "happy",
+            "look": "cards"
+          },
+          {
+            "at": 14.84,
+            "pose": "count",
+            "face": "excited",
+            "look": "cards"
+          },
+          {
+            "at": 15.54,
+            "pose": "point",
+            "face": "happy",
+            "look": "cards"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 16.3,
+      "text": "Só que o nome de uma sessão chamou a atenção, e não foi de um jeito bom. O título original era algo como, tem mesmo um caçador do vazio assim?",
+      "visual": {
+        "type": "lpv",
+        "badge": "O NOME DA SESSÃO",
+        "windowTitle": "ZZZ · Versão 3.4",
+        "beats": [
+          {
+            "text": "O nome chamou atenção",
+            "at": 16.38,
+            "accent": [
+              "nome"
+            ]
+          },
+          {
+            "text": "E não de um jeito bom",
+            "at": 18.94,
+            "accent": [
+              "não"
+            ]
+          },
+          {
+            "text": "O título original",
+            "at": 20.7,
+            "accent": [
+              "original"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/severian-cena.jpg",
+            "at": 16.3,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/lighter-2.jpg",
+            "at": 19.24,
+            "source": "teaser",
+            "camera": "pan-left"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "quote",
+            "at": 20.7,
+            "kicker": "TÍTULO ORIGINAL (TRADUÇÃO)",
+            "text": "Tem mesmo um Caçador do Vazio assim?",
+            "sub": "Original: “There's Really a Void Hunter Like This?”",
+            "source": "TEXTO CITADO PELA IMPRENSA"
+          }
+        ],
+        "mascot": [
+          {
+            "at": 16.38,
+            "pose": "think",
+            "face": "curious",
+            "look": "window"
+          },
+          {
+            "at": 18.94,
+            "pose": "shake-no",
+            "face": "skeptical",
+            "look": "viewer"
+          },
+          {
+            "at": 20.7,
+            "pose": "point",
+            "face": "curious",
+            "look": "window"
+          },
+          {
+            "at": 22.86,
+            "pose": "talk",
+            "face": "skeptical",
+            "look": "window",
+            "symbol": "?"
+          },
+          {
+            "at": 24.2,
+            "pose": "shrug",
+            "face": "skeptical",
+            "look": "viewer"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 25.0,
+      "text": "E o problema não ficou só no nome. O evento também fazia esses personagens receberem efeitos ligados a caçadoras do vazio femininas. Por exemplo, Hugo podia ativar uma habilidade relacionada ao kit da Yixuan.",
+      "visual": {
+        "type": "lpv",
+        "badge": "A MECÂNICA",
+        "windowTitle": "ZZZ · Versão 3.4",
+        "beats": [
+          {
+            "text": "Não ficou só no nome",
+            "at": 25.16,
+            "accent": [
+              "nome"
+            ]
+          },
+          {
+            "text": "Efeitos ligados a Caçadoras do Vazio",
+            "at": 30.1,
+            "accent": [
+              "Caçadoras"
+            ]
+          },
+          {
+            "text": "Hugo → kit da Yixuan",
+            "at": 34.36,
+            "accent": [
+              "Yixuan"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/sunbringer-combate-2.jpg",
+            "at": 25.0,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/miyabi.jpg",
+            "at": 30.1,
+            "source": "arte",
+            "camera": "pan-right",
+            "caption": "Miyabi"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/ye-shunguang.jpg",
+            "at": 32.06,
+            "source": "teaser",
+            "camera": "zoom-in",
+            "caption": "Ye Shunguang"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "roster",
+            "at": 31.22,
+            "title": "CAÇADORAS DO VAZIO",
+            "items": [
+              {
+                "src": "productions/zzz-polemica-evento-3-4/img/retrato-miyabi.jpg",
+                "label": "MIYABI",
+                "at": 31.22
+              },
+              {
+                "src": "productions/zzz-polemica-evento-3-4/img/retrato-yixuan.jpg",
+                "label": "YIXUAN",
+                "at": 31.86
+              },
+              {
+                "src": "productions/zzz-polemica-evento-3-4/img/retrato-ye-shunguang.jpg",
+                "label": "YE SHUNGUANG",
+                "at": 32.42
+              }
+            ]
+          },
+          {
+            "kind": "versus",
+            "at": 34.36,
+            "connector": "arrow",
+            "connectorLabel": "ATIVA",
+            "left": {
+              "label": "HUGO",
+              "src": "productions/zzz-polemica-evento-3-4/img/hugo.jpg",
+              "at": 34.36
+            },
+            "right": {
+              "label": "KIT DA YIXUAN",
+              "src": "productions/zzz-polemica-evento-3-4/img/yixuan.jpg",
+              "at": 36.66
+            }
+          }
+        ],
+        "mascot": [
+          {
+            "at": 25.16,
+            "pose": "finger-up",
+            "face": "indignant",
+            "look": "viewer"
+          },
+          {
+            "at": 27.26,
+            "pose": "point",
+            "face": "neutral",
+            "look": "window"
+          },
+          {
+            "at": 29.58,
+            "pose": "present",
+            "face": "curious",
+            "look": "window"
+          },
+          {
+            "at": 31.22,
+            "pose": "count",
+            "face": "surprised",
+            "look": "cards"
+          },
+          {
+            "at": 33.42,
+            "pose": "talk",
+            "face": "neutral",
+            "look": "viewer"
+          },
+          {
+            "at": 34.36,
+            "pose": "point",
+            "face": "excited",
+            "look": "left"
+          },
+          {
+            "at": 36.66,
+            "pose": "gasp",
+            "face": "surprised",
+            "look": "right",
+            "symbol": "!"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 37.9,
+      "text": "Parte dos jogadores interpretou isso como uma piada com os personagens masculinos, e principalmente com quem gosta deles.",
+      "visual": {
+        "type": "lpv",
+        "badge": "A INTERPRETAÇÃO",
+        "windowTitle": "ZZZ · Versão 3.4",
+        "beats": [
+          {
+            "text": "Uma piada com os masculinos?",
+            "at": 39.0,
+            "accent": [
+              "piada"
+            ]
+          },
+          {
+            "text": "…e com quem gosta deles",
+            "at": 43.04,
+            "accent": [
+              "gosta"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/lighter-2.jpg",
+            "at": 37.9,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/hugo.jpg",
+            "at": 41.36,
+            "source": "teaser",
+            "camera": "pan-left"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/severian.jpg",
+            "at": 43.84,
+            "source": "teaser",
+            "camera": "zoom-in"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "stamp",
+            "text": "PIADA?",
+            "at": 40.5,
+            "until": 42.7
+          },
+          {
+            "kind": "list",
+            "at": 40.86,
+            "tone": "negative",
+            "title": "O QUE PARTE DOS JOGADORES ENTENDEU",
+            "items": [
+              {
+                "text": "Piada com os personagens masculinos",
+                "at": 40.86
+              },
+              {
+                "text": "…e com quem gosta deles",
+                "at": 43.84
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "at": 37.98,
+            "pose": "talk",
+            "face": "worried",
+            "look": "viewer"
+          },
+          {
+            "at": 39.0,
+            "pose": "arms-crossed",
+            "face": "skeptical",
+            "look": "viewer"
+          },
+          {
+            "at": 40.5,
+            "pose": "hands-hips",
+            "face": "indignant",
+            "look": "window",
+            "symbol": "anger"
+          },
+          {
+            "at": 41.36,
+            "pose": "stomp",
+            "face": "indignant",
+            "look": "viewer"
+          },
+          {
+            "at": 42.76,
+            "pose": "talk",
+            "face": "indignant",
+            "look": "viewer"
+          },
+          {
+            "at": 43.84,
+            "pose": "facepalm",
+            "face": "worried",
+            "look": "viewer"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 45.0,
+      "text": "Mas tem um detalhe importante. Essa reclamação não surgiu do nada.",
+      "visual": {
+        "type": "lpv",
+        "badge": "UM DETALHE IMPORTANTE",
+        "windowTitle": "ZZZ · Versão 3.4",
+        "beats": [
+          {
+            "text": "Um detalhe importante",
+            "at": 45.12,
+            "accent": [
+              "detalhe"
+            ]
+          },
+          {
+            "text": "Não surgiu do nada",
+            "at": 47.8,
+            "accent": [
+              "nada"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/banyue.jpg",
+            "at": 45.0,
+            "source": "teaser",
+            "camera": "zoom-out"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/retrato-severian.jpg",
+            "at": 47.8,
+            "source": "teaser",
+            "camera": "pan-up"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "stamp",
+            "text": "NÃO SURGIU DO NADA",
+            "at": 47.8
+          }
+        ],
+        "mascot": [
+          {
+            "at": 45.12,
+            "pose": "finger-up",
+            "face": "thinking",
+            "look": "viewer"
+          },
+          {
+            "at": 46.8,
+            "pose": "talk",
+            "face": "neutral",
+            "look": "viewer"
+          },
+          {
+            "at": 47.8,
+            "pose": "shake-no",
+            "face": "skeptical",
+            "look": "window"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 49.2,
+      "text": "Há muito tempo, uma parte da comunidade critica pouca quantidade de personagens masculinos e reclama que alguns deles parecem menos competitivos ou acabam ficando ofuscados por personagens femininas lançadas logo depois.",
+      "visual": {
+        "type": "lpv",
+        "badge": "O CONTEXTO",
+        "windowTitle": "ZZZ · Versão 3.4",
+        "beats": [
+          {
+            "text": "Uma crítica antiga",
+            "at": 49.26,
+            "accent": [
+              "antiga"
+            ]
+          },
+          {
+            "text": "Poucos personagens masculinos",
+            "at": 52.32,
+            "accent": [
+              "Poucos"
+            ]
+          },
+          {
+            "text": "Ofuscados pelas lançadas depois",
+            "at": 59.34,
+            "accent": [
+              "Ofuscados"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/hugo.jpg",
+            "at": 49.2,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/lighter.jpg",
+            "at": 52.32,
+            "source": "teaser",
+            "camera": "pan-right"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/severian-cena.jpg",
+            "at": 56.72,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/miyabi-2.jpg",
+            "at": 59.34,
+            "source": "arte",
+            "camera": "pan-left"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/yixuan.jpg",
+            "at": 60.92,
+            "source": "teaser",
+            "camera": "zoom-in"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "list",
+            "at": 51.68,
+            "tone": "negative",
+            "title": "O QUE PARTE DA COMUNIDADE CRITICA",
+            "items": [
+              {
+                "text": "Poucos personagens masculinos",
+                "at": 52.32
+              },
+              {
+                "text": "Alguns parecem menos competitivos",
+                "at": 57.22
+              },
+              {
+                "text": "Ofuscados pelas femininas seguintes",
+                "at": 59.34
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "at": 49.26,
+            "pose": "think",
+            "face": "thinking",
+            "look": "up"
+          },
+          {
+            "at": 50.48,
+            "pose": "present",
+            "face": "neutral",
+            "look": "window"
+          },
+          {
+            "at": 52.32,
+            "pose": "count",
+            "face": "worried",
+            "look": "cards"
+          },
+          {
+            "at": 55.1,
+            "pose": "talk",
+            "face": "worried",
+            "look": "viewer"
+          },
+          {
+            "at": 57.22,
+            "pose": "count",
+            "face": "worried",
+            "look": "cards"
+          },
+          {
+            "at": 59.34,
+            "pose": "point",
+            "face": "indignant",
+            "look": "window"
+          },
+          {
+            "at": 60.92,
+            "pose": "present",
+            "face": "curious",
+            "look": "window"
+          },
+          {
+            "at": 62.42,
+            "pose": "shrug",
+            "face": "worried",
+            "look": "viewer"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 63.2,
+      "text": "Então, quando apareceu uma descrição que parecia brincar justamente com esse padrão, a comunidade explodiu, e a HoYoverse respondeu.",
+      "visual": {
+        "type": "lpv",
+        "badge": "A REAÇÃO",
+        "windowTitle": "ZZZ · Versão 3.4",
+        "beats": [
+          {
+            "text": "Brincou com esse padrão",
+            "at": 65.78,
+            "accent": [
+              "padrão"
+            ]
+          },
+          {
+            "text": "A comunidade explodiu",
+            "at": 68.24,
+            "accent": [
+              "explodiu"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/v34-novo-evento.jpg",
+            "at": 63.2,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/sunbringer.jpg",
+            "at": 66.38,
+            "source": "teaser",
+            "camera": "pan-left"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/v34-teaser.jpg",
+            "at": 69.2,
+            "source": "teaser",
+            "camera": "zoom-out"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "list",
+            "at": 65.78,
+            "title": "O GATILHO",
+            "items": [
+              {
+                "text": "Descrição que parecia brincar com isso",
+                "at": 65.78,
+                "tone": "negative"
+              },
+              {
+                "text": "E a HoYoverse respondeu",
+                "at": 70.58,
+                "tone": "neutral"
+              }
+            ]
+          },
+          {
+            "kind": "stamp",
+            "text": "EXPLODIU",
+            "at": 69.2,
+            "until": 70.5
+          }
+        ],
+        "mascot": [
+          {
+            "at": 63.34,
+            "pose": "talk",
+            "face": "curious",
+            "look": "viewer"
+          },
+          {
+            "at": 64.64,
+            "pose": "point",
+            "face": "curious",
+            "look": "window"
+          },
+          {
+            "at": 65.78,
+            "pose": "think",
+            "face": "skeptical",
+            "look": "window"
+          },
+          {
+            "at": 67.42,
+            "pose": "talk",
+            "face": "indignant",
+            "look": "viewer"
+          },
+          {
+            "at": 69.2,
+            "pose": "gasp",
+            "face": "surprised",
+            "look": "viewer",
+            "symbol": "!"
+          },
+          {
+            "at": 70.58,
+            "pose": "point",
+            "face": "curious",
+            "look": "window"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 71.9667,
+      "text": "A empresa pediu desculpas pela falta de previsão e disse que fez revisões urgentes no conteúdo. O nome da sessão foi alterado para uma nova abordagem ao combate.",
+      "visual": {
+        "type": "lpv",
+        "badge": "A RESPOSTA",
+        "windowTitle": "ZZZ · Versão 3.4",
+        "beats": [
+          {
+            "text": "A HoYoverse pediu desculpas",
+            "at": 72.48,
+            "accent": [
+              "desculpas"
+            ]
+          },
+          {
+            "text": "O nome foi alterado",
+            "at": 77.8,
+            "accent": [
+              "alterado"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/v34-teaser.jpg",
+            "at": 71.9667,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/v34-bangboos.jpg",
+            "at": 77.76,
+            "source": "teaser",
+            "camera": "pan-right"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "quote",
+            "at": 72.48,
+            "until": 77.7,
+            "kicker": "PEDIDO DE DESCULPAS (TRADUÇÃO)",
+            "text": "Pedimos sinceras desculpas pela falta de previsão",
+            "sub": "Original: “We sincerely apologize… lack of foresight”",
+            "source": "TEXTO CITADO PELA IMPRENSA"
+          },
+          {
+            "kind": "list",
+            "at": 75.62,
+            "tone": "positive",
+            "items": [
+              {
+                "text": "Revisões urgentes no conteúdo",
+                "at": 75.62
+              }
+            ]
+          },
+          {
+            "kind": "quote",
+            "at": 77.76,
+            "kicker": "NOME ANTIGO",
+            "text": "Tem mesmo um Caçador do Vazio assim?",
+            "source": "TEXTO CITADO PELA IMPRENSA",
+            "strikeAt": 78.78,
+            "replacement": {
+              "kicker": "NOVO NOME",
+              "text": "Uma nova abordagem ao combate",
+              "sub": "“A New Approach to Combat”",
+              "at": 80.06
+            }
+          }
+        ],
+        "mascot": [
+          {
+            "at": 72.48,
+            "pose": "nod",
+            "face": "neutral",
+            "look": "window"
+          },
+          {
+            "at": 73.64,
+            "pose": "talk",
+            "face": "worried",
+            "look": "viewer"
+          },
+          {
+            "at": 75.62,
+            "pose": "present",
+            "face": "happy",
+            "look": "cards"
+          },
+          {
+            "at": 76.96,
+            "pose": "nod",
+            "face": "happy",
+            "look": "viewer"
+          },
+          {
+            "at": 77.8,
+            "pose": "point",
+            "face": "curious",
+            "look": "window"
+          },
+          {
+            "at": 78.78,
+            "pose": "shake-no",
+            "face": "skeptical",
+            "look": "window"
+          },
+          {
+            "at": 80.06,
+            "pose": "present",
+            "face": "excited",
+            "look": "window"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 81.7,
+      "text": "Só que calma. Até agora, a mudança confirmada foi no texto do evento. Não houve anúncio de que o jogo vai lançar mais personagens masculinos, mudar a ordem dos banners ou reformular o equilíbrio entre eles.",
+      "visual": {
+        "type": "lpv",
+        "badge": "O QUE MUDOU DE VERDADE",
+        "windowTitle": "ZZZ · Versão 3.4",
+        "beats": [
+          {
+            "text": "Só que calma",
+            "at": 81.8,
+            "accent": [
+              "calma"
+            ]
+          },
+          {
+            "text": "Mudou o texto do evento",
+            "at": 84.2,
+            "accent": [
+              "texto"
+            ]
+          },
+          {
+            "text": "Nada além disso",
+            "at": 86.5,
+            "accent": [
+              "Nada"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/v34-bangboos.jpg",
+            "at": 81.7,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/v34-novo-evento.jpg",
+            "at": 84.2,
+            "source": "teaser",
+            "camera": "pan-left"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/lighter.jpg",
+            "at": 88.58,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/banyue.jpg",
+            "at": 91.34,
+            "source": "teaser",
+            "camera": "pan-right"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "list",
+            "at": 84.82,
+            "items": [
+              {
+                "text": "Texto do evento",
+                "at": 85.24,
+                "tone": "positive"
+              },
+              {
+                "text": "Mais personagens masculinos",
+                "at": 88.58,
+                "tone": "negative"
+              },
+              {
+                "text": "Ordem dos banners",
+                "at": 90.38,
+                "tone": "negative"
+              },
+              {
+                "text": "Equilíbrio entre eles",
+                "at": 92.96,
+                "tone": "negative"
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "at": 81.8,
+            "pose": "calm-down",
+            "face": "skeptical",
+            "look": "viewer"
+          },
+          {
+            "at": 82.88,
+            "pose": "finger-up",
+            "face": "thinking",
+            "look": "viewer"
+          },
+          {
+            "at": 84.2,
+            "pose": "point",
+            "face": "neutral",
+            "look": "window"
+          },
+          {
+            "at": 86.5,
+            "pose": "shake-no",
+            "face": "skeptical",
+            "look": "viewer"
+          },
+          {
+            "at": 88.58,
+            "pose": "point",
+            "face": "skeptical",
+            "look": "cards"
+          },
+          {
+            "at": 90.38,
+            "pose": "shake-no",
+            "face": "skeptical",
+            "look": "cards"
+          },
+          {
+            "at": 92.0,
+            "pose": "shake-no",
+            "face": "worried",
+            "look": "cards"
+          },
+          {
+            "at": 93.34,
+            "pose": "arms-crossed",
+            "face": "skeptical",
+            "look": "viewer"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 94.1,
+      "text": "Ou seja, a treta foi resolvida na descrição. Mas a insatisfação de parte dos fãs pode continuar.",
+      "visual": {
+        "type": "lpv",
+        "badge": "SÓ NO TEXTO",
+        "windowTitle": "ZZZ · Versão 3.4",
+        "beats": [
+          {
+            "text": "Resolvida na descrição",
+            "at": 95.58,
+            "accent": [
+              "descrição"
+            ]
+          },
+          {
+            "text": "Mas a insatisfação continua",
+            "at": 97.5,
+            "accent": [
+              "insatisfação"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/sunbringer-combate.jpg",
+            "at": 94.1,
+            "source": "teaser",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/hugo-acao.jpg",
+            "at": 97.5,
+            "source": "teaser",
+            "camera": "pan-left"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "stamp",
+            "text": "SÓ NA DESCRIÇÃO",
+            "at": 95.78,
+            "until": 97.4
+          },
+          {
+            "kind": "list",
+            "at": 95.78,
+            "items": [
+              {
+                "text": "Treta resolvida no texto",
+                "at": 95.78,
+                "tone": "positive"
+              },
+              {
+                "text": "Insatisfação pode continuar",
+                "at": 97.82,
+                "tone": "negative"
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "at": 94.24,
+            "pose": "shrug",
+            "face": "neutral",
+            "look": "viewer"
+          },
+          {
+            "at": 95.78,
+            "pose": "point",
+            "face": "skeptical",
+            "look": "window"
+          },
+          {
+            "at": 97.5,
+            "pose": "talk",
+            "face": "worried",
+            "look": "viewer"
+          },
+          {
+            "at": 99.78,
+            "pose": "think",
+            "face": "worried",
+            "look": "viewer",
+            "symbol": "sweat"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 100.9,
+      "text": "Agora eu quero saber de vocês. A HoYoverse exagerou na brincadeira e desrespeitou uma parte dos jogadores? Ou a comunidade levou uma descrição de evento longe demais?",
+      "visual": {
+        "type": "lpv",
+        "badge": "E VOCÊ?",
+        "windowTitle": "ZZZ · Versão 3.4",
+        "beats": [
+          {
+            "text": "Agora eu quero saber",
+            "at": 100.96,
+            "accent": [
+              "saber"
+            ]
+          },
+          {
+            "text": "Quem exagerou?",
+            "at": 102.84,
+            "accent": [
+              "exagerou?"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/zzz-polemica-evento-3-4/img/v34-teaser.jpg",
+            "at": 100.9,
+            "source": "teaser",
+            "camera": "zoom-in"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "versus",
+            "at": 102.84,
+            "left": {
+              "label": "HOYOVERSE EXAGEROU",
+              "src": "productions/zzz-polemica-evento-3-4/img/v34-novo-evento.jpg",
+              "at": 102.84
+            },
+            "right": {
+              "label": "COMUNIDADE EXAGEROU",
+              "src": "productions/zzz-polemica-evento-3-4/img/lighter-2.jpg",
+              "at": 107.28
+            }
+          }
+        ],
+        "mascot": [
+          {
+            "at": 100.96,
+            "pose": "point",
+            "face": "excited",
+            "look": "viewer"
+          },
+          {
+            "at": 102.84,
+            "pose": "point",
+            "face": "indignant",
+            "look": "left",
+            "move": "left"
+          },
+          {
+            "at": 104.3,
+            "pose": "hands-hips",
+            "face": "indignant",
+            "look": "left"
+          },
+          {
+            "at": 105.08,
+            "pose": "stomp",
+            "face": "indignant",
+            "look": "viewer"
+          },
+          {
+            "at": 107.28,
+            "pose": "point",
+            "face": "skeptical",
+            "look": "right",
+            "move": "right"
+          },
+          {
+            "at": 108.66,
+            "pose": "talk",
+            "face": "skeptical",
+            "look": "right"
+          },
+          {
+            "at": 109.66,
+            "pose": "shrug",
+            "face": "skeptical",
+            "look": "viewer"
+          }
+        ]
+      }
+    }
+  ],
+  "outro": {
+    "startAtSeconds": 110.5,
+    "text": "Comenta aí! Foi uma desculpa necessária ou uma polêmica exagerada? E quero ver quem consegue defender seu lado sem começar uma guerra nos comentários!",
+    "visual": {
+      "type": "lpv",
+      "badge": "COMENTA AÍ",
+      "windowTitle": "ZZZ · Versão 3.4",
+      "beats": [
+        {
+          "text": "Comenta aí!",
+          "at": 110.56,
+          "accent": [
+            "aí!"
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "src": "productions/zzz-polemica-evento-3-4/img/sunbringer.jpg",
+          "at": 110.5,
+          "source": "teaser",
+          "camera": "zoom-in"
+        }
+      ],
+      "cards": [
+        {
+          "kind": "question",
+          "at": 110.56,
+          "kicker": "A PERGUNTA FINAL",
+          "lines": [
+            {
+              "text": "Foi uma desculpa necessária",
+              "accent": [
+                "necessária"
+              ]
+            },
+            {
+              "text": "ou uma polêmica exagerada?",
+              "accent": [
+                "exagerada?"
+              ]
+            }
+          ],
+          "options": [
+            "NECESSÁRIA",
+            "EXAGERADA"
+          ],
+          "cta": "Defenda seu lado nos comentários",
+          "focus": [
+            {
+              "at": 111.7,
+              "side": 0
+            },
+            {
+              "at": 113.54,
+              "side": 1
+            },
+            {
+              "at": 115.36,
+              "side": "both"
+            }
+          ]
+        }
+      ],
+      "mascot": [
+        {
+          "at": 110.56,
+          "pose": "cheer",
+          "face": "excited",
+          "look": "viewer",
+          "move": "center"
+        },
+        {
+          "at": 111.7,
+          "pose": "point",
+          "face": "happy",
+          "look": "left"
+        },
+        {
+          "at": 112.48,
+          "pose": "nod",
+          "face": "happy",
+          "look": "left"
+        },
+        {
+          "at": 113.54,
+          "pose": "point",
+          "face": "curious",
+          "look": "right"
+        },
+        {
+          "at": 114.32,
+          "pose": "shrug",
+          "face": "skeptical",
+          "look": "right"
+        },
+        {
+          "at": 115.36,
+          "pose": "present",
+          "face": "excited",
+          "look": "viewer"
+        },
+        {
+          "at": 116.68,
+          "pose": "finger-up",
+          "face": "excited",
+          "look": "viewer"
+        },
+        {
+          "at": 118.48,
+          "pose": "cheer",
+          "face": "laugh",
+          "look": "viewer"
+        },
+        {
+          "at": 119.4,
+          "pose": "point",
+          "face": "happy",
+          "look": "cards"
+        },
+        {
+          "at": 121.0,
+          "pose": "wave",
+          "face": "happy",
+          "look": "viewer"
+        },
+        {
+          "at": 122.6,
+          "pose": "point",
+          "face": "excited",
+          "look": "cards"
+        }
+      ]
+    }
+  }
+}

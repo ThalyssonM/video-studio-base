@@ -78,9 +78,20 @@ O robô grafite foi aposentado (ver `STYLE_GUIDE.md` §5). O apresentador é o
 mascote cúbico laranja com capelo preto, em `public/mascote/lpv-mascote.png`
 (fundo removido, arte original preservada) e configurado em `src/config/brand.ts`.
 
-- **Componente:** `src/components/presenter/Mascot.tsx`.
-- **Movimento contínuo:** respiração, balanço leve e flutuação, contínuos entre cenas.
-- **Reações discretas:** `wave`, `nod`, `point`, `surprised`, `shrug`, `sad`, `cheer`.
+- **Rig por partes** (`src/components/presenter/mascot/`): o PNG é a referência de
+  desenho; o mascote é redesenhado em SVG com cubo pseudo‑3D (gira e inclina),
+  rosto mapeado na face frontal (olhos com pálpebras, sobrancelhas, boca com
+  lip-sync, bochechas, olhos `><` da arte original), braços com ombro/cotovelo/mão,
+  pernas e pés, capelo 3D e borla com movimento secundário. Cores em
+  `THEME.colors.mascot`, medidas em `BRAND.rig`, tempos em `THEME.motion.mascot`.
+- **Nunca parado:** respiração, peso, micro‑inclinações, piscadas e sacadas sempre
+  ativas; os picos da narração geram gestos de fala, acenos e sobrancelhas.
+- **Direção por cues** (`pose`, `face`, `look`, `move`, `symbol`): aponta para a
+  janela, os cartões ou os lados da pergunta final; anda para os lados; mostra
+  `!`/`?`/raiva/suor. Um cue a cada 1,5–3 s, coerente com a fala.
+- **Componentes:** `MascotLayer.tsx` (camada global contínua) e `Mascot.tsx`
+  (instância local, mantém as reações legadas `wave`, `nod`, `point`, `surprised`,
+  `shrug`, `sad`, `cheer`).
 - Fica na base do quadro e nunca cobre a frase, o selo ou a janela de mídia.
 
 ## Template LPV (capturas reais)
@@ -93,8 +104,11 @@ Para vídeos de notícia/análise com imagens reais (`type: "lpv"`):
 | Selo de categoria | 480–536 | marca LPV + categoria + progresso do vídeo |
 | Janela de mídia | 566–1090 | cabeçalho com selo de origem + imagem 16:9 |
 | Cartões | 1116–1360 | listas, medidor, opções |
-| Mascote | 1400–1820 | reações discretas |
+| Mascote | 1400–1820 | rig animado: gestos, expressões, lip-sync |
 
+- Texto noticiado (títulos, comunicados) que não tenha captura real aparece como
+  cartão `quote` com o selo "TEXTO CITADO PELA IMPRENSA", nunca imitando a
+  interface do jogo.
 - Toda imagem mostra a origem no selo da janela: captura do evento, gameplay,
   teaser oficial, arte oficial, imagem de arquivo ou **representação ilustrativa**.
   Ilustração nunca aparece como registro real.

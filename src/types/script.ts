@@ -114,7 +114,7 @@ export type ExplainerSceneSpec = SceneBase & {
   stepTotal?: number;
 };
 
-/** Reações do mascote LPV (movimentos discretos do corpo). */
+/** Reações do mascote LPV (atalhos legados: viram pose + expressão do rig). */
 export type MascotReaction =
   | "idle"
   | "wave"
@@ -124,6 +124,73 @@ export type MascotReaction =
   | "cheer"
   | "nod"
   | "point";
+
+/**
+ * Poses do rig do mascote (braços, mãos, pernas e corpo).
+ * `talk` é a pose de apresentador: as mãos marcam a fala automaticamente.
+ */
+export type MascotPose =
+  | "talk"
+  | "idle"
+  | "wave"
+  | "point" // aponta para `look` (janela, lados, público)
+  | "present" // duas mãos abertas apresentando o conteúdo
+  | "count" // conta nos dedos (mão levantada que "bate" a cada item)
+  | "finger-up" // "detalhe importante"
+  | "hands-hips" // mãos na cintura (indignação)
+  | "arms-crossed"
+  | "facepalm"
+  | "shrug"
+  | "calm-down" // palmas para baixo: "calma"
+  | "think" // mão no queixo
+  | "cheer" // braços para cima
+  | "gasp" // mãos no rosto (susto)
+  | "stomp" // pisa forte (bronca)
+  | "shake-no" // balança a cabeça: "não"
+  | "nod"; // assente
+
+/** Expressões faciais do rig (olhos, sobrancelhas, boca). */
+export type MascotFace =
+  | "neutral"
+  | "happy" // olhos >< da arte original
+  | "excited"
+  | "surprised"
+  | "indignant"
+  | "curious"
+  | "skeptical"
+  | "worried"
+  | "thinking"
+  | "laugh";
+
+/** Para onde o mascote olha/aponta. */
+export type MascotLook = "viewer" | "window" | "cards" | "left" | "right" | "up";
+
+/** Deslocamento lateral do mascote na base do quadro (anda até lá). */
+export type MascotMove = "left" | "center" | "right";
+
+/** Símbolo rápido acima da cabeça. */
+export type MascotSymbol = "!" | "?" | "anger" | "sweat";
+
+/** Instrução de animação do mascote; `at` em segundos absolutos do vídeo. */
+export type MascotCue = {
+  at: number;
+  /** Atalho legado (Fortnite, explainer). */
+  reaction?: MascotReaction;
+  pose?: MascotPose;
+  face?: MascotFace;
+  look?: MascotLook;
+  move?: MascotMove;
+  symbol?: MascotSymbol;
+};
+
+/** Envelope da narração por frame (gerado por scripts/narration-envelope.mjs). */
+export type NarrationEnvelope = { fps: number; level: number[]; bright: number[] };
+
+/** Trilha global do apresentador: um mascote contínuo sobre todas as cenas. */
+export type PresenterTrack = {
+  cues: MascotCue[];
+  envelope?: NarrationEnvelope;
+};
 
 /**
  * Origem de uma imagem, sempre exibida no selo da janela de mídia
@@ -157,7 +224,36 @@ export type LpvCard =
       at: number;
       title?: string;
       tone?: "negative" | "positive" | "neutral";
-      items: { text: string; at: number }[];
+      /** `tone` por item sobrepõe o da lista (ex.: ✔ e ✖ na mesma lista). */
+      items: {
+        text: string;
+        at: number;
+        tone?: "negative" | "positive" | "neutral";
+      }[];
+    }
+  | {
+      /** Retratos que entram um a um, no momento em que cada nome é falado. */
+      kind: "roster";
+      at: number;
+      title?: string;
+      items: { src: string; label: string; at: number }[];
+    }
+  | {
+      /**
+       * Citação sobre a mídia (texto noticiado, não captura). Opcionalmente
+       * riscada em `strikeAt` e substituída por `replacement` (antes → depois).
+       */
+      kind: "quote";
+      at: number;
+      until?: number;
+      kicker: string;
+      text: string;
+      /** Texto original em inglês ou nota curta abaixo da citação. */
+      sub?: string;
+      /** Atribuição exibida no rodapé (ex.: "Texto citado pela imprensa"). */
+      source: string;
+      strikeAt?: number;
+      replacement?: { kicker: string; text: string; sub?: string; at: number };
     }
   | {
       kind: "meter";
@@ -170,8 +266,13 @@ export type LpvCard =
   | {
       kind: "versus";
       at: number;
+      until?: number;
       left: { label: string; src: string; at: number };
       right: { label: string; src: string; at: number };
+      /** `vs` (padrão) para confronto; `arrow` para relação causa → efeito. */
+      connector?: "vs" | "arrow";
+      /** Texto curto sobre a seta (apenas `arrow`). */
+      connectorLabel?: string;
     }
   | { kind: "glitch"; at: number; until?: number; label?: string }
   | {
@@ -181,6 +282,8 @@ export type LpvCard =
       lines: { text: string; accent?: string[] }[];
       options: [string, string];
       cta: string;
+      /** Lado em destaque ao longo do tempo (sincronizado com o mascote). */
+      focus?: { at: number; side: 0 | 1 | "both" }[];
     };
 
 /**
@@ -196,10 +299,12 @@ export type LpvSceneSpec = SceneBase & {
   beats: LpvBeat[];
   shots: LpvShot[];
   cards?: LpvCard[];
-  mascot?: { reaction: MascotReaction; at: number }[];
+  mascot?: MascotCue[];
   /** Início da cena e duração total do vídeo (preenchidos pela produção). */
   startSeconds?: number;
   videoSeconds?: number;
+  /** Mascote desenhado pela camada global contínua (preenchido pela produção). */
+  globalMascot?: boolean;
 };
 
 export type SceneSpec =
@@ -254,6 +359,8 @@ export type VideoScript = {
   music?: MusicTrack;
   soundEffects?: SoundEffect[];
   captions?: Caption[];
+  /** Mascote apresentador contínuo, animado por cues e pela narração. */
+  presenter?: PresenterTrack;
   /** Desenha as zonas seguras dos apps por cima do vídeo (apenas para revisão). */
   showSafeZones?: boolean;
 };

@@ -14,10 +14,12 @@ const normalize = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
  * e chamada para comentar. Movimento discreto para manter a atenção
  * durante a leitura.
  */
-export const QuestionCard: React.FC<{ card: QuestionSpec; from: number }> = ({
-  card,
-  from,
-}) => {
+export const QuestionCard: React.FC<{
+  card: QuestionSpec;
+  from: number;
+  /** Converte tempos da narração em frames locais (para `focus`). */
+  toLocal?: (at: number) => number;
+}> = ({ card, from, toLocal }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (frame < from) return null;
@@ -30,6 +32,26 @@ export const QuestionCard: React.FC<{ card: QuestionSpec; from: number }> = ({
   const ctaIn = pop(22 + card.lines.length * 6);
   const pulse = (phase: number) =>
     1 + 0.035 * Math.max(0, oscillate(local, fps, 1.6, phase));
+  // Lado em destaque (o mascote aponta para ele): cresce, o outro recua.
+  const focusKeys = toLocal ? (card.focus ?? []) : [];
+  const currentFocus = [...focusKeys]
+    .reverse()
+    .find((f) => toLocal!(f.at) <= frame);
+  const focusPop = currentFocus
+    ? spring({
+        frame: frame - toLocal!(currentFocus.at),
+        fps,
+        config: THEME.motion.springPop,
+      })
+    : 0;
+  const emphasis = (i: number) => {
+    if (!currentFocus || currentFocus.side === "both") {
+      return { scale: 1 + 0.04 * focusPop, opacity: 1 };
+    }
+    return currentFocus.side === i
+      ? { scale: 1 + 0.1 * focusPop, opacity: 1 }
+      : { scale: 1 - 0.06 * focusPop, opacity: 1 - 0.45 * focusPop };
+  };
 
   return (
     <div
@@ -113,8 +135,8 @@ export const QuestionCard: React.FC<{ card: QuestionSpec; from: number }> = ({
                 i === 0 ? THEME.colors.orange : THEME.colors.backgroundRaised,
               border: `4px solid ${i === 0 ? THEME.colors.orange : THEME.colors.text}`,
               boxShadow: THEME.shadows.window,
-              opacity: optionsIn,
-              transform: `translateY(${(1 - optionsIn) * 40}px) scale(${pulse(i * Math.PI)})`,
+              opacity: optionsIn * emphasis(i).opacity,
+              transform: `translateY(${(1 - optionsIn) * 40}px) scale(${pulse(i * Math.PI) * emphasis(i).scale})`,
             }}
           >
             {option}

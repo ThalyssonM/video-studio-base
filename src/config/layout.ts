@@ -72,4 +72,26 @@ export const LAYOUT = {
     mascot: { bottom: 1820, height: 420 },
     question: { top: 560, bottom: 1340 },
   },
+
+  /**
+   * Mascote apresentador contínuo (camada global sobre as cenas LPV).
+   * `groundY`: linha do chão (base dos pés); `scale`: px por unidade do rig.
+   * `moveOffset`: quanto ele anda para a esquerda/direita na pergunta final.
+   * `targets`: pontos do quadro para onde ele olha e aponta.
+   */
+  mascotStage: {
+    groundY: 1812,
+    centerX: VIDEO.width / 2,
+    scale: 2.25,
+    moveOffset: 235,
+    /** Símbolos (!, ?) aparecem acima e à direita da cabeça. */
+    symbolOffset: { x: 70, y: -205 },
+    targets: {
+      window: { x: contentCenterX, y: 828 },
+      cards: { x: contentCenterX, y: 1238 },
+      left: { x: contentCenterX - 215, y: 960 },
+      right: { x: contentCenterX + 215, y: 960 },
+      up: { x: VIDEO.width / 2, y: 300 },
+    },
+  },
 } as const;

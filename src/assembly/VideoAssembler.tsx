@@ -3,6 +3,7 @@ import { AudioLayer } from "../components/audio/AudioLayer";
 import { CaptionTrack } from "../components/captions/CaptionTrack";
 import { SafeZoneGuides } from "../components/layout/SafeZoneGuides";
 import { SceneFade } from "../components/layout/SceneFade";
+import { MascotLayer } from "../components/presenter/MascotLayer";
 import { THEME } from "../config/theme";
 import { resolveAsset } from "../lib/assets";
 import { SceneRenderer } from "../scenes";
@@ -67,6 +68,8 @@ export const VideoAssembler: React.FC<VideoProps> = ({ script }) => {
           </Sequence>
         );
       })}
+
+      {script.presenter ? <MascotLayer track={script.presenter} /> : null}
 
       {script.captions?.length ? (
         <CaptionTrack captions={script.captions} />

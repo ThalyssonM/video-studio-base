@@ -241,7 +241,15 @@ const Versus: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const start = toLocal(card.at);
-  if (frame < start) return null;
+  const end = card.until === undefined ? Infinity : toLocal(card.until);
+  if (frame < start || frame >= end) return null;
+  const out = Number.isFinite(end)
+    ? interpolate(frame, [end - 6, end], [1, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      })
+    : 1;
+  const arrow = card.connector === "arrow";
   const sides = [
     { ...card.left, dir: -1 },
     { ...card.right, dir: 1 },
@@ -252,7 +260,9 @@ const Versus: React.FC<{
     config: THEME.motion.springPop,
   });
   return (
-    <AbsoluteFill style={{ backgroundColor: THEME.colors.background }}>
+    <AbsoluteFill
+      style={{ backgroundColor: THEME.colors.background, opacity: out }}
+    >
       {sides.map((side, i) => {
         const p = spring({
           frame: frame - toLocal(side.at),
@@ -288,7 +298,10 @@ const Versus: React.FC<{
                 height: "100%",
                 objectFit: "cover",
                 transform: `scale(${zoom})`,
-                filter: i === 1 ? "saturate(0.55) brightness(0.85)" : undefined,
+                filter:
+                  i === 1 && !arrow
+                    ? "saturate(0.55) brightness(0.85)"
+                    : undefined,
               }}
             />
             <div
@@ -313,26 +326,255 @@ const Versus: React.FC<{
         );
       })}
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+        {arrow ? (
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: THEME.spacing.xs,
+              transform: `translateX(${(vs - 1) * 60}px) scale(${vs})`,
+            }}
+          >
+            <svg width={150} height={96} viewBox="0 0 150 96">
+              <path
+                d="M8 48 H112 M88 18 L126 48 L88 78"
+                stroke={THEME.colors.background}
+                strokeWidth={30}
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M8 48 H112 M88 18 L126 48 L88 78"
+                stroke={THEME.colors.orange}
+                strokeWidth={18}
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray={260}
+                strokeDashoffset={260 * (1 - Math.min(1, vs))}
+              />
+            </svg>
+            {card.connectorLabel ? (
+              <div
+                style={{
+                  padding: `4px ${THEME.spacing.sm}px`,
+                  borderRadius: THEME.radii.pill,
+                  backgroundColor: THEME.colors.orange,
+                  color: THEME.colors.tagText,
+                  fontFamily: THEME.fonts.heading,
+                  fontWeight: THEME.fontWeights.heavy,
+                  fontSize: THEME.fontSizes.lpvTag,
+                  letterSpacing: 1.5,
+                  whiteSpace: "nowrap",
+                  boxShadow: THEME.shadows.window,
+                }}
+              >
+                {card.connectorLabel}
+              </div>
+            ) : null}
+          </div>
+        ) : (
+          <div
+            style={{
+              width: 96,
+              height: 96,
+              borderRadius: THEME.radii.pill,
+              backgroundColor: THEME.colors.orange,
+              color: THEME.colors.tagText,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontFamily: THEME.fonts.heading,
+              fontWeight: THEME.fontWeights.heavy,
+              fontSize: THEME.fontSizes.lpvCard,
+              transform: `scale(${vs})`,
+              boxShadow: THEME.shadows.window,
+            }}
+          >
+            VS
+          </div>
+        )}
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+type QuoteCard = Extract<LpvCard, { kind: "quote" }>;
+
+/** Bloco de citação: selo, texto entre aspas e linha original/nota. */
+const QuoteBlock: React.FC<{
+  kicker: string;
+  text: string;
+  sub?: string;
+  strike: number;
+  highlight: boolean;
+}> = ({ kicker, text, sub, strike, highlight }) => (
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: THEME.spacing.xs,
+      textAlign: "center",
+      width: IMAGE_W - THEME.spacing.xl * 2,
+    }}
+  >
+    <div
+      style={{
+        padding: `4px ${THEME.spacing.sm}px`,
+        borderRadius: THEME.radii.pill,
+        backgroundColor: highlight ? THEME.colors.orange : "transparent",
+        border: `2px solid ${highlight ? THEME.colors.orange : THEME.colors.textMuted}`,
+        color: highlight ? THEME.colors.tagText : THEME.colors.textMuted,
+        fontFamily: THEME.fonts.body,
+        fontWeight: THEME.fontWeights.heavy,
+        fontSize: THEME.fontSizes.lpvTag,
+        letterSpacing: 2,
+      }}
+    >
+      {kicker}
+    </div>
+    <div
+      style={{
+        position: "relative",
+        color: highlight ? THEME.colors.text : THEME.colors.textMuted,
+        fontFamily: THEME.fonts.heading,
+        fontWeight: THEME.fontWeights.heavy,
+        fontSize: THEME.fontSizes.lpvCard * 1.3,
+        lineHeight: THEME.lineHeights.tight,
+        letterSpacing: -1,
+      }}
+    >
+      <span style={{ color: THEME.colors.orange }}>“</span>
+      {text}
+      <span style={{ color: THEME.colors.orange }}>”</span>
+      {strike > 0 ? (
         <div
           style={{
-            width: 96,
-            height: 96,
+            position: "absolute",
+            left: 0,
+            top: "50%",
+            height: 8,
+            width: `${strike * 100}%`,
             borderRadius: THEME.radii.pill,
             backgroundColor: THEME.colors.orange,
-            color: THEME.colors.tagText,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontFamily: THEME.fonts.heading,
-            fontWeight: THEME.fontWeights.heavy,
-            fontSize: THEME.fontSizes.lpvCard,
-            transform: `scale(${vs})`,
-            boxShadow: THEME.shadows.window,
+            transform: "rotate(-2deg)",
+            boxShadow: THEME.shadows.soft,
+          }}
+        />
+      ) : null}
+    </div>
+    {sub ? (
+      <div
+        style={{
+          color: THEME.colors.textMuted,
+          fontFamily: THEME.fonts.body,
+          fontStyle: "italic",
+          fontWeight: THEME.fontWeights.medium,
+          fontSize: THEME.fontSizes.lpvTag,
+        }}
+      >
+        {sub}
+      </div>
+    ) : null}
+  </div>
+);
+
+/**
+ * Citação sobre a imagem desfocada (texto noticiado, não captura do jogo).
+ * Com `strikeAt`/`replacement`: risca o texto antigo e revela o novo.
+ */
+const Quote: React.FC<{
+  card: QuoteCard;
+  toLocal: (at: number) => number;
+}> = ({ card, toLocal }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const start = toLocal(card.at);
+  const end = card.until === undefined ? Infinity : toLocal(card.until);
+  if (frame < start || frame >= end) return null;
+  const enter = spring({
+    frame: frame - start,
+    fps,
+    config: THEME.motion.springEnter,
+  });
+  const out = Number.isFinite(end)
+    ? interpolate(frame, [end - 6, end], [1, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      })
+    : 1;
+  const strike =
+    card.strikeAt === undefined
+      ? 0
+      : interpolate(
+          frame,
+          [toLocal(card.strikeAt), toLocal(card.strikeAt) + 9],
+          [0, 1],
+          { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+        );
+  const rep = card.replacement;
+  const repP = rep
+    ? spring({
+        frame: frame - toLocal(rep.at),
+        fps,
+        config: THEME.motion.springPop,
+      })
+    : 0;
+  const repOn = rep !== undefined && frame >= toLocal(rep.at);
+  return (
+    <AbsoluteFill
+      style={{
+        opacity: enter * out,
+        backgroundColor: THEME.colors.scrimStrong,
+        backdropFilter: "blur(10px)",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: 0,
+          width: 10,
+          backgroundColor: THEME.colors.orange,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          transform: `translateY(${repOn ? -105 * repP : (1 - enter) * 30}px) scale(${repOn ? 1 - 0.22 * repP : 1})`,
+        }}
+      >
+        <QuoteBlock
+          kicker={card.kicker}
+          text={card.text}
+          sub={card.sub}
+          strike={strike}
+          highlight={!repOn}
+        />
+      </div>
+      {repOn && rep ? (
+        <div
+          style={{
+            position: "absolute",
+            opacity: Math.min(1, repP * 1.5),
+            transform: `translateY(${95 + (1 - repP) * 50}px) scale(${0.85 + 0.15 * repP})`,
           }}
         >
-          VS
+          <QuoteBlock
+            kicker={rep.kicker}
+            text={rep.text}
+            sub={rep.sub}
+            strike={0}
+            highlight
+          />
         </div>
-      </AbsoluteFill>
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -369,7 +611,23 @@ export const MediaWindow: React.FC<Props> = ({
       frame >= toLocal(c.at) &&
       (c.until === undefined || frame < toLocal(c.until)),
   );
-  const tag = glitch ? SOURCE_LABEL.ilustracao : SOURCE_LABEL[current.source];
+  const quote = cards.find(
+    (c): c is QuoteCard =>
+      c.kind === "quote" &&
+      frame >= toLocal(c.at) &&
+      (c.until === undefined || frame < toLocal(c.until)),
+  );
+  const versusOn = cards.some(
+    (c) =>
+      c.kind === "versus" &&
+      frame >= toLocal(c.at) &&
+      (c.until === undefined || frame < toLocal(c.until)),
+  );
+  const tag = glitch
+    ? SOURCE_LABEL.ilustracao
+    : quote
+      ? quote.source
+      : SOURCE_LABEL[current.source];
   const illustrative = Boolean(glitch) || current.source === "ilustracao";
 
   return (
@@ -479,10 +737,12 @@ export const MediaWindow: React.FC<Props> = ({
               );
             if (card.kind === "versus")
               return <Versus key={i} card={card} toLocal={toLocal} />;
+            if (card.kind === "quote")
+              return <Quote key={i} card={card} toLocal={toLocal} />;
             return null;
           })}
         </AbsoluteFill>
-        {current.caption && !glitch ? (
+        {current.caption && !glitch && !quote && !versusOn ? (
           <div
             style={{
               position: "absolute",

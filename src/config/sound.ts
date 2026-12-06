@@ -16,6 +16,17 @@ export const SOUND = {
     versus: { src: "sfx/lpv/hit.wav", volume: 0.26 },
     question: { src: "sfx/lpv/ding.wav", volume: 0.26 },
     riser: { src: "sfx/lpv/riser.wav", volume: 0.16 },
+    // Cartões novos
+    rosterItem: { src: "sfx/lpv/pop.wav", volume: 0.2 },
+    quote: { src: "sfx/lpv/reveal.wav", volume: 0.16 },
+    strike: { src: "sfx/lpv/whoosh.wav", volume: 0.2 },
+    replacement: { src: "sfx/lpv/ding.wav", volume: 0.18 },
+    arrow: { src: "sfx/lpv/whoosh.wav", volume: 0.16 },
+    focus: { src: "sfx/lpv/tick.wav", volume: 0.16 },
+    // Reações do mascote (sempre mais baixas que a voz)
+    mascotExclaim: { src: "sfx/lpv/pop.wav", volume: 0.13 },
+    mascotQuestion: { src: "sfx/lpv/tick.wav", volume: 0.12 },
+    mascotStomp: { src: "sfx/lpv/hit.wav", volume: 0.1 },
   },
   /** Narração sempre em volume cheio. */
   narrationVolume: 1,

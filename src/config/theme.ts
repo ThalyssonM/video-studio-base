@@ -37,6 +37,36 @@ const palette = {
   flash: "rgba(255, 244, 236, 0.85)", // clarão curto nos cortes
   tagText: "#16130F", // texto sobre selos claros
 
+  // Mascote oficial (amostrado de public/mascote/lpv-mascote.png)
+  mascot: {
+    body: "#CB8055", // face frontal do cubo
+    bodyLight: "#DC9B74", // luz no canto superior esquerdo
+    bodyShade: "#AE6440", // base da face frontal
+    side: "#8E4F3D", // lateral visível
+    sideDark: "#6A3425", // topo sob o capelo / arestas
+    occlusion: "rgba(74, 19, 8, 0.55)", // sombra de contato na base do cubo
+    rim: "rgba(255, 214, 186, 0.45)", // brilho da aresta arredondada
+    limb: "#C8754F", // braços e pernas
+    limbShade: "#A4583A",
+    limbLight: "#DD9469",
+    cap: "#332F32", // tábua do capelo
+    capEdge: "#57585E", // espessura da tábua
+    capCrown: "#45474C",
+    capCrownDark: "#2B2C30",
+    tassel: "#6E6D73",
+    tasselLight: "#9A989D",
+    tasselRing: "#C9A15A",
+    feature: "#2A2321", // olhos, sobrancelhas e boca
+    mouthInside: "#5A1E16",
+    tongue: "#C9604C",
+    cheek: "rgba(242, 96, 70, 0.4)",
+    eyeShine: "rgba(255, 255, 255, 0.85)",
+    shadow: "rgba(0, 0, 0, 0.55)",
+    symbol: "#F5F5F0",
+    anger: "#E5482F",
+    sweat: "#9AD2F5",
+  },
+
   // Gráficos: sequência para séries/cartões; laranja sempre primeiro
   chart: [
     "#F26A2E",
@@ -144,6 +174,25 @@ export const THEME = {
     kenBurns: 0.07,
     /** Desfoque do fundo atrás da janela de mídia, em px. */
     backdropBlur: 38,
+    /** Rig do mascote: transições e ritmos (frames / segundos). */
+    mascot: {
+      /** Mola das mudanças de pose (leve overshoot natural). */
+      poseSpring: { damping: 13, mass: 0.7, stiffness: 120 },
+      /** Mola das mudanças de expressão. */
+      faceSpring: { damping: 18, mass: 0.5, stiffness: 160 },
+      /** Duração de uma piscada, em frames. */
+      blinkFrames: 5,
+      /** Intervalo entre piscadas, em segundos (mín.–máx.). */
+      blinkEvery: [2.2, 4.6] as const,
+      /** Intervalo entre micro-olhares (sacadas), em segundos. */
+      saccadeEvery: [0.7, 1.9] as const,
+      /** Tempo para andar até outro ponto da base, em segundos. */
+      walkSeconds: 0.75,
+      /** Duração de um símbolo acima da cabeça, em segundos. */
+      symbolSeconds: 1.7,
+      /** Ciclo de respiração, em segundos. */
+      breathSeconds: 3.2,
+    },
   },
 } as const;
 

@@ -2,6 +2,7 @@ import type { CalculateMetadataFunction } from "remotion";
 import { buildTimeline, validateScript } from "../assembly/timeline";
 import { VIDEO } from "../config/video";
 import { resolveAsset } from "../lib/assets";
+import type { NarrationEnvelope } from "../types/script";
 import {
   buildScript,
   orderedSegments,
@@ -38,7 +39,18 @@ export const calculateProductionMetadata: CalculateMetadataFunction<
       );
     }
   }
-  const script = buildScript(props.production, narrationSeconds);
+  // Envelope da narração (lip-sync do mascote), se a produção tiver um.
+  let envelope: NarrationEnvelope | undefined;
+  if (props.production.lipSync) {
+    const res = await fetch(resolveAsset(props.production.lipSync));
+    if (!res.ok) {
+      throw new Error(
+        `Não foi possível ler o envelope "${props.production.lipSync}".`,
+      );
+    }
+    envelope = (await res.json()) as NarrationEnvelope;
+  }
+  const script = buildScript(props.production, narrationSeconds, envelope);
   validateScript(script);
   return {
     durationInFrames: buildTimeline(script, VIDEO.fps).durationInFrames,

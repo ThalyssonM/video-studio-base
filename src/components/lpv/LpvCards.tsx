@@ -1,12 +1,20 @@
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  Img,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { LAYOUT } from "../../config/layout";
 import { THEME } from "../../config/theme";
 import { SAFE_ZONE } from "../../config/video";
+import { resolveAsset } from "../../lib/assets";
 import type { LpvCard } from "../../types/script";
 import { useLocalFrame } from "./time";
 
 type ListCard = Extract<LpvCard, { kind: "list" }>;
 type MeterCard = Extract<LpvCard, { kind: "meter" }>;
+type RosterCard = Extract<LpvCard, { kind: "roster" }>;
 
 const { cards: band } = LAYOUT.lpv;
 
@@ -25,8 +33,10 @@ const panelStyle: React.CSSProperties = {
   boxSizing: "border-box",
 };
 
-const Marker: React.FC<{ tone: ListCard["tone"] }> = ({ tone }) => {
-  const size = THEME.fontSizes.lpvCard;
+const Marker: React.FC<{ tone: ListCard["tone"]; size: number }> = ({
+  tone,
+  size,
+}) => {
   const color = tone === "positive" ? THEME.colors.green : THEME.colors.orange;
   return (
     <svg
@@ -70,6 +80,8 @@ const List: React.FC<{ card: ListCard; toLocal: (s: number) => number }> = ({
     fps,
     config: THEME.motion.springEnter,
   });
+  // Listas longas (4+ itens) usam texto menor para caber na faixa.
+  const itemSize = THEME.fontSizes.lpvCard * (card.items.length > 3 ? 0.85 : 1);
   return (
     <div
       style={{
@@ -107,13 +119,16 @@ const List: React.FC<{ card: ListCard; toLocal: (s: number) => number }> = ({
               gap: THEME.spacing.sm,
               marginTop: i === 0 ? 0 : THEME.spacing.xs,
               color: THEME.colors.text,
-              fontSize: THEME.fontSizes.lpvCard,
+              fontSize: itemSize,
               fontWeight: THEME.fontWeights.bold,
               opacity: Math.min(1, p * 1.5),
               transform: `translateX(${(1 - p) * -30}px)`,
             }}
           >
-            <Marker tone={card.tone ?? "neutral"} />
+            <Marker
+              tone={item.tone ?? card.tone ?? "neutral"}
+              size={itemSize}
+            />
             {item.text}
           </div>
         );
@@ -208,6 +223,122 @@ const Meter: React.FC<{ card: MeterCard; toLocal: (s: number) => number }> = ({
   );
 };
 
+/**
+ * Retratos que entram um a um, no instante em que cada nome é falado.
+ * O retrato mais recente ganha contorno laranja (é dele que a fala trata).
+ */
+const Roster: React.FC<{
+  card: RosterCard;
+  toLocal: (s: number) => number;
+}> = ({ card, toLocal }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const gap = THEME.spacing.sm;
+  const count = card.items.length;
+  const tileW = (band.width - gap * (count - 1)) / count;
+  const titleH = card.title ? THEME.fontSizes.lpvTag + THEME.spacing.xs : 0;
+  const tileH = band.bottom - band.top - titleH;
+  const latest = [...card.items]
+    .reverse()
+    .find((item) => toLocal(item.at) <= frame);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: band.top,
+        left: SAFE_ZONE.left,
+        width: band.width,
+        fontFamily: THEME.fonts.body,
+      }}
+    >
+      {card.title ? (
+        <div
+          style={{
+            height: titleH,
+            color: THEME.colors.textMuted,
+            fontSize: THEME.fontSizes.lpvTag,
+            fontWeight: THEME.fontWeights.heavy,
+            letterSpacing: 2,
+          }}
+        >
+          {card.title}
+        </div>
+      ) : null}
+      <div style={{ display: "flex", gap }}>
+        {card.items.map((item) => {
+          const start = toLocal(item.at);
+          const p = spring({
+            frame: frame - start,
+            fps,
+            config: THEME.motion.springPop,
+          });
+          const active = latest === item;
+          const zoom =
+            1.04 +
+            0.06 *
+              interpolate(frame, [start, start + fps * 6], [0, 1], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              });
+          return (
+            <div
+              key={item.label}
+              style={{
+                position: "relative",
+                width: tileW,
+                height: tileH,
+                borderRadius: THEME.radii.md,
+                overflow: "hidden",
+                backgroundColor: THEME.colors.backgroundRaised,
+                border: `4px solid ${active ? THEME.colors.orange : THEME.colors.orangeSoft}`,
+                boxShadow: THEME.shadows.soft,
+                // Antes do nome ser falado: moldura vazia esperando o retrato.
+                opacity: frame < start ? 0.35 : Math.min(1, 0.35 + p),
+                transform: `translateY(${(1 - p) * 50}px) scale(${(0.8 + 0.2 * p) * (active ? 1.03 : 1)})`,
+                boxSizing: "border-box",
+              }}
+            >
+              {frame < start ? null : (
+                <Img
+                  src={resolveAsset(item.src)}
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    transform: `scale(${zoom})`,
+                    filter: active
+                      ? undefined
+                      : "saturate(0.7) brightness(0.8)",
+                  }}
+                />
+              )}
+              <div
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  padding: `${THEME.spacing.lg}px ${THEME.spacing.xs}px ${THEME.spacing.xs}px`,
+                  background: `linear-gradient(180deg, transparent, ${THEME.colors.scrimStrong})`,
+                  color: active ? THEME.colors.orange : THEME.colors.text,
+                  fontFamily: THEME.fonts.heading,
+                  fontWeight: THEME.fontWeights.heavy,
+                  fontSize: THEME.fontSizes.lpvCard * 0.8,
+                  textAlign: "center",
+                }}
+              >
+                {frame < start ? "?" : item.label}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+type BandCard = ListCard | MeterCard | RosterCard;
+
 /** Faixa de cartões abaixo da janela: mostra o cartão mais recente já iniciado. */
 export const LpvCards: React.FC<{ cards: LpvCard[]; sceneStart: number }> = ({
   cards,
@@ -215,11 +346,14 @@ export const LpvCards: React.FC<{ cards: LpvCard[]; sceneStart: number }> = ({
 }) => {
   const frame = useCurrentFrame();
   const toLocal = useLocalFrame(sceneStart);
-  const band = cards.filter(
-    (c): c is ListCard | MeterCard => c.kind === "list" || c.kind === "meter",
+  const bandCards = cards.filter(
+    (c): c is BandCard =>
+      c.kind === "list" || c.kind === "meter" || c.kind === "roster",
   );
-  const current = [...band].reverse().find((c) => toLocal(c.at) <= frame);
+  const current = [...bandCards].reverse().find((c) => toLocal(c.at) <= frame);
   if (!current) return null;
+  if (current.kind === "roster")
+    return <Roster card={current} toLocal={toLocal} />;
   return current.kind === "list" ? (
     <List card={current} toLocal={toLocal} />
   ) : (

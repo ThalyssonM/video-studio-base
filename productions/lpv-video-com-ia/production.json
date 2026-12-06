@@ -1,0 +1,1446 @@
+{
+  "title": "Como eu crio vídeos com IA no canal LPV (Claude Code, ElevenLabs e Remotion)",
+  "topic": "Tutorial do processo do canal LPV: Claude Code instala FFmpeg, Node.js e Remotion; skill Virality para temas; Claude escreve a narração com emoções entre colchetes; voz no ElevenLabs; Claude Code monta o vídeo sincronizado; custos; revisão antes de publicar.",
+  "sources": [
+    "https://claude.com/product/claude-code",
+    "https://claude.com/pricing",
+    "https://nodejs.org/en",
+    "node_modules/remotion/LICENSE.md (licença do Remotion 4.0.547)",
+    "~/.claude/skills/virality/SKILL.md (skill Virality)"
+  ],
+  "imageCredits": "Capturas reais (05/12/2026): claude.com/product/claude-code (tela do app, terminal e comando de instalação), claude.com/pricing (plano Pro, em dólar), nodejs.org; Remotion Studio rodando este projeto; saída real de 'ffmpeg -version', 'node -v' e 'npx remotion versions'; arquivos reais renderizados (SKILL.md da skill Virality, production.json do vídeo de ZZZ, LICENSE.md do Remotion, transcricao.json e a pasta desta produção); forma de onda e nome do arquivo da narração gerada no ElevenLabs; quadros renderizados dos vídeos LPV de ZZZ 3.4 e Fortnite. Logos oficiais do pacote npm simple-icons (FFmpeg, Node.js, Claude Code, ElevenLabs) e o ícone do Remotion Studio (favicon do @remotion/studio-server). O exemplo '[excited] ...' é exemplo de formato, rotulado como tal.",
+  "narration": {
+    "src": "productions/lpv-video-com-ia/narracao.mp3"
+  },
+  "lipSync": "productions/lpv-video-com-ia/narracao.envelope.json",
+  "tailSeconds": 0,
+  "mascotCap": true,
+  "music": {
+    "src": "audio/lpv-trilha-ambiente.wav",
+    "volume": 0.1,
+    "duckedVolume": 0.035,
+    "fadeSeconds": 1.5
+  },
+  "soundEffects": [
+    {
+      "src": "sfx/lpv/riser.wav",
+      "atSeconds": 63.55,
+      "volume": 0.14
+    },
+    {
+      "src": "sfx/lpv/riser.wav",
+      "atSeconds": 106.1,
+      "volume": 0.12
+    }
+  ],
+  "captions": false,
+  "showSafeZones": false,
+  "hook": {
+    "startAtSeconds": 0.0,
+    "text": "Sabia que dá pra criar um vídeo como este usando inteligência artificial, sem aparecer, sem gravar sua própria voz e com boa parte da edição automatizada? Vou te mostrar o processo que eu uso no canal LPV!",
+    "visual": {
+      "type": "lpv",
+      "badge": "VÍDEO FEITO COM IA",
+      "windowTitle": "LPV · Vídeo com IA",
+      "beats": [
+        {
+          "text": "Um vídeo como este…",
+          "at": 0.0,
+          "accent": [
+            "este…"
+          ]
+        },
+        {
+          "text": "…feito com IA",
+          "at": 2.22,
+          "accent": [
+            "IA"
+          ]
+        },
+        {
+          "text": "Sem aparecer",
+          "at": 4.18,
+          "accent": [
+            "aparecer"
+          ]
+        },
+        {
+          "text": "Sem gravar sua voz",
+          "at": 5.22,
+          "accent": [
+            "voz"
+          ]
+        },
+        {
+          "text": "Edição automatizada",
+          "at": 6.9,
+          "accent": [
+            "automatizada"
+          ]
+        },
+        {
+          "text": "O processo do canal LPV",
+          "at": 9.36,
+          "accent": [
+            "LPV"
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "src": "productions/lpv-video-com-ia/img/canal-videos.jpg",
+          "at": 0.0,
+          "source": "canal",
+          "camera": "zoom-in"
+        },
+        {
+          "src": "productions/lpv-video-com-ia/img/claude-code-site.jpg",
+          "at": 2.22,
+          "source": "site",
+          "camera": "pan-left",
+          "caption": "Claude Code"
+        },
+        {
+          "src": "productions/lpv-video-com-ia/img/canal-videos-2.jpg",
+          "at": 4.18,
+          "source": "canal",
+          "camera": "zoom-out"
+        },
+        {
+          "src": "productions/lpv-video-com-ia/img/narracao-elevenlabs.jpg",
+          "at": 5.22,
+          "source": "documento",
+          "camera": "zoom-in",
+          "caption": "Narração gerada no ElevenLabs"
+        },
+        {
+          "src": "productions/lpv-video-com-ia/img/remotion-studio.jpg",
+          "at": 6.9,
+          "source": "tela",
+          "camera": "pan-right",
+          "caption": "Remotion Studio"
+        },
+        {
+          "src": "productions/lpv-video-com-ia/img/canal-videos.jpg",
+          "at": 9.36,
+          "source": "canal",
+          "camera": "pan-left"
+        }
+      ],
+      "cards": [],
+      "mascot": [
+        {
+          "at": 0.0,
+          "pose": "wave",
+          "face": "happy",
+          "look": "viewer"
+        },
+        {
+          "at": 1.34,
+          "pose": "point",
+          "face": "excited",
+          "look": "window"
+        },
+        {
+          "at": 2.56,
+          "pose": "present",
+          "face": "excited",
+          "look": "window"
+        },
+        {
+          "at": 4.18,
+          "pose": "shake-no",
+          "face": "curious",
+          "look": "viewer"
+        },
+        {
+          "at": 5.44,
+          "pose": "talk",
+          "face": "happy",
+          "look": "viewer"
+        },
+        {
+          "at": 6.9,
+          "pose": "present",
+          "face": "happy",
+          "look": "window"
+        },
+        {
+          "at": 8.26,
+          "pose": "think",
+          "face": "curious",
+          "look": "up",
+          "symbol": "?"
+        },
+        {
+          "at": 9.36,
+          "pose": "point",
+          "face": "excited",
+          "look": "viewer"
+        },
+        {
+          "at": 10.98,
+          "pose": "cheer",
+          "face": "laugh",
+          "look": "viewer",
+          "symbol": "!"
+        }
+      ]
+    }
+  },
+  "body": [
+    {
+      "startAtSeconds": 12.6333,
+      "text": "Primeiro, precisamos preparar o computador. Com o Claude Code, instalamos e configuramos as ferramentas necessárias, como FFmpeg, Node.js e Remotion. Assim, a IA consegue montar e renderizar os vídeos diretamente no projeto.",
+      "visual": {
+        "type": "lpv",
+        "badge": "1 · PREPARAR O PC",
+        "windowTitle": "LPV · Vídeo com IA",
+        "beats": [
+          {
+            "text": "Primeiro: preparar o PC",
+            "at": 12.7,
+            "accent": [
+              "preparar"
+            ]
+          },
+          {
+            "text": "Claude Code instala e configura",
+            "at": 15.38,
+            "accent": [
+              "Claude",
+              "Code"
+            ]
+          },
+          {
+            "text": "FFmpeg, Node.js e Remotion",
+            "at": 19.68,
+            "accent": [
+              "FFmpeg",
+              "Nodejs",
+              "Remotion"
+            ]
+          },
+          {
+            "text": "A IA monta e renderiza",
+            "at": 23.64,
+            "accent": [
+              "renderiza"
+            ]
+          },
+          {
+            "text": "…direto no projeto",
+            "at": 26.42,
+            "accent": [
+              "projeto"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/lpv-video-com-ia/img/claude-code-instalar.jpg",
+            "at": 12.6333,
+            "source": "site",
+            "camera": "zoom-in",
+            "caption": "Instalação do Claude Code"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/claude-code-site.jpg",
+            "at": 15.38,
+            "source": "site",
+            "camera": "pan-left",
+            "caption": "Claude Code"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/claude-code-terminal.jpg",
+            "at": 17.36,
+            "source": "site",
+            "camera": "zoom-in",
+            "caption": "Claude Code no terminal"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/terminal-versoes.jpg",
+            "at": 19.86,
+            "source": "terminal",
+            "camera": "pan-up"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/nodejs-site.jpg",
+            "at": 21.28,
+            "source": "site",
+            "camera": "zoom-in",
+            "caption": "Node.js"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/remotion-studio.jpg",
+            "at": 22.76,
+            "source": "tela",
+            "camera": "zoom-out",
+            "caption": "Remotion Studio"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/remotion-studio-lpv.jpg",
+            "at": 23.64,
+            "source": "tela",
+            "camera": "zoom-in",
+            "caption": "Este vídeo no Remotion"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/render-terminal.jpg",
+            "at": 25.6,
+            "source": "terminal",
+            "camera": "pan-left",
+            "caption": "Render deste vídeo"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "roster",
+            "at": 19.68,
+            "title": "AS FERRAMENTAS",
+            "items": [
+              {
+                "src": "productions/lpv-video-com-ia/img/logo-ffmpeg.jpg",
+                "label": "FFMPEG",
+                "at": 19.86
+              },
+              {
+                "src": "productions/lpv-video-com-ia/img/logo-nodejs.jpg",
+                "label": "NODE.JS",
+                "at": 21.28
+              },
+              {
+                "src": "productions/lpv-video-com-ia/img/logo-remotion.jpg",
+                "label": "REMOTION",
+                "at": 22.76
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "at": 12.7,
+            "pose": "finger-up",
+            "face": "neutral",
+            "look": "viewer"
+          },
+          {
+            "at": 13.92,
+            "pose": "talk",
+            "face": "happy",
+            "look": "viewer"
+          },
+          {
+            "at": 15.38,
+            "pose": "point",
+            "face": "excited",
+            "look": "window"
+          },
+          {
+            "at": 16.7,
+            "pose": "present",
+            "face": "happy",
+            "look": "window"
+          },
+          {
+            "at": 18.08,
+            "pose": "talk",
+            "face": "neutral",
+            "look": "viewer"
+          },
+          {
+            "at": 19.68,
+            "pose": "count",
+            "face": "excited",
+            "look": "cards"
+          },
+          {
+            "at": 21.28,
+            "pose": "point",
+            "face": "happy",
+            "look": "cards"
+          },
+          {
+            "at": 22.76,
+            "pose": "point",
+            "face": "excited",
+            "look": "cards"
+          },
+          {
+            "at": 23.64,
+            "pose": "present",
+            "face": "happy",
+            "look": "window"
+          },
+          {
+            "at": 25.6,
+            "pose": "nod",
+            "face": "happy",
+            "look": "viewer"
+          },
+          {
+            "at": 26.72,
+            "pose": "point",
+            "face": "excited",
+            "look": "window"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 28.1333,
+      "text": "Depois, usamos a Skill Virality para pesquisar assuntos com potencial de viralizar. Ela ajuda a encontrar ideias, analisar tendências e sugerir bons ganchos. Mas sempre confira as informações e as fontes antes de escolher o tema.",
+      "visual": {
+        "type": "lpv",
+        "badge": "2 · ESCOLHER O TEMA",
+        "windowTitle": "LPV · Vídeo com IA",
+        "beats": [
+          {
+            "text": "Depois: a Skill Virality",
+            "at": 28.3,
+            "accent": [
+              "Virality"
+            ]
+          },
+          {
+            "text": "Assuntos com potencial de viralizar",
+            "at": 30.86,
+            "accent": [
+              "viralizar"
+            ]
+          },
+          {
+            "text": "Confira as fontes!",
+            "at": 38.56,
+            "accent": [
+              "fontes"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/lpv-video-com-ia/img/skill-virality.jpg",
+            "at": 28.1333,
+            "source": "documento",
+            "camera": "zoom-in",
+            "caption": "Skill Virality do Claude"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/canal-videos.jpg",
+            "at": 31.42,
+            "source": "canal",
+            "camera": "pan-left"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/skill-virality-gancho.jpg",
+            "at": 33.82,
+            "source": "documento",
+            "camera": "pan-left",
+            "caption": "Skill Virality: o gancho"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/fontes-producao.jpg",
+            "at": 38.56,
+            "source": "documento",
+            "camera": "zoom-in",
+            "caption": "Fontes de um vídeo do canal"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/canal-videos-2.jpg",
+            "at": 41.64,
+            "source": "canal",
+            "camera": "pan-right"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "list",
+            "at": 33.82,
+            "title": "A SKILL AJUDA A",
+            "tone": "positive",
+            "items": [
+              {
+                "text": "Encontrar ideias",
+                "at": 34.46
+              },
+              {
+                "text": "Analisar tendências",
+                "at": 35.58
+              },
+              {
+                "text": "Sugerir bons ganchos",
+                "at": 36.82
+              }
+            ]
+          },
+          {
+            "kind": "stamp",
+            "text": "CONFIRA!",
+            "at": 39.1,
+            "until": 41.5
+          }
+        ],
+        "mascot": [
+          {
+            "at": 28.22,
+            "pose": "point",
+            "face": "excited",
+            "look": "window"
+          },
+          {
+            "at": 29.9,
+            "pose": "present",
+            "face": "happy",
+            "look": "window"
+          },
+          {
+            "at": 31.42,
+            "pose": "talk",
+            "face": "curious",
+            "look": "viewer"
+          },
+          {
+            "at": 32.98,
+            "pose": "finger-up",
+            "face": "excited",
+            "look": "viewer"
+          },
+          {
+            "at": 33.82,
+            "pose": "count",
+            "face": "happy",
+            "look": "cards"
+          },
+          {
+            "at": 35.58,
+            "pose": "count",
+            "face": "excited",
+            "look": "cards"
+          },
+          {
+            "at": 36.82,
+            "pose": "point",
+            "face": "happy",
+            "look": "cards"
+          },
+          {
+            "at": 38.56,
+            "pose": "finger-up",
+            "face": "indignant",
+            "look": "viewer",
+            "symbol": "!"
+          },
+          {
+            "at": 40.36,
+            "pose": "point",
+            "face": "skeptical",
+            "look": "window"
+          },
+          {
+            "at": 41.64,
+            "pose": "nod",
+            "face": "neutral",
+            "look": "viewer"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 42.6,
+      "text": "Escolheu a ideia? Agora peça ao Claude para escrever a narração. Eu gosto de incluir as emoções em inglês, entre colchetes, para orientar a interpretação da voz.",
+      "visual": {
+        "type": "lpv",
+        "badge": "3 · ROTEIRO",
+        "windowTitle": "LPV · Vídeo com IA",
+        "beats": [
+          {
+            "text": "Escolheu a ideia?",
+            "at": 42.68,
+            "accent": [
+              "ideia"
+            ]
+          },
+          {
+            "text": "O Claude escreve a narração",
+            "at": 43.7,
+            "accent": [
+              "narração"
+            ]
+          },
+          {
+            "text": "Emoções em inglês…",
+            "at": 46.44,
+            "accent": [
+              "inglês"
+            ]
+          },
+          {
+            "text": "…entre [colchetes]",
+            "at": 48.56,
+            "accent": [
+              "colchetes"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/lpv-video-com-ia/img/claude-code-site.jpg",
+            "at": 42.6,
+            "source": "site",
+            "camera": "zoom-in",
+            "caption": "Claude"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/claude-code-terminal.jpg",
+            "at": 46.44,
+            "source": "site",
+            "camera": "pan-right"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "quote",
+            "at": 46.44,
+            "until": 51.85,
+            "kicker": "TEXTO DA NARRAÇÃO",
+            "text": "Sabia que dá pra criar um vídeo como este?",
+            "source": "EXEMPLO DE FORMATO",
+            "strikeAt": 48.56,
+            "replacement": {
+              "kicker": "COM A EMOÇÃO ENTRE COLCHETES",
+              "text": "[excited] Sabia que dá pra criar um vídeo como este?",
+              "sub": "A tag orienta a interpretação da voz",
+              "at": 48.82
+            }
+          }
+        ],
+        "mascot": [
+          {
+            "at": 42.68,
+            "pose": "think",
+            "face": "curious",
+            "look": "viewer",
+            "symbol": "?"
+          },
+          {
+            "at": 43.7,
+            "pose": "point",
+            "face": "excited",
+            "look": "window"
+          },
+          {
+            "at": 45.02,
+            "pose": "talk",
+            "face": "happy",
+            "look": "viewer"
+          },
+          {
+            "at": 46.44,
+            "pose": "finger-up",
+            "face": "excited",
+            "look": "viewer"
+          },
+          {
+            "at": 48.82,
+            "pose": "present",
+            "face": "happy",
+            "look": "window"
+          },
+          {
+            "at": 50.36,
+            "pose": "talk",
+            "face": "neutral",
+            "look": "viewer"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 51.9,
+      "text": "Com o texto pronto, vamos para o ElevenLabs. Você pode gerar a narração usando os créditos gratuitos, que atualmente são 10 mil por mês. A quantidade de vídeos depende do tamanho do texto e da voz escolhida.",
+      "visual": {
+        "type": "lpv",
+        "badge": "4 · VOZ NO ELEVENLABS",
+        "windowTitle": "LPV · Vídeo com IA",
+        "beats": [
+          {
+            "text": "Texto pronto → ElevenLabs",
+            "at": 51.98,
+            "accent": [
+              "ElevenLabs"
+            ]
+          },
+          {
+            "text": "Créditos gratuitos",
+            "at": 56.28,
+            "accent": [
+              "gratuitos"
+            ]
+          },
+          {
+            "text": "10 mil por mês",
+            "at": 58.8,
+            "accent": [
+              "10",
+              "mil"
+            ]
+          },
+          {
+            "text": "Quantos vídeos? Depende",
+            "at": 60.52,
+            "accent": [
+              "Depende"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/lpv-video-com-ia/img/logo-elevenlabs.jpg",
+            "at": 51.9,
+            "source": "logo",
+            "camera": "zoom-in",
+            "caption": "ElevenLabs"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/narracao-elevenlabs.jpg",
+            "at": 54.86,
+            "source": "documento",
+            "camera": "pan-left",
+            "caption": "Narração deste vídeo"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/canal-videos-2.jpg",
+            "at": 60.52,
+            "source": "canal",
+            "camera": "zoom-in"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "stamp",
+            "text": "10 MIL/MÊS",
+            "at": 59.1,
+            "until": 60.45
+          },
+          {
+            "kind": "list",
+            "at": 60.52,
+            "title": "DEPENDE DE",
+            "tone": "neutral",
+            "items": [
+              {
+                "text": "Tamanho do texto",
+                "at": 62.18
+              },
+              {
+                "text": "Voz escolhida",
+                "at": 63.4
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "at": 51.98,
+            "pose": "point",
+            "face": "happy",
+            "look": "window"
+          },
+          {
+            "at": 53.9,
+            "pose": "present",
+            "face": "excited",
+            "look": "window"
+          },
+          {
+            "at": 55.34,
+            "pose": "talk",
+            "face": "happy",
+            "look": "viewer"
+          },
+          {
+            "at": 57.28,
+            "pose": "finger-up",
+            "face": "excited",
+            "look": "viewer"
+          },
+          {
+            "at": 59.1,
+            "pose": "cheer",
+            "face": "excited",
+            "look": "viewer",
+            "symbol": "!"
+          },
+          {
+            "at": 60.52,
+            "pose": "think",
+            "face": "thinking",
+            "look": "up"
+          },
+          {
+            "at": 62.18,
+            "pose": "count",
+            "face": "neutral",
+            "look": "cards"
+          },
+          {
+            "at": 63.4,
+            "pose": "count",
+            "face": "curious",
+            "look": "cards"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 64.7,
+      "text": "Agora vem a parte principal! Voltamos ao Claude Code, colocamos o áudio no projeto e pedimos para criar o vídeo sincronizado com a narração, usando imagens, animações, efeitos sonoros e movimento de câmera.",
+      "visual": {
+        "type": "lpv",
+        "badge": "5 · MONTAR O VÍDEO",
+        "windowTitle": "LPV · Vídeo com IA",
+        "beats": [
+          {
+            "text": "A parte principal!",
+            "at": 64.8,
+            "accent": [
+              "principal"
+            ]
+          },
+          {
+            "text": "De volta ao Claude Code",
+            "at": 66.74,
+            "accent": [
+              "Claude",
+              "Code"
+            ]
+          },
+          {
+            "text": "Áudio no projeto",
+            "at": 68.38,
+            "accent": [
+              "Áudio"
+            ]
+          },
+          {
+            "text": "Vídeo sincronizado com a narração",
+            "at": 69.68,
+            "accent": [
+              "sincronizado"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/lpv-video-com-ia/img/canal-videos.jpg",
+            "at": 64.7,
+            "source": "canal",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/claude-code-terminal.jpg",
+            "at": 66.74,
+            "source": "site",
+            "camera": "pan-left",
+            "caption": "Claude Code no terminal"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/terminal-projeto.jpg",
+            "at": 68.38,
+            "source": "terminal",
+            "camera": "zoom-in",
+            "caption": "A narração no projeto"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/transcricao.jpg",
+            "at": 71.24,
+            "source": "documento",
+            "camera": "pan-left",
+            "caption": "Tempo de cada palavra"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/remotion-studio-lpv.jpg",
+            "at": 73.12,
+            "source": "tela",
+            "camera": "zoom-in",
+            "caption": "Este vídeo no Remotion"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/canal-videos-2.jpg",
+            "at": 75.54,
+            "source": "canal",
+            "camera": "zoom-out"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "list",
+            "at": 73.12,
+            "tone": "positive",
+            "items": [
+              {
+                "text": "Imagens",
+                "at": 73.38
+              },
+              {
+                "text": "Animações",
+                "at": 74.26
+              },
+              {
+                "text": "Efeitos sonoros",
+                "at": 75.22
+              },
+              {
+                "text": "Movimento de câmera",
+                "at": 76.32
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "at": 64.8,
+            "pose": "cheer",
+            "face": "excited",
+            "look": "viewer",
+            "symbol": "!"
+          },
+          {
+            "at": 66.74,
+            "pose": "point",
+            "face": "happy",
+            "look": "window"
+          },
+          {
+            "at": 68.38,
+            "pose": "present",
+            "face": "neutral",
+            "look": "window"
+          },
+          {
+            "at": 69.94,
+            "pose": "talk",
+            "face": "curious",
+            "look": "viewer"
+          },
+          {
+            "at": 71.24,
+            "pose": "point",
+            "face": "excited",
+            "look": "window"
+          },
+          {
+            "at": 73.12,
+            "pose": "count",
+            "face": "happy",
+            "look": "cards"
+          },
+          {
+            "at": 74.26,
+            "pose": "count",
+            "face": "excited",
+            "look": "cards"
+          },
+          {
+            "at": 75.54,
+            "pose": "count",
+            "face": "happy",
+            "look": "cards"
+          },
+          {
+            "at": 76.32,
+            "pose": "point",
+            "face": "excited",
+            "look": "cards"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 77.6667,
+      "text": "As ferramentas principais são gratuitas, mas o Claude Pro, que eu uso, custa cerca de 110 reais no meu caso. O preço pode variar. O ElevenLabs tem plano gratuito e opções pagas. E o Remotion pode ser gratuito para uso individual, seguindo as condições da licença.",
+      "visual": {
+        "type": "lpv",
+        "badge": "QUANTO CUSTA?",
+        "windowTitle": "LPV · Vídeo com IA",
+        "beats": [
+          {
+            "text": "Ferramentas principais: grátis",
+            "at": 77.76,
+            "accent": [
+              "grátis"
+            ]
+          },
+          {
+            "text": "Claude Pro: ~R$ 110 no meu caso",
+            "at": 80.14,
+            "accent": [
+              "110"
+            ]
+          },
+          {
+            "text": "O preço pode variar",
+            "at": 84.58,
+            "accent": [
+              "variar"
+            ]
+          },
+          {
+            "text": "ElevenLabs: grátis ou pago",
+            "at": 86.02,
+            "accent": [
+              "grátis",
+              "pago"
+            ]
+          },
+          {
+            "text": "Remotion: grátis p/ uso individual",
+            "at": 89.32,
+            "accent": [
+              "grátis"
+            ]
+          },
+          {
+            "text": "Seguindo a licença",
+            "at": 92.44,
+            "accent": [
+              "licença"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/lpv-video-com-ia/img/terminal-versoes.jpg",
+            "at": 77.6667,
+            "source": "terminal",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/claude-pro-preco.jpg",
+            "at": 80.14,
+            "source": "site",
+            "camera": "zoom-in",
+            "caption": "Plano Pro (preço em dólar)"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/claude-planos.jpg",
+            "at": 84.58,
+            "source": "site",
+            "camera": "pan-left",
+            "caption": "Planos do Claude (em dólar)"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/logo-elevenlabs.jpg",
+            "at": 86.02,
+            "source": "logo",
+            "camera": "zoom-in",
+            "caption": "ElevenLabs"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/remotion-studio.jpg",
+            "at": 89.32,
+            "source": "tela",
+            "camera": "zoom-in",
+            "caption": "Remotion Studio"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/remotion-licenca.jpg",
+            "at": 91.44,
+            "source": "documento",
+            "camera": "pan-up",
+            "caption": "Licença do Remotion"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "stamp",
+            "text": "GRÁTIS",
+            "at": 79.3,
+            "until": 80.1
+          },
+          {
+            "kind": "list",
+            "at": 80.14,
+            "title": "CUSTOS NO MEU CASO",
+            "items": [
+              {
+                "text": "Claude Pro · ~R$ 110/mês",
+                "at": 80.56,
+                "tone": "neutral"
+              },
+              {
+                "text": "ElevenLabs · grátis ou pago",
+                "at": 86.32,
+                "tone": "positive"
+              },
+              {
+                "text": "Remotion · grátis (individual)",
+                "at": 89.52,
+                "tone": "positive"
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "at": 77.76,
+            "pose": "present",
+            "face": "happy",
+            "look": "window"
+          },
+          {
+            "at": 79.3,
+            "pose": "cheer",
+            "face": "happy",
+            "look": "viewer"
+          },
+          {
+            "at": 80.14,
+            "pose": "finger-up",
+            "face": "neutral",
+            "look": "viewer"
+          },
+          {
+            "at": 81.6,
+            "pose": "point",
+            "face": "neutral",
+            "look": "window"
+          },
+          {
+            "at": 82.86,
+            "pose": "talk",
+            "face": "neutral",
+            "look": "viewer"
+          },
+          {
+            "at": 84.58,
+            "pose": "shrug",
+            "face": "skeptical",
+            "look": "viewer"
+          },
+          {
+            "at": 86.02,
+            "pose": "point",
+            "face": "happy",
+            "look": "window"
+          },
+          {
+            "at": 87.36,
+            "pose": "count",
+            "face": "happy",
+            "look": "cards"
+          },
+          {
+            "at": 89.32,
+            "pose": "point",
+            "face": "curious",
+            "look": "window"
+          },
+          {
+            "at": 90.42,
+            "pose": "nod",
+            "face": "happy",
+            "look": "viewer"
+          },
+          {
+            "at": 92.44,
+            "pose": "finger-up",
+            "face": "thinking",
+            "look": "viewer"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 94.2,
+      "text": "No final, a IA renderiza o vídeo, mas não publique sem revisar. Confira a narração, as imagens, os cortes e se tudo está correto.",
+      "visual": {
+        "type": "lpv",
+        "badge": "6 · REVISAR",
+        "windowTitle": "LPV · Vídeo com IA",
+        "beats": [
+          {
+            "text": "A IA renderiza o vídeo",
+            "at": 94.36,
+            "accent": [
+              "renderiza"
+            ]
+          },
+          {
+            "text": "Não publique sem revisar!",
+            "at": 96.66,
+            "accent": [
+              "revisar"
+            ]
+          },
+          {
+            "text": "Confira tudo",
+            "at": 98.88,
+            "accent": [
+              "tudo"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/lpv-video-com-ia/img/render-terminal.jpg",
+            "at": 94.2,
+            "source": "terminal",
+            "camera": "zoom-in",
+            "caption": "Render deste vídeo"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/remotion-studio-lpv.jpg",
+            "at": 96.66,
+            "source": "tela",
+            "camera": "pan-left",
+            "caption": "Revisão no Remotion"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/narracao-elevenlabs.jpg",
+            "at": 99.26,
+            "source": "documento",
+            "camera": "zoom-in"
+          },
+          {
+            "src": "productions/lpv-video-com-ia/img/canal-videos-2.jpg",
+            "at": 100.26,
+            "source": "canal",
+            "camera": "pan-right"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "stamp",
+            "text": "REVISE!",
+            "at": 97.76,
+            "until": 99.0
+          },
+          {
+            "kind": "list",
+            "at": 98.88,
+            "tone": "positive",
+            "items": [
+              {
+                "text": "Narração",
+                "at": 99.26
+              },
+              {
+                "text": "Imagens",
+                "at": 100.26
+              },
+              {
+                "text": "Cortes",
+                "at": 101.2
+              },
+              {
+                "text": "Tudo correto",
+                "at": 102.02
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "at": 94.36,
+            "pose": "present",
+            "face": "happy",
+            "look": "window"
+          },
+          {
+            "at": 96.66,
+            "pose": "shake-no",
+            "face": "indignant",
+            "look": "viewer",
+            "symbol": "!"
+          },
+          {
+            "at": 98.88,
+            "pose": "count",
+            "face": "neutral",
+            "look": "cards"
+          },
+          {
+            "at": 100.26,
+            "pose": "count",
+            "face": "curious",
+            "look": "cards"
+          },
+          {
+            "at": 101.2,
+            "pose": "count",
+            "face": "neutral",
+            "look": "cards"
+          },
+          {
+            "at": 102.02,
+            "pose": "nod",
+            "face": "happy",
+            "look": "viewer"
+          }
+        ]
+      }
+    },
+    {
+      "startAtSeconds": 103.2,
+      "text": "E aí, você acha que esse processo facilita criar vídeos para a internet?",
+      "visual": {
+        "type": "lpv",
+        "badge": "E VOCÊ?",
+        "windowTitle": "LPV · Vídeo com IA",
+        "beats": [
+          {
+            "text": "E aí?",
+            "at": 103.32,
+            "accent": [
+              "aí"
+            ]
+          }
+        ],
+        "shots": [
+          {
+            "src": "productions/lpv-video-com-ia/img/canal-videos.jpg",
+            "at": 103.2,
+            "source": "canal",
+            "camera": "zoom-in"
+          }
+        ],
+        "cards": [
+          {
+            "kind": "question",
+            "at": 103.32,
+            "kicker": "RESPONDE AÍ",
+            "lines": [
+              {
+                "text": "Esse processo",
+                "accent": []
+              },
+              {
+                "text": "facilita criar vídeos?",
+                "accent": [
+                  "facilita"
+                ]
+              }
+            ],
+            "options": [
+              "FACILITA",
+              "NÃO FACILITA"
+            ],
+            "cta": "Responde nos comentários",
+            "focus": [
+              {
+                "at": 105.08,
+                "side": 0
+              },
+              {
+                "at": 106.06,
+                "side": 1
+              }
+            ]
+          }
+        ],
+        "mascot": [
+          {
+            "at": 103.32,
+            "pose": "point",
+            "face": "excited",
+            "look": "viewer"
+          },
+          {
+            "at": 105.08,
+            "pose": "point",
+            "face": "happy",
+            "look": "left",
+            "move": "left"
+          },
+          {
+            "at": 106.06,
+            "pose": "point",
+            "face": "curious",
+            "look": "right",
+            "move": "right"
+          }
+        ]
+      }
+    }
+  ],
+  "outro": {
+    "startAtSeconds": 107.2667,
+    "text": "Quer os prompts que eu usei? Digite eu quero nos comentários que eu te mando!",
+    "visual": {
+      "type": "lpv",
+      "badge": "COMENTA AÍ",
+      "windowTitle": "LPV · Vídeo com IA",
+      "beats": [
+        {
+          "text": "Quer os prompts?",
+          "at": 107.38,
+          "accent": [
+            "prompts"
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "src": "productions/lpv-video-com-ia/img/canal-videos-2.jpg",
+          "at": 107.2667,
+          "source": "canal",
+          "camera": "zoom-in"
+        }
+      ],
+      "cards": [
+        {
+          "kind": "question",
+          "at": 107.2667,
+          "kicker": "NOS COMENTÁRIOS",
+          "lines": [
+            {
+              "text": "Comenta",
+              "accent": []
+            },
+            {
+              "text": "EU QUERO!",
+              "accent": [
+                "EU",
+                "QUERO"
+              ]
+            }
+          ],
+          "comment": {
+            "text": "EU QUERO!",
+            "at": 109.24
+          },
+          "cta": "que eu te mando os prompts"
+        }
+      ],
+      "mascot": [
+        {
+          "at": 107.38,
+          "pose": "cheer",
+          "face": "excited",
+          "look": "viewer",
+          "move": "center",
+          "symbol": "!"
+        },
+        {
+          "at": 108.78,
+          "pose": "point",
+          "face": "happy",
+          "look": "cards"
+        },
+        {
+          "at": 110.1,
+          "pose": "wave",
+          "face": "happy",
+          "look": "viewer"
+        },
+        {
+          "at": 110.88,
+          "pose": "point",
+          "face": "excited",
+          "look": "viewer"
+        }
+      ]
+    }
+  }
+}

@@ -31,6 +31,12 @@ export const SOURCE_LABEL: Record<ShotSource, string> = {
   arte: "ARTE OFICIAL",
   arquivo: "IMAGEM DE ARQUIVO",
   ilustracao: "REPRESENTAÇÃO ILUSTRATIVA",
+  site: "SITE OFICIAL",
+  tela: "CAPTURA DE TELA",
+  logo: "LOGO OFICIAL",
+  terminal: "SAÍDA REAL DO TERMINAL",
+  documento: "ARQUIVO REAL",
+  canal: "VÍDEOS DO CANAL",
 };
 
 /** Movimentos alternados quando a cena não define `camera`. */

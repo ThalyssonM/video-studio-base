@@ -49,7 +49,11 @@ export const MascotLayer: React.FC<{ track: PresenterTrack }> = ({ track }) => {
         viewBox={`0 0 ${VIDEO.width} ${VIDEO.height}`}
         style={{ position: "absolute", inset: 0, overflow: "visible" }}
       >
-        <MascotRig state={state} symbolOffset={p.symbolOffset} />
+        <MascotRig
+          state={state}
+          symbolOffset={p.symbolOffset}
+          showCap={track.showCap}
+        />
       </svg>
     </AbsoluteFill>
   );

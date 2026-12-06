@@ -121,6 +121,7 @@ const lpvSoundEffects = (
       case "question":
         add("question", card.at);
         (card.focus ?? []).forEach((f) => add("focus", f.at));
+        if (card.comment) add("comment", card.comment.at);
         break;
     }
   }
@@ -275,7 +276,9 @@ export const buildScript = (
     narration: p.narration
       ? { volume: SOUND.narrationVolume, ...p.narration }
       : undefined,
-    presenter: globalMascot ? { cues: presenterCues, envelope } : undefined,
+    presenter: globalMascot
+      ? { cues: presenterCues, envelope, showCap: p.mascotCap }
+      : undefined,
     showSafeZones: p.showSafeZones ?? false,
   };
 };
@@ -293,12 +296,17 @@ const narrationTimeline = (p: Production, narrationLength?: number) => {
   }
   const segments = orderedSegments(p);
   const starts = segments.map(({ segment }) => snap(segment.startAtSeconds!));
-  const end = snap(
-    Math.max(
-      narrationLength + (p.tailSeconds ?? 0),
-      starts[starts.length - 1] + MIN_SCENE_SECONDS,
-    ),
-  );
+  // Fim arredondado PARA CIMA ao frame: com `tailSeconds: 0` o vídeo dura
+  // exatamente a narração (menos de 1 frame de diferença) e nunca a corta.
+  const end =
+    Math.ceil(
+      Math.max(
+        narrationLength + (p.tailSeconds ?? 0),
+        starts[starts.length - 1] + MIN_SCENE_SECONDS,
+      ) *
+        VIDEO.fps -
+        1e-6,
+    ) / VIDEO.fps;
   if (end < narrationLength) {
     throw new Error("O vídeo terminaria antes do fim da narração.");
   }

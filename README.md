@@ -73,13 +73,17 @@ o vídeo terminasse antes da narração. Todos os tempos (`at`) são segundos da
 ```
 
 - `source` (selo obrigatório): `captura`, `gameplay`, `teaser`, `arte`, `arquivo`,
-  `ilustracao`.
+  `ilustracao`; para tutoriais de ferramentas: `site` (página oficial), `tela` (captura
+  de tela), `logo` (logo oficial), `terminal` (saída real de comandos), `documento`
+  (arquivo real: projeto, licença, áudio) e `canal` (quadros de vídeos do canal).
 - `cards`: `stamp`, `list` (`tone` na lista ou por item: negative/positive/neutral),
   `roster` (retratos que entram no nome falado), `quote` (citação noticiada sobre a
   imagem, com `strikeAt` + `replacement` para "antes → depois"), `meter`, `versus`
   (`connector: "arrow"` + `connectorLabel` para causa → efeito; `until`), `glitch`
   (representação ilustrativa de falha) e `question` (pergunta final; `focus`
-  destaca o lado para onde o mascote aponta).
+  destaca o lado para onde o mascote aponta; sem `options` e com
+  `comment: { "text", "at" }` vira um chamado direto com caixa de comentário digitada,
+  ex.: "Comenta EU QUERO!").
 - `mascot`: cues `{ "at", "pose", "face", "look", "move", "symbol" }` (ou o atalho
   legado `reaction`). Poses: `talk`, `idle`, `wave`, `point`, `present`, `count`,
   `finger-up`, `hands-hips`, `arms-crossed`, `facepalm`, `shrug`, `calm-down`,
@@ -89,6 +93,10 @@ o vídeo terminasse antes da narração. Todos os tempos (`at`) são segundos da
   para o alvo). `move`: `left`/`center`/`right` (anda). `symbol`: `!`, `?`, `anger`,
   `sweat`. Com narração única, o mascote vira uma camada contínua sobre todas as
   cenas (poses nunca "pulam" nos cortes). Use um cue a cada ~1,5–3 s.
+- `tailSeconds: 0`: o vídeo termina junto com a narração (fim arredondado para cima ao
+  frame, nunca corta a fala).
+- `mascotCap: true` (opcional): desenha o capelo, rígido na cabeça, só nessa produção.
+  O padrão continua sendo a versão oficial sem capelo; use apenas a pedido do usuário.
 - `lipSync` (opcional): envelope da narração para a boca e os gestos de fala do
   mascote. Gere com `node scripts/narration-envelope.mjs public/productions/<slug>/narracao.mp3`
   e informe `"lipSync": "productions/<slug>/narracao.envelope.json"`.
@@ -101,8 +109,10 @@ o vídeo terminasse antes da narração. Todos os tempos (`at`) são segundos da
   Só use se nada além do mascote mudou desde o render original.
 - **Revisar o rig:** `npx remotion still MascotPoseSheet out/poses.png --frame=45`
   mostra todas as poses e expressões (braços, capelo e rosto) lado a lado.
-- Exemplos: `productions/fortnite-capitulo-7-capitao-x/production.json` e
-  `productions/zzz-polemica-evento-3-4/production.json` (rig completo, lip-sync).
+- Exemplos: `productions/fortnite-capitulo-7-capitao-x/production.json`,
+  `productions/zzz-polemica-evento-3-4/production.json` (rig completo, lip-sync) e
+  `productions/lpv-video-com-ia/production.json` (tutorial de ferramentas com capturas
+  reais, duração exata da narração, capelo ligado a pedido e chamado "Comenta EU QUERO!").
 
 ### Template `explainer`
 

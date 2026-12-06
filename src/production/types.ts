@@ -74,6 +74,11 @@ export type Production = {
    * gerado por `node scripts/narration-envelope.mjs <narracao.mp3>`.
    */
   lipSync?: string;
+  /**
+   * Desenhar o capelo do mascote nesta produção (rígido na cabeça).
+   * Padrão: versão oficial sem capelo; ligar só a pedido do usuário.
+   */
+  mascotCap?: boolean;
   /** Efeitos sonoros extras em segundos absolutos. */
   soundEffects?: SoundEffect[];
   /** Gerar legendas a partir do texto dos segmentos. Padrão: true. */

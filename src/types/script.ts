@@ -190,6 +190,11 @@ export type NarrationEnvelope = { fps: number; level: number[]; bright: number[]
 export type PresenterTrack = {
   cues: MascotCue[];
   envelope?: NarrationEnvelope;
+  /**
+   * Desenhar o capelo (rígido na cabeça). Padrão: `BRAND.rig.showCap`
+   * (desligado na versão oficial); ligar só quando o usuário pedir.
+   */
+  showCap?: boolean;
 };
 
 /**
@@ -202,7 +207,14 @@ export type ShotSource =
   | "teaser" // material oficial de divulgação
   | "arte" // arte-chave oficial
   | "arquivo" // imagem real de outro momento (contexto)
-  | "ilustracao"; // representação visual, não é registro
+  | "ilustracao" // representação visual, não é registro
+  // Tutoriais de ferramentas (capturas e arquivos reais)
+  | "site" // captura da página oficial da ferramenta
+  | "tela" // captura de tela de um programa em uso
+  | "logo" // logotipo oficial
+  | "terminal" // saída real de comandos no terminal
+  | "documento" // arquivo real (projeto, licença, áudio)
+  | "canal"; // quadros de vídeos já publicados pelo canal
 
 /** Tempos (`at`) em segundos absolutos da narração/vídeo. */
 export type LpvShot = {
@@ -280,7 +292,10 @@ export type LpvCard =
       at: number;
       kicker: string;
       lines: { text: string; accent?: string[] }[];
-      options: [string, string];
+      /** Dois lados da pergunta. Omitir para um chamado direto (ex.: "comenta X"). */
+      options?: [string, string];
+      /** Comentário digitado numa caixa de comentário (chamado para comentar). */
+      comment?: { text: string; at: number };
       cta: string;
       /** Lado em destaque ao longo do tempo (sincronizado com o mascote). */
       focus?: { at: number; side: 0 | 1 | "both" }[];

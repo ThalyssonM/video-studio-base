@@ -106,6 +106,7 @@ export const THEME = {
     lpvCard: 40, // itens dos cartões
     lpvTag: 22, // selo de origem da imagem (captura, teaser, ilustração)
     lpvQuestion: 82, // pergunta final
+    lpvComment: 60, // texto digitado na caixa de comentário (chamado final)
     title: 104, // títulos de abertura
     subtitle: 52,
     badge: 40, // selo de etapa

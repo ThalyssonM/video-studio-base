@@ -1,13 +1,132 @@
-import { spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { BRAND } from "../../config/brand";
 import { LAYOUT } from "../../config/layout";
 import { THEME } from "../../config/theme";
 import { SAFE_ZONE } from "../../config/video";
+import { resolveAsset } from "../../lib/assets";
 import { oscillate } from "../../lib/motion";
 import type { LpvCard } from "../../types/script";
 
 type QuestionSpec = Extract<LpvCard, { kind: "question" }>;
 
 const normalize = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
+/** Letras digitadas por segundo na caixa de comentário. */
+const TYPE_CHARS_PER_SECOND = 14;
+
+/**
+ * Caixa de comentário (chamado final): avatar do canal, texto digitado
+ * letra a letra com cursor e botão de enviar que pulsa ao terminar.
+ */
+const CommentBox: React.FC<{ text: string; start: number; enter: number }> = ({
+  text,
+  start,
+  enter,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const typed = Math.max(
+    0,
+    Math.min(
+      text.length,
+      Math.floor(((frame - start) / fps) * TYPE_CHARS_PER_SECOND),
+    ),
+  );
+  const done = typed >= text.length;
+  const doneAt = start + Math.ceil((text.length / TYPE_CHARS_PER_SECOND) * fps);
+  const send = spring({
+    frame: frame - doneAt,
+    fps,
+    config: THEME.motion.springPop,
+  });
+  const cursorOn = Math.floor(frame / (fps / 2)) % 2 === 0 || !done;
+  const avatar = THEME.fontSizes.lpvComment * 1.5;
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: THEME.spacing.md,
+        width: LAYOUT.contentWidth - THEME.spacing.lg * 2,
+        padding: `${THEME.spacing.md}px ${THEME.spacing.lg}px`,
+        borderRadius: THEME.radii.pill,
+        backgroundColor: THEME.colors.surface,
+        boxShadow: THEME.shadows.window,
+        border: `4px solid ${done ? THEME.colors.orange : THEME.colors.surface}`,
+        opacity: enter,
+        transform: `translateY(${(1 - enter) * 50}px) scale(${0.9 + 0.1 * enter})`,
+        boxSizing: "border-box",
+      }}
+    >
+      <div
+        style={{
+          width: avatar,
+          height: avatar,
+          flexShrink: 0,
+          borderRadius: avatar / 2,
+          backgroundColor: THEME.colors.backgroundRaised,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          overflow: "hidden",
+        }}
+      >
+        <Img
+          src={resolveAsset(BRAND.mascot.src)}
+          style={{ height: avatar * 0.78 }}
+        />
+      </div>
+      <div
+        style={{
+          flex: 1,
+          textAlign: "left",
+          fontFamily: THEME.fonts.heading,
+          fontSize: THEME.fontSizes.lpvComment,
+          fontWeight: THEME.fontWeights.heavy,
+          letterSpacing: -1,
+          color:
+            typed > 0 ? THEME.colors.tagText : THEME.colors.surfaceTextMuted,
+          whiteSpace: "nowrap",
+        }}
+      >
+        {typed > 0 ? text.slice(0, typed) : "Adicione um comentário…"}
+        <span
+          style={{
+            display: "inline-block",
+            width: 5,
+            height: THEME.fontSizes.lpvComment,
+            marginLeft: 6,
+            verticalAlign: "middle",
+            backgroundColor: THEME.colors.orange,
+            opacity: cursorOn ? 1 : 0,
+          }}
+        />
+      </div>
+      <div
+        style={{
+          width: avatar,
+          height: avatar,
+          flexShrink: 0,
+          borderRadius: avatar / 2,
+          backgroundColor: done
+            ? THEME.colors.orange
+            : THEME.colors.surfaceHeader,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          transform: `scale(${1 + 0.18 * send * Math.max(0, oscillate(frame - doneAt, fps, 1.2))})`,
+        }}
+      >
+        <svg width={avatar * 0.5} height={avatar * 0.5} viewBox="0 0 40 40">
+          <path
+            d="M6 20 L34 8 L26 34 L19 22 Z"
+            fill={done ? THEME.colors.tagText : THEME.colors.surfaceTextMuted}
+          />
+        </svg>
+      </div>
+    </div>
+  );
+};
 
 /**
  * Pergunta final (STYLE_GUIDE.md §9): texto grande, dois lados claros
@@ -28,7 +147,8 @@ export const QuestionCard: React.FC<{
   const pop = (delay: number) =>
     spring({ frame: local - delay, fps, config: THEME.motion.springPop });
   const kicker = pop(0);
-  const optionsIn = pop(10 + card.lines.length * 6);
+  const optionsDelay = 10 + card.lines.length * 6;
+  const optionsIn = pop(optionsDelay);
   const ctaIn = pop(22 + card.lines.length * 6);
   const pulse = (phase: number) =>
     1 + 0.035 * Math.max(0, oscillate(local, fps, 1.6, phase));
@@ -119,30 +239,39 @@ export const QuestionCard: React.FC<{
           );
         })}
       </div>
-      <div style={{ display: "flex", gap: THEME.spacing.md }}>
-        {card.options.map((option, i) => (
-          <div
-            key={option}
-            style={{
-              minWidth: 330,
-              padding: `${THEME.spacing.md}px ${THEME.spacing.lg}px`,
-              borderRadius: THEME.radii.md,
-              fontSize: THEME.fontSizes.lpvCard * 1.3,
-              fontWeight: THEME.fontWeights.heavy,
-              letterSpacing: 1,
-              color: i === 0 ? THEME.colors.tagText : THEME.colors.text,
-              backgroundColor:
-                i === 0 ? THEME.colors.orange : THEME.colors.backgroundRaised,
-              border: `4px solid ${i === 0 ? THEME.colors.orange : THEME.colors.text}`,
-              boxShadow: THEME.shadows.window,
-              opacity: optionsIn * emphasis(i).opacity,
-              transform: `translateY(${(1 - optionsIn) * 40}px) scale(${pulse(i * Math.PI) * emphasis(i).scale})`,
-            }}
-          >
-            {option}
-          </div>
-        ))}
-      </div>
+      {card.comment ? (
+        <CommentBox
+          text={card.comment.text}
+          start={toLocal ? toLocal(card.comment.at) : from + optionsDelay}
+          enter={optionsIn}
+        />
+      ) : null}
+      {card.options ? (
+        <div style={{ display: "flex", gap: THEME.spacing.md }}>
+          {card.options.map((option, i) => (
+            <div
+              key={option}
+              style={{
+                minWidth: 330,
+                padding: `${THEME.spacing.md}px ${THEME.spacing.lg}px`,
+                borderRadius: THEME.radii.md,
+                fontSize: THEME.fontSizes.lpvCard * 1.3,
+                fontWeight: THEME.fontWeights.heavy,
+                letterSpacing: 1,
+                color: i === 0 ? THEME.colors.tagText : THEME.colors.text,
+                backgroundColor:
+                  i === 0 ? THEME.colors.orange : THEME.colors.backgroundRaised,
+                border: `4px solid ${i === 0 ? THEME.colors.orange : THEME.colors.text}`,
+                boxShadow: THEME.shadows.window,
+                opacity: optionsIn * emphasis(i).opacity,
+                transform: `translateY(${(1 - optionsIn) * 40}px) scale(${pulse(i * Math.PI) * emphasis(i).scale})`,
+              }}
+            >
+              {option}
+            </div>
+          ))}
+        </div>
+      ) : null}
       <div
         style={{
           opacity: ctaIn,

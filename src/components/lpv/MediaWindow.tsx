@@ -263,6 +263,32 @@ const Versus: React.FC<{
     <AbsoluteFill
       style={{ backgroundColor: THEME.colors.background, opacity: out }}
     >
+      {sides.map((side, i) =>
+        frame < toLocal(side.at) ? (
+          // Lado ainda não falado: espaço reservado, sem tela preta.
+          <div
+            key={`wait-${i}`}
+            style={{
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: i === 0 ? 0 : IMAGE_W / 2,
+              width: IMAGE_W / 2,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: THEME.colors.backgroundRaised,
+              color: THEME.colors.orange,
+              fontFamily: THEME.fonts.heading,
+              fontWeight: THEME.fontWeights.heavy,
+              fontSize: THEME.fontSizes.lpvStamp * 1.4,
+              opacity: 0.55 + 0.4 * Math.abs(oscillate(frame, fps, 1.2)),
+            }}
+          >
+            ?
+          </div>
+        ) : null,
+      )}
       {sides.map((side, i) => {
         const p = spring({
           frame: frame - toLocal(side.at),

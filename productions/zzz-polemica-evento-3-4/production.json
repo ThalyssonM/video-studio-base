@@ -541,7 +541,7 @@
             "title": "O QUE PARTE DOS JOGADORES ENTENDEU",
             "items": [
               {
-                "text": "Piada com os personagens masculinos",
+                "text": "Piada com os masculinos",
                 "at": 40.86
               },
               {
@@ -732,11 +732,11 @@
                 "at": 52.32
               },
               {
-                "text": "Alguns parecem menos competitivos",
+                "text": "Parecem menos competitivos",
                 "at": 57.22
               },
               {
-                "text": "Ofuscados pelas femininas seguintes",
+                "text": "Ofuscados pelas lançadas depois",
                 "at": 59.34
               }
             ]
@@ -844,7 +844,7 @@
             "title": "O GATILHO",
             "items": [
               {
-                "text": "Descrição que parecia brincar com isso",
+                "text": "Texto parecia brincar com isso",
                 "at": 65.78,
                 "tone": "negative"
               },

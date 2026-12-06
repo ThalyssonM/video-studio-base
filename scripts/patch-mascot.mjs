@@ -69,7 +69,12 @@ run("ffmpeg", [
   "-i",
   layer,
   "-filter_complex",
-  `[0:v][1:v]overlay=x=0:y=${patchTop}:eof_action=pass[v]`,
+  // Mesma faixa de cores (full/pc) nas duas entradas e composição em RGB:
+  // sem isso o overlay converte só a faixa e ela fica mais clara (emenda visível).
+  `[0:v]scale=in_range=full:out_range=full,format=gbrp[a];` +
+    `[1:v]scale=in_range=full:out_range=full,format=gbrp[b];` +
+    `[a][b]overlay=x=0:y=${patchTop}:eof_action=pass:format=gbrp,` +
+    `scale=in_range=full:out_range=full,format=yuvj420p[v]`,
   "-map",
   "[v]",
   "-map",

@@ -546,9 +546,9 @@ const Symbol: React.FC<{ kind: string; t: number; x: number; y: number }> = ({
 export const MascotRig: React.FC<{
   state: RigState;
   symbolOffset?: Vec2;
-  /** Desenhar o capelo (padrão: sim, como na arte oficial). */
+  /** Desenhar o capelo (padrão: `BRAND.rig.showCap`, desligado na versão oficial). */
   showCap?: boolean;
-}> = ({ state, symbolOffset = { x: 120, y: -365 }, showCap = true }) => {
+}> = ({ state, symbolOffset = { x: 120, y: -365 }, showCap = BRAND.rig.showCap }) => {
   const rawId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const ids: Ids = {
     front: `mf-${rawId}`,

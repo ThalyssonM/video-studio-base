@@ -1,6 +1,7 @@
 /**
  * Identidade do canal LPV (ver STYLE_GUIDE.md).
- * O mascote oficial é o personagem cúbico laranja com capelo preto;
+ * O mascote oficial é o personagem cúbico laranja, SEM capelo (versão aprovada
+ * em dez/2026; o capelo da arte original não é mais desenhado);
  * o robô grafite antigo não é mais usado como apresentador.
  */
 export const BRAND = {
@@ -17,6 +18,11 @@ export const BRAND = {
    * Proporções tiradas da arte de referência (public/mascote/lpv-mascote.png).
    */
   rig: {
+    /**
+     * Versão oficial do mascote: sem capelo/borla. Vale para o vídeo principal
+     * e para todas as produções futuras. Não religar sem pedido do usuário.
+     */
+    showCap: false,
     body: { width: 100, height: 106, depth: 96, radius: 16 },
     leg: { width: 26, height: 22, gap: 14, footWidth: 30, footHeight: 12 },
     /** Braços curtos e grossos, presos na lateral do cubo (como na arte original). */

@@ -118,7 +118,7 @@ export const MascotDemo: React.FC = () => (
       durationInFrames={VIDEO.fps * 10}
       defaultProps={{ cap: true }}
     />
-    {/* Variação sem o capelo (comparação de visual). */}
+    {/* Versão oficial (sem capelo). MascotDemo mantém a antiga, com capelo, só para comparação. */}
     <Composition
       id="MascotDemoSemChapeu"
       component={Demo}

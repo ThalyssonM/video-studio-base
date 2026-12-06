@@ -37,16 +37,32 @@ const DEMO = {
 };
 const CUES: MascotCue[] = [
   { at: 0, pose: "wave", face: "happy", look: "viewer" },
-  { at: 0.55, pose: "point", face: "curious", look: "window" },
-  { at: 1.0, pose: "think", face: "thinking", look: "up" },
-  { at: 1.45, pose: "point", face: "indignant", look: "left", move: "left" },
-  { at: 2.0, pose: "hands-hips", face: "indignant", look: "viewer" },
-  { at: 2.4, pose: "point", face: "skeptical", look: "right", move: "right" },
-  { at: 2.95, pose: "shrug", face: "skeptical", look: "viewer" },
-  { at: 3.3, pose: "gasp", face: "surprised", symbol: "!", move: "center" },
-  { at: 3.75, pose: "arms-crossed", face: "skeptical", look: "left" },
-  { at: 4.1, pose: "shake-no", face: "worried", look: "viewer" },
-  { at: 4.45, pose: "cheer", face: "laugh", look: "up" },
+  { at: 0.8, pose: "talk", face: "neutral", look: "viewer" },
+  { at: 1.3, pose: "think", face: "thinking", look: "up" },
+  { at: 2.1, pose: "point", face: "curious", look: "window" },
+  { at: 2.8, pose: "point", face: "indignant", look: "left", move: "left" },
+  {
+    at: 3.6,
+    pose: "hands-hips",
+    face: "indignant",
+    look: "viewer",
+    symbol: "anger",
+  },
+  { at: 4.3, pose: "talk", face: "curious", look: "up" },
+  { at: 5.0, pose: "point", face: "skeptical", look: "right", move: "right" },
+  { at: 5.8, pose: "shrug", face: "skeptical", look: "viewer" },
+  {
+    at: 6.4,
+    pose: "gasp",
+    face: "surprised",
+    look: "viewer",
+    move: "center",
+    symbol: "!",
+  },
+  { at: 7.1, pose: "arms-crossed", face: "skeptical", look: "left" },
+  { at: 7.7, pose: "shake-no", face: "worried", look: "viewer" },
+  { at: 8.3, pose: "finger-up", face: "thinking", look: "up" },
+  { at: 9.0, pose: "cheer", face: "laugh", look: "up" },
 ];
 
 const Demo: React.FC = () => {
@@ -94,6 +110,6 @@ export const MascotDemo: React.FC = () => (
     width={SIZE}
     height={SIZE}
     fps={VIDEO.fps}
-    durationInFrames={VIDEO.fps * 5}
+    durationInFrames={VIDEO.fps * 10}
   />
 );

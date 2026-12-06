@@ -83,7 +83,7 @@ const arm = (
 ): ArmPose => ({ s, e, w, open: 0, point: 0, fist: 0, ...hand });
 
 /** Braços relaxados junto ao corpo (como na arte original). */
-const REST = arm(10, 6);
+const REST = arm(14, 6);
 
 const base: RigPose = {
   yaw: 0,

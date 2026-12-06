@@ -65,6 +65,7 @@ type Ids = {
   shadow: string;
   clipFront: string;
   clipMouth: string;
+  clipCap: string;
 };
 
 /** Distância de um ponto a um polígono convexo (0 se estiver dentro). */
@@ -142,26 +143,25 @@ const solveArm = (
   shoulder: Vec2,
   arm: ArmState,
   side: -1 | 1,
-  zone: Vec2[],
+  zone: Vec2[] | null,
   handLen: number,
+  /** Folga exigida fora da zona, em espessuras do braço (0 = só o eixo). */
+  margin: number,
 ): ArmGeo => {
   const half = R.arm.thickness / 2;
   let s = clamp(arm.s, -35, 168);
   let a2 = clamp(s + arm.e, -120, 200);
   let w = clamp(arm.w, -45, 45);
   const hits = (g: ArmGeo) => {
+    if (!zone) return false;
     const samples: [Vec2, number][] = [
-      [g.elbow, half],
+      [g.elbow, half * margin],
       [
         { x: (g.elbow.x + g.wrist.x) / 2, y: (g.elbow.y + g.wrist.y) / 2 },
-        half,
+        half * margin,
       ],
-      [g.wrist, half],
-      [g.hand, handLen * 0.62],
-      [
-        { x: (shoulder.x + g.elbow.x) / 2, y: (shoulder.y + g.elbow.y) / 2 },
-        half * 0.8,
-      ],
+      [g.wrist, half * margin],
+      [g.hand, handLen * 0.7 * margin],
     ];
     return samples.some(([q, r]) => distToPoly(zone, q) < r);
   };
@@ -184,8 +184,9 @@ const Arm: React.FC<{
   shoulder: Vec2;
   arm: ArmState;
   side: -1 | 1;
-  zone: Vec2[];
-}> = ({ shoulder, arm, side, zone }) => {
+  zone: Vec2[] | null;
+  margin: number;
+}> = ({ shoulder, arm, side, zone, margin }) => {
   const t = R.arm.thickness;
   const hs = arm.handScale;
   const fist = clamp(arm.fist);
@@ -193,7 +194,7 @@ const Arm: React.FC<{
   const point = clamp(arm.point);
   const handLen = R.arm.hand * hs * (1 + 0.1 * open - 0.12 * fist);
   const handW = R.arm.hand * hs * (0.95 + 0.08 * open);
-  const g = solveArm(shoulder, arm, side, zone, handLen);
+  const g = solveArm(shoulder, arm, side, zone, handLen, margin);
   const { elbow, wrist, hand, dir } = g;
   const rot = (Math.atan2(dir.y, dir.x) * 180) / Math.PI;
   const line = `M${fmt(shoulder.x)} ${fmt(shoulder.y)} Q${fmt(elbow.x)} ${fmt(elbow.y)} ${fmt(wrist.x)} ${fmt(wrist.y)}`;
@@ -554,6 +555,7 @@ export const MascotRig: React.FC<{
     shadow: `msh-${rawId}`,
     clipFront: `mcf-${rawId}`,
     clipMouth: `mcm-${rawId}`,
+    clipCap: `mcc-${rawId}`,
   };
   const p = state.pose;
   const W = R.body.width;
@@ -619,30 +621,45 @@ export const MascotRig: React.FC<{
   const zo = -4;
   const cw = cap.crownWidth / 2;
   const cd = cap.crownDepth / 2;
+  // Olhar para cima: a cabeça inclina para trás e o capelo vai junto
+  // (gira para trás em torno da borda traseira do topo, descobrindo a testa).
+  const lookUp = clamp((-p.pitch - 1) / 6);
+  const back = cap.lookUpTilt * DEG * lookUp;
+  const pivotY = H;
+  const pivotZ = -hz * 0.5;
+  const CP = (v: Vec3) => {
+    const dy = v.y - pivotY;
+    const dz = v.z - pivotZ;
+    return P({
+      x: v.x,
+      y: pivotY + dy * Math.cos(back) + dz * Math.sin(back),
+      z: pivotZ + dz * Math.cos(back) - dy * Math.sin(back),
+    });
+  };
   const crownFront = [
-    P({ x: -cw, y: crownTop, z: cd + zo }),
-    P({ x: cw, y: crownTop, z: cd + zo }),
-    P({ x: cw, y: crownBase, z: cd + zo }),
-    P({ x: -cw, y: crownBase, z: cd + zo }),
+    CP({ x: -cw, y: crownTop, z: cd + zo }),
+    CP({ x: cw, y: crownTop, z: cd + zo }),
+    CP({ x: cw, y: crownBase, z: cd + zo }),
+    CP({ x: -cw, y: crownBase, z: cd + zo }),
   ];
   const crownSide = showRight
     ? [
-        P({ x: cw, y: crownTop, z: cd + zo }),
-        P({ x: cw, y: crownTop, z: -cd + zo }),
-        P({ x: cw, y: crownBase, z: -cd + zo }),
-        P({ x: cw, y: crownBase, z: cd + zo }),
+        CP({ x: cw, y: crownTop, z: cd + zo }),
+        CP({ x: cw, y: crownTop, z: -cd + zo }),
+        CP({ x: cw, y: crownBase, z: -cd + zo }),
+        CP({ x: cw, y: crownBase, z: cd + zo }),
       ]
     : [
-        P({ x: -cw, y: crownTop, z: -cd + zo }),
-        P({ x: -cw, y: crownTop, z: cd + zo }),
-        P({ x: -cw, y: crownBase, z: cd + zo }),
-        P({ x: -cw, y: crownBase, z: -cd + zo }),
+        CP({ x: -cw, y: crownTop, z: -cd + zo }),
+        CP({ x: -cw, y: crownTop, z: cd + zo }),
+        CP({ x: -cw, y: crownBase, z: cd + zo }),
+        CP({ x: -cw, y: crownBase, z: -cd + zo }),
       ];
   const bh = cap.board / Math.SQRT2;
   // Tábua levemente inclinada para trás (o topo aparece, como na arte original).
-  const tilt = cap.boardTilt * DEG;
+  const tilt = cap.boardTilt * (1 - 0.5 * lookUp) * DEG;
   const boardPoint = (x: number, y: number, z: number) =>
-    P({ x, y: y + z * Math.sin(tilt), z: zo + z * Math.cos(tilt) });
+    CP({ x, y: y + z * Math.sin(tilt), z: zo + z * Math.cos(tilt) });
   const boardAt = (y: number) => [
     boardPoint(bh, y, 0),
     boardPoint(0, y, bh),
@@ -652,24 +669,58 @@ export const MascotRig: React.FC<{
   const boardTopY = crownTop + cap.boardThickness;
   const boardTop = boardAt(boardTopY);
   const boardBottom = boardAt(crownTop);
-  const button = P({ x: 0, y: boardTopY, z: zo });
+  const button = CP({ x: 0, y: boardTopY, z: zo });
+  const signedArea = (q: Vec2[]) =>
+    q.reduce((acc, a, i) => {
+      const b = q[(i + 1) % q.length];
+      return acc + a.x * b.y - b.x * a.y;
+    }, 0);
+  // Mesmo sentido do topo em repouso (visto de cima) = topo visível.
+  const restTop = [
+    P({ x: bh, y: boardTopY, z: zo }),
+    P({ x: 0, y: boardTopY, z: zo + bh }),
+    P({ x: -bh, y: boardTopY, z: zo }),
+    P({ x: 0, y: boardTopY, z: zo - bh }),
+  ];
+  const boardTopVisible =
+    Math.sign(signedArea(boardTop)) === Math.sign(signedArea(restTop)) &&
+    facingZ({ x: 0, y: 1, z: 0 }, yaw, pitch) > 0;
   const anchor = boardTop[0]; // canto direito: onde a borla pendura
   // Capelo rígido na cabeça: mesma transformação 3D do cubo (sem deslocamento próprio).
   const tasselRot = state.tassel - roll;
   const T = R.tassel;
 
-  // Ombros: pivô fixo na face lateral, perto da aresta frontal.
-  const shoulderZ = hz - R.arm.shoulderInset;
-  const shoulderL = P({ x: -hx, y: R.arm.shoulderY, z: shoulderZ });
-  const shoulderR = P({ x: hx, y: R.arm.shoulderY, z: shoulderZ });
-  // Zona do rosto projetada (os braços nunca entram nela).
-  const fz = R.faceZone;
-  const faceZone = clockwise([
-    P({ x: -fz.halfWidth, y: H - fz.top, z: hz }),
-    P({ x: fz.halfWidth, y: H - fz.top, z: hz }),
-    P({ x: fz.halfWidth, y: H - fz.bottom, z: hz }),
-    P({ x: -fz.halfWidth, y: H - fz.bottom, z: hz }),
-  ]);
+  // Ombros fixos nas laterais. Lado visível: no meio da face lateral, com o
+  // braço sobre ela e fora da face frontal. Lado oculto: na aresta da silhueta,
+  // atrás do corpo, com pelo menos metade do braço sempre visível.
+  const frontZone = clockwise(front);
+  const shoulderAt = (sideSign: -1 | 1, visible: boolean) =>
+    P({
+      x: sideSign * hx,
+      y: R.arm.shoulderY,
+      z: visible ? hz - R.arm.shoulderInset : hz - R.arm.hiddenInset,
+    });
+  const armL = (
+    <Arm
+      shoulder={shoulderAt(-1, showLeft)}
+      arm={state.armL}
+      side={-1}
+      zone={frontZone}
+      margin={showLeft ? 0.7 : 0}
+    />
+  );
+  const armR = (
+    <Arm
+      shoulder={shoulderAt(1, showRight)}
+      arm={state.armR}
+      side={1}
+      zone={frontZone}
+      margin={showRight ? 0.7 : 0}
+    />
+  );
+  // Recorte do capelo: nunca é pintado sobre as faces do cubo (o que fica
+  // atrás da cabeça, como a aba traseira ao olhar para cima, some atrás dela).
+  const capClip = `M-600 -900 H600 V600 H-600 Z ${pathFrom(front)} ${showRight ? pathFrom(right) : ""} ${showLeft ? pathFrom(left) : ""}`;
 
   // Pernas: quadris presos ao corpo, pés no chão (ou no ar no pulo).
   const legOffset = (R.leg.gap + R.leg.width) / 2 + p.stance / 2;
@@ -758,6 +809,9 @@ export const MascotRig: React.FC<{
         <g
           transform={`translate(${fmt(p.lean)} ${fmt(hipY)}) rotate(${fmt(roll)}) scale(${fmt(sx)} ${fmt(sy)})`}
         >
+          {/* Braços do lado oculto (atrás do corpo) */}
+          {showLeft ? null : armL}
+          {showRight ? null : armR}
           {/* Cubo */}
           <path d={roundedPath(hull, rad)} fill={C.sideDark} />
           {showTop ? (
@@ -792,11 +846,18 @@ export const MascotRig: React.FC<{
             </g>
           </g>
           {/* Capelo */}
-          <g>
+          <clipPath id={ids.clipCap}>
+            <path d={capClip} clipRule="evenodd" />
+          </clipPath>
+          <g clipPath={`url(#${ids.clipCap})`}>
             <path d={roundedPath(crownSide, 4)} fill={C.capCrownDark} />
             <path d={roundedPath(crownFront, 4)} fill={C.capCrown} />
             <path d={roundedPath(boardBottom, 3)} fill={C.capEdge} />
-            <path d={roundedPath(boardTop, 3)} fill={C.cap} />
+            {/* Topo da tábua (ou o lado de baixo, se ela virou para longe da câmera) */}
+            <path
+              d={roundedPath(boardTop, 3)}
+              fill={boardTopVisible ? C.cap : C.capCrownDark}
+            />
             <path
               d={`M${fmt(boardTop[2].x + 4)} ${fmt(boardTop[2].y)} L${fmt(boardTop[1].x)} ${fmt(boardTop[1].y - 2)}`}
               stroke={C.capEdge}
@@ -850,14 +911,9 @@ export const MascotRig: React.FC<{
               ))}
             </g>
           </g>
-          {/* Braços na frente do corpo */}
-          <Arm
-            shoulder={shoulderL}
-            arm={state.armL}
-            side={-1}
-            zone={faceZone}
-          />
-          <Arm shoulder={shoulderR} arm={state.armR} side={1} zone={faceZone} />
+          {/* Braços do lado visível (sobre a face lateral) */}
+          {showLeft ? armL : null}
+          {showRight ? armR : null}
         </g>
       </g>
       {state.symbol ? (

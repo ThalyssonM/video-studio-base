@@ -23,12 +23,14 @@ export const BRAND = {
     arm: {
       upper: 21,
       fore: 16,
-      thickness: 25,
+      thickness: 23,
       hand: 15,
       /** Altura do ombro (pivô) a partir da base do cubo: abaixo dos olhos. */
       shoulderY: 56,
-      /** Recuo do pivô a partir da aresta frontal (fica na face lateral). */
-      shoulderInset: 14,
+      /** Recuo do pivô a partir da aresta frontal: 48 = meio da face lateral. */
+      shoulderInset: 48,
+      /** Lado oculto: pivô junto à aresta frontal (braço aparece ao lado do corpo). */
+      hiddenInset: 10,
     },
     cap: {
       board: 128,
@@ -40,14 +42,11 @@ export const BRAND = {
       sink: 3,
       /** Inclinação da tábua para trás, em graus (mostra o topo). */
       boardTilt: 12,
+      /** Quanto o capelo gira para trás quando o mascote olha para cima, em graus. */
+      lookUpTilt: 16,
     },
     tassel: { cord: 20, length: 22, width: 11 },
     face: { eyeX: 19, eyeY: 42, mouthY: 66 },
-    /**
-     * Zona do rosto (olhos, sobrancelhas, bochechas e boca) em coordenadas da
-     * face frontal (x a partir do centro, v a partir do topo): nenhum braço entra.
-     */
-    faceZone: { halfWidth: 34, top: 8, bottom: 80 },
     /**
      * Câmera um pouco acima (vê o topo do capelo, como na arte original).
      * `pitchRange` limita a inclinação da cabeça para a aba nunca descer

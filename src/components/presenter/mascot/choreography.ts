@@ -615,7 +615,7 @@ export const evaluateRig = (
   const sac = saccadeAt(c, f);
   const gaze = {
     x: clamp(look.gaze.x + face.gazeX + sac.x, -7, 7),
-    y: clamp(look.gaze.y + face.gazeY + sac.y, -6, 5),
+    y: clamp(look.gaze.y + face.gazeY + sac.y, -4, 5),
   };
   const talk = Math.pow(clamp((speech.level - 0.1) / 0.55), 0.85);
   const mouth = face.mouthOpen + talk * (1 - 0.45 * face.mouthOpen);
